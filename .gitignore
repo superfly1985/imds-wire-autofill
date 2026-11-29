@@ -40,3 +40,11 @@ imds-portal/backend/D%3A*/
 
 # 建模块流程的调试截图
 docs/官网探索归档/_module_*.png
+
+# 单件运行产物（每次跑都会生成，不入库）
+docs/官网探索归档/_run_*.jsonl
+docs/官网探索归档/_timing_*.txt
+docs/官网探索归档/_log*.txt
+docs/官网探索归档/_qty_done.json
+docs/官网探索归档/_qty_*.png
+docs/官网探索归档/_verify.json

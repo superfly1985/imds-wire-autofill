@@ -924,32 +924,37 @@ def menu_center(page, text, timeout=8):
     return p
 
 
-def open_yellow_menu(page, step="S4_黄球", want="引用"):
-    """点工具栏黄球 → 等它展开出含 want 项的菜单。
-    三种打法依次试：①先清遮罩/移开鼠标再按坐标点 ②原生 JS 点 popEl
-    ③等一下再点一次。每次都验证菜单真的出来了才算数
-    （N0370935 那次就是遮罩残留把坐标点击吞了，白等 9 秒然后整轮重试）。"""
-    rp = rect_of(page, "pt1:dcIngr:ctbAddSemiComponent::popEl")
-    guard(rp, step, "找不到黄球下拉")
+def open_add_menu(page, base_id, step, want="引用"):
+    """点工具栏「添加组件(红块)/添加半成组件(黄球)」的下拉，等它展开出含 want 项的菜单。
+    三种打法依次试：①先清遮罩/移开鼠标再按坐标点 ②原生 JS 点 popEl ③等一下再点一次。
+    每次都验证菜单真的出来了才算数（N0370935 那次就是遮罩残留把坐标点击吞了，白等 9 秒）。"""
+    rp = rect_of(page, base_id + "::popEl")
+    guard(rp, step, f"找不到 {base_id} 下拉")
     for i, how in enumerate(("坐标", "JS", "坐标2", "JS2"), 1):
         kill_glass(page, step)
         if how.startswith("坐标"):
-            page.mouse.move(900, 620)          # 先移开，避免 tooltip 挡住
+            # 必须「先移开把 tooltip 消掉，再一次性 click」：
+            # 用 move(steps=2)+down/up 会在悬停途中被工具栏 tooltip 吃掉按下事件（实测菜单不开），
+            # 而 mouse.click 一步到位 0.11s 就展开。
+            page.mouse.move(900, 620)
             slp(0.2)
-            page.mouse.move(rp["x"], rp["y"], steps=2)
-            page.mouse.down(); slp(0.05); page.mouse.up()
+            page.mouse.click(rp["x"], rp["y"])
         else:
             try:
                 page.evaluate("""(id) => { const e = document.getElementById(id);
-                    if (e) e.click(); }""", "pt1:dcIngr:ctbAddSemiComponent::popEl")
+                    if (e) e.click(); }""", base_id + "::popEl")
             except Exception:
                 pass
-        if menu_center(page, want, 2.2):
+        if menu_center(page, want, 4.5 if i == 1 else 2.2):
             rec("info", step, msg=f"菜单已展开（{how}）", attempt=i)
             return True
         rec("warn", step, msg=f"第{i}次没出菜单（{how}）")
         slp(0.25)
     return False
+
+
+def open_yellow_menu(page, step="S4_黄球", want="引用"):
+    return open_add_menu(page, "pt1:dcIngr:ctbAddSemiComponent", step, want)
 
 
 def fill(page, eid, val, step):
@@ -1097,17 +1102,38 @@ def click_in_frame(fr, page, text, wmin=15, wmax=100):
 
 
 def popup_frame(page):
-    for el in page.query_selector_all('iframe[src*="lookupDatasheet"]'):
+    """取「引用/查找」弹窗的 iframe。
+
+    两个坑（都是实测踩出来的）：
+      ① ADF 会先插几个 width>0 的 about:blank 模板 iframe，排在真弹窗前面 → 只按宽度取会拿到空帧；
+      ② 红块（添加组件）和 黄球（添加半成组件）打开的弹窗 URL 一样，但 ADF 可能同时留两层，
+         旧的一层还挂在 DOM 里 → 取第一个会拿到下层。
+    所以：候选必须「帧里真能查到我们的控件前缀」，同优先级取最后插入的那个（=最上层）。
+    """
+    cands = []
+    for idx, el in enumerate(page.query_selector_all("iframe")):
         try:
             bx = el.bounding_box()
             if not bx or bx["width"] < 200:
                 continue
+            src = el.get_attribute("src") or ""
             fr = el.content_frame()
-            if fr:
-                return fr
+            if not fr:
+                continue
+            try:
+                n = fr.evaluate("""(p) => document.querySelectorAll('[id^="' + p + '"]').length""", PFX)
+            except Exception:
+                n = 0            # document 正在被整篇替换，evaluate 会抛 → 当空帧跳过
+            if n < 5:
+                continue
+            cands.append((0 if "lookupDatasheet" in src else 1, idx, fr))
         except Exception:
             continue
-    return None
+    if not cands:
+        return None
+    cands.sort(key=lambda t: (t[0], t[1]))
+    best = cands[0][0]
+    return [c[2] for c in cands if c[0] == best][-1]
 
 
 def ready_frame(page, timeout=30.0):
@@ -1339,7 +1365,7 @@ def open_func_menu(page, step="功能菜单", want="组件查找", tries=3):
     return None
 
 
-def reopen_datasheet(page, ds, step="重开"):
+def reopen_datasheet(page, ds, step="重开", confirm="是"):
     """把当前数据表「按服务器状态重新打开」：功能→组件查找→搜索零件号→双击打开。
     为什么需要：页面一旦有未保存修改（dirty）或残留遮罩，后续建节点/删除会被
     ADF 重定向到 faces/error（实测两次）；重开等于丢掉本地脏改动、拿一份新视图状态。
@@ -1351,11 +1377,11 @@ def reopen_datasheet(page, ds, step="重开"):
 
     def field_ok():
         # 离开脏数据表时 ADF 会弹「您想保存修改吗？」——必须真点按钮，否则它一直挡着导航
-        confirm_now(page, "是", step + "_保存确认")
+        confirm_now(page, confirm, step + "_保存确认")
         return page.evaluate("""(s) => { const e = document.querySelector(s);
             return !!(e && e.getBoundingClientRect().width > 20); }""", fld)
 
-    confirm_now(page, "是", step + "_保存确认0")
+    confirm_now(page, confirm, step + "_保存确认0")
     it = open_func_menu(page, step + "_菜单", "组件查找")
     guard(it, step, "菜单里没有『组件查找』")
     page.mouse.move(900, 600); slp(0.2)
@@ -1463,6 +1489,215 @@ def fmt_w(v):
 
 
 # ---------------- 流程步骤 ----------------
+
+def _ensure_checks(fr_get, page, ids, step):
+    """勾选弹窗里的范围复选框（「已接受的MDS」「已发布的MDS」）。
+    勾完不能只看 DOM 的 checked：它会触发 PPR 重渲染，服务端没接受就会被刷回去，
+    所以必须「点 → 等这次 PPR 落地 → 再读一次」，还不对就再点。"""
+    for eid in ids:
+        done = False
+        for i in range(4):
+            fr = fr_get()
+            if not fr:
+                guard(False, step, "弹窗不见了（勾选过程中）")
+            since = NET["last"]
+            v = fr.evaluate("""(id) => { const e = document.getElementById('pt1:dcSearc:sfMdsLU:dcSearP:' + id + '::content');
+                if (!e) return 'missing'; if (!e.checked) { e.click(); return 'clicked'; } return true; }""", eid)
+            if v == 'missing':
+                fr2 = ready_frame(page, 8)
+                if not fr2:
+                    guard(False, step, f"弹窗结构异常：找不到 {eid}")
+                v = fr2.evaluate("""(id) => { const e = document.getElementById('pt1:dcSearc:sfMdsLU:dcSearP:' + id + '::content');
+                    if (!e) return 'missing'; if (!e.checked) { e.click(); return 'clicked'; } return true; }""", eid)
+                if v == 'missing':
+                    guard(False, step, f"弹窗结构异常：找不到 {eid}")
+            if v is True:
+                done = True
+                break
+            wait_ppr(page, 1.5, 0.25, since=since)
+            wait_until(lambda: _live(1.2) == 0, 3, 0.1)
+            rec("info", step, msg=f"第{i+1}次勾选 {eid}")
+        guard(done, step, f"勾选没保住 {eid}")
+
+
+def _search_in_dialog(page, fr, kw, step):
+    """在引用弹窗里按一个关键字查找，返回命中的结果行句柄。
+    kw 一般是 BOM 的 Ident（数字）——比 MDS 号稳：BOM 的版本号会过时，Ident 不会。"""
+    hid = None
+    for h in fr.query_selector_all(f'[id="{PFX}itModuleId::content"]'):
+        bb = h.bounding_box()
+        if bb and bb["width"] > 1:
+            hid = h
+    guard(hid, step, "找不到 ID 输入框")
+    hid.click(force=True)
+    page.keyboard.press("Control+a")
+    put_text(page, PFX + "itModuleId::content", kw, step + "_ID", fr=fr) or page.keyboard.type(kw, delay=35)
+    since = NET["last"]
+    page.keyboard.press("Tab")
+    guard(wait_until(lambda: hid.input_value().strip() == kw, 5, 0.2), step, "ID 没填进去")
+    # Tab 只是把值提交给服务器，PPR 还没回来；不等就点查找 = 用旧值查 → 0 条
+    wait_ppr(page, 2.0, 0.25, since=since)
+    wait_until(lambda: _live(1.2) == 0, 3, 0.1)
+    row = None
+    for i in range(3):
+        guard(click_in_frame(fr, page, "查找", 15, 100), step, "找不到/点不动查找按钮")
+        row = wait_until(lambda: next((h for h in fr.query_selector_all("tr")
+                                      if kw in (h.inner_text() or "") and h.query_selector("td")), None), 10, 0.3)
+        if row:
+            break
+        rec("warn", step, msg=f"第{i+1}次查找没出结果", kw=kw)
+    guard(row, step, f"查找无结果 {kw}")
+    rec("info", step, row=(row.inner_text() or "").replace("\n", " ")[:80])
+    return row
+
+
+def do_part_qty(page, part, ident, imds, qty, dry=False, ds=""):
+    """按「数量」引用一个零件（端子/连接器/卡钉/扎带这类论个的件）。
+
+    与按长度的导线不同：
+      · 用红块「添加组件 → 引用」（导线用黄球「添加半成组件 → 引用」）；
+      · 引用进来就是根下的一级零件，不需要建自建节点、不需要算克重；
+      · 只需把「数量」改成 BOM 系统用量，重量由服务器按供应商单件重量汇总。
+    """
+    # ---- Q0 前置：干净页面 ----
+    mark("Q0_页面")
+    try:
+        base = guard_page(page, "Q0")
+        need = bool(base["dirty"])
+        if not need and ds and idle_sec() > 240:
+            rec("warn", "Q0", msg="空转太久，先重开一份新视图", idle=f"{idle_sec()}s")
+            need = True
+    except Guard:
+        base, need = {"dirty": True, "tab": "", "rows": 0, "sel": None}, True
+        rec("warn", "Q0", msg="Q0 守卫没过，准备重开数据表")
+    if need and ds:
+        # 丢弃本地未保存改动（「否」）：qty 流程半途失败留下的引用没有保留价值，
+        # 存进去反而变成脏数据/重复引用，重开一份干净视图更安全。
+        reopen_datasheet(page, ds, "Q0_重开", confirm="否")
+        base = guard_page(page, "Q0")
+    guard(base["rows"] > 0, "Q0", "结构树是空的")
+    rec("info", "Q0_页面", tab=base["tab"], rows=base["rows"], dirty=base["dirty"])
+
+    before = rows_ext(page)
+    n_before = len(before)
+    texts_before = {r["text"] for r in before}
+
+    # ---- Q1 选根（红块在选中引用节点时是置灰的，必须先选自建节点）----
+    mark("Q1_选根")
+    s = select_node(page, "LTGS", level=1, step="Q1_选根")
+    rec("info", "Q1_选中根", sel=s["sel"])
+
+    # ---- Q2 红块 → 引用 → 弹窗 ----
+    mark("Q2_引用弹窗")
+    page.keyboard.press("Escape"); slp(0.3)
+    guard(open_add_menu(page, "pt1:dcIngr:ctbAddComponent", "Q2_红块", "引用"),
+          "Q2", "红块菜单点了不出来（4 种打法都没展开）")
+    click_verified(page, "引用", ".AFPopupMenuContent", "Q2_点引用")
+    guard(switch_wait(page, "引用弹窗就绪", lambda: ready_frame(page, 0.25), 30, 0.3, "Q2_切换"),
+          "Q2", "引用弹窗没打开")
+    fr = ready_frame(page, 0.25)
+    guard(fr, "Q2", "引用弹窗取不到 frame")
+    rec("info", "Q2_弹窗", ok=True)
+
+    # ---- Q5 勾范围 + 按 IMDS 主号查找（用 Ident 做交叉校验）----
+    mark("Q5_查找")
+    _ensure_checks(lambda: popup_frame(page), page, ("sbcAcceptedMDSs", "sbcPublishedMDSs"), "Q5_范围")
+    # 只按主号搜（不带版本）：BOM 里的版本号会过时，系统按主号返回最新版本才是要的
+    row = _search_in_dialog(page, fr, imds.split("/")[0].strip(), "Q5_查找")
+    row_txt = (row.inner_text() or "").replace("\n", " ")
+    # 交叉校验用「零件号」，不是 Ident：IMDS 结果行的『零件/条目号』列放的是零件号
+    # （实测 N 103 188 01 → 官网显示 N 103 188.01），而 BOM 的 Ident 是 VW 内部数字码，
+    # 两者是两回事，拿 Ident 去匹配永远匹配不上。全部去空格/点/横线后比较。
+    def _nz(t):
+        return re.sub(r"[^0-9A-Za-z]", "", t or "").upper()
+    if part and _nz(part) not in _nz(row_txt):
+        rec("warn", "Q5", msg=f"结果行零件号与 BOM 不一致（{part}），请人工确认是否同一件",
+            row=row_txt[:80])
+
+    # ---- Q6 双击结果行 → 入树 ----
+    mark("Q6_应用")
+    cells = row.query_selector_all("td")
+    guard(cells, "Q6", "结果行没有单元格")
+    target = cells[2] if len(cells) > 2 else cells[-1]
+    target.dblclick(force=True)
+
+    # 判据放在「树里出现新行」上，而不是「等弹窗关闭」：
+    # 弹窗关闭比入树慢得多（实测多等 8~9s，弹窗先隐形、DOM 还挂着），
+    # 而入树是我们要的结果，弹窗是否还在后面单独复核一次就够了。
+    def _new_row():
+        rs = rows_ext(page)
+        return next((r for r in rs if r["level"] == 2 and r["text"] not in texts_before), None)
+
+    new = wait_until(_new_row, 20, 0.3)
+    if not new:
+        expand_tree(page, "仅展开组件")
+        new = wait_until(_new_row, 10, 0.3)
+    if not new:
+        refresh_tree(page)
+        expand_tree(page, "仅展开组件")
+        new = wait_until(_new_row, 10, 0.3)
+    guard(new, "Q6", "双击后树里没出现新零件", rows=state(page)["rows"], n_before=n_before)
+    # 入树那一刻树正在整篇重渲染，行数会短暂塌成 1~2 行（实测：刚读到 rows=1 就误判失败，
+    # 结果把「数量 0」的半成品存进了数据表）。所以先等行数回稳，再判断是否重复引用。
+    wait_until(lambda: state(page)["rows"] >= n_before + 1, 12, 0.25)
+    n_now = state(page)["rows"]
+    guard(n_now >= n_before + 1, "Q6", "入树后树行数没增加", rows=n_now, want=n_before + 1)
+    if n_now > n_before + 1:
+        rec("warn", "Q6", msg="树行数多增加了，可能有重复引用/残留，请复核", rows=n_now, want=n_before + 1)
+    if popup_frame(page):
+        rec("warn", "Q6", msg="入树后弹窗仍挂着，主动关掉")
+        close_popup(page, "Q6_关残留")
+        kill_glass(page, "Q6_关残留")
+    rec("info", "Q6_入树", text=new["text"][:44], lv=new["level"])
+
+    # ---- Q8 填数量 ----
+    mark("Q8_数量")
+    kw = re.sub(r"^\d+ˣ", "", new["text"]).strip()
+    guard(len(kw) >= 4, "Q8", f"新行文本取不出关键字：{new['text'][:40]}")
+    sel = select_node(page, kw, level=2, step="Q8_选新零件")
+    rec("info", "Q8_选中", sel=sel["sel"], qty=sel["qty"], w=sel["weight"])
+    for i in range(4):
+        s = state(page)
+        if _same(s["qty"], str(qty)):
+            break
+        fill_committed(page, "pt1:dcIngr:dcDtail:insQuantity::content", str(qty), "Q8_数量")
+    s = state(page)
+    guard(_same(s["qty"], str(qty)), "Q8", "数量没填上", qty=s["qty"], want=qty)
+    rec("info", "Q8_回填", qty=s["qty"], w=s["weight"])
+
+    if dry:
+        rec("warn", "Q8", msg="--dry 到此停止（未保存）")
+        return False
+
+    # ---- Q9 保存 ----
+    mark("Q9_保存")
+    # 填完数量后详情面板/树会重渲染一次，此刻 state() 可能读到 rows=0（实测 71062 就这么误判过），
+    # 所以先等行数回来再走页面守卫。
+    wait_until(lambda: state(page)["rows"] > 0, 12, 0.25)
+    guard_page(page, "Q9")
+    nav_before = len(NAV)
+    safe_click(page, "pt1:pt_ctbToolBarSave::icon", "Q9")
+    settle(page, 0.45, 25)
+    tab = switch_wait(page, "保存落地（页签去掉 *）",
+                      lambda: (lambda t: t if t and "*" not in t else None)(
+                          page.evaluate("""() => (document.querySelector('a[id*="sdi"].p_AFSelected')||{}).innerText||''""")),
+                      30, 0.25, "Q9_切换")
+    guard(tab, "Q9", "保存后仍有未保存标记", tab=state(page)["tab"])
+    rec("info", "Q9_保存", tab=tab, nav=len(NAV) - nav_before)
+
+    # ---- Q10 复核 ----
+    mark("Q10_复核")
+    settle(page, 0.5, 25)
+    if state(page)["rows"] == 0:
+        expand_tree(page, "仅展开组件")
+    guard_page(page, "Q10")
+    guard(row_of(page, "LTGS", level=1), "Q10", "保存后根节点不见了")
+    v = select_node(page, kw, level=2, step="Q10_复核")
+    guard(_same(v["qty"], str(qty)), "Q10", "保存后数量不对", qty=v["qty"], want=qty)
+    rec("info", "Q10_复核", rows=v["rows"], sel=v["sel"], qty=v["qty"], w=v["weight"])
+    mark("END")
+    return True
+
 
 def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=""):
     name = f"{part} Wire"
@@ -1837,12 +2072,16 @@ def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", required=True)
-    ap.add_argument("--imds", required=True)
-    ap.add_argument("--len", dest="length", required=True)
+    ap.add_argument("--imds", default="")
+    ap.add_argument("--len", dest="length", default="")
     ap.add_argument("--density", default="4.3")
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--skip-create", action="store_true")
     ap.add_argument("--ds", default="")          # 数据表编号，脏页面/错误页时用来重开
+    ap.add_argument("--mode", choices=("length", "qty"), default="length",
+                    help="length=导线/胶带（按长度算克重）；qty=论个的件（端子/连接器/卡钉/扎带）")
+    ap.add_argument("--ident", default="", help="qty 模式：BOM 的 Ident（用于校验查找结果）")
+    ap.add_argument("--qty", default="", help="qty 模式：BOM 系统用量")
     a = ap.parse_args()
 
     with sync_playwright() as p:
@@ -1850,6 +2089,29 @@ def main():
         page = next(pg for pg in b.contexts[0].pages if "mdsystem" in pg.url)
         install_watch(page)
         ok = False
+        if a.mode == "qty":
+            for attempt in (1,):
+                try:
+                    ok = do_part_qty(page, a.part, a.ident or a.imds, a.imds, a.qty, a.dry, a.ds)
+                except Guard as e:
+                    log(f"!! 中止：{e}")
+                except Exception as e:
+                    log(f"!! 异常：{type(e).__name__}: {str(e)[:160]}")
+                break
+                # 注意：qty 模式故意不做自动重试。
+                # 重开会弹「您想保存修改吗？」→ 点「是」等于把「数量 0」的半成品引用
+                # 存进数据表（20:35 实测发生过一次），比失败更难收拾；失败就交给人工复核。
+            log(f"结果: {'成功' if ok else '未完成'}")
+            if TICK and TICK[-1][0] != "END":
+                mark("END")
+            if TICK:
+                txt = report_timing()
+                with open(f"_timing_{a.part}.txt", "w", encoding="utf-8") as f:
+                    f.write(txt)
+            with open(f"_run_{a.part}.jsonl", "w", encoding="utf-8") as f:
+                f.write("\n".join(json.dumps(x, ensure_ascii=False) for x in LOG))
+            b.close()
+            return
         skip = a.skip_create
         for attempt in (1, 2):
             try:
