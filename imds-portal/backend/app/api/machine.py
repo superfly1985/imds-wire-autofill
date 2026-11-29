@@ -209,6 +209,25 @@ def mds_part_duplicates(key: RequireApiKey, db: Session = Depends(get_db)):
     return {"total": len(dup), "groups": dup}
 
 
+@router.get("/mds/lookup")
+def mds_lookup(mains: str, key: RequireApiKey, db: Session = Depends(get_db)):
+    """按主号批量查 MDS 命名/零件号——批量脚本拿官网树行文本对账用。
+
+    论个件的引用行文本是 `Nˣ命名`(如 `13ˣASM TERM F MTS`),不含零件号;
+    脚本把 BOM 的 imds_main 换成 name 才能和树行对上。
+    """
+    ms = [m.strip() for m in mains.split(",") if m.strip().isdigit()]
+    if not ms:
+        return {"items": []}
+    rows = db.execute(select(MdsRecord).where(MdsRecord.imds_main.in_(ms))).scalars().all()
+    return {
+        "items": [
+            {"imds_main": r.imds_main, "name": r.name, "part_no": r.part_no}
+            for r in rows
+        ]
+    }
+
+
 @router.post("/mds/import")
 async def mds_import(
     key: RequireApiKey,

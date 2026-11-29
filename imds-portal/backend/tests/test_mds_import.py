@@ -145,6 +145,34 @@ def test_same_main_twice_in_one_file(client, isolated_db):
         assert rec.supplier == "KSK"
 
 
+def test_mds_lookup_by_mains(client):
+    """批量脚本用:主号 → 命名/零件号,给官网树行文本对账。"""
+    c, key = client
+    data = _export_file([
+        _row("组件", "ASM TERM F MTS", "1911000", "1550000001 / 1", "KSK", "-"),
+        _row("组件", "-", "-", "1550000002 / 1", "-", "-"),   # 无命名也能查到(name 空)
+    ])
+    r = c.post(
+        "/api/machine/mds/import",
+        headers={"X-API-Key": key},
+        files={"file": ("lk.xlsx", data, _XLSX_MIME)},
+    )
+    assert r.status_code == 200, r.text
+
+    d = c.get("/api/machine/mds/lookup",
+              params={"mains": "1550000001,1550000002,9999999999"},
+              headers={"X-API-Key": key}).json()
+    got = {x["imds_main"]: x for x in d["items"]}
+    assert got["1550000001"]["name"] == "ASM TERM F MTS"
+    assert got["1550000001"]["part_no"] == "1911000"
+    assert got["1550000002"]["name"] == ""          # 导出里 `-` 清洗成空
+    assert "9999999999" not in got                   # 库里没有的不返回
+    # 非数字主号直接忽略
+    d2 = c.get("/api/machine/mds/lookup", params={"mains": "abc,"},
+               headers={"X-API-Key": key}).json()
+    assert d2["items"] == []
+
+
 def test_import_requires_api_key_and_bad_file(client):
     c, key = client
     files = {"file": ("x.xlsx", b"xx", _OCTET)}

@@ -2074,9 +2074,46 @@ def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=
     return True
 
 
+def check_tree_only(page):
+    """只读预检（断点接续前的数据检查）：不点任何按钮、不改任何状态。
+
+    场景：批量任务中断后，重启前先用它看官网现场——脏标记、确认弹窗残留、
+    错误页、树里已有/半成品（0ˣ 开头）的行。batch 层拿这份快照与
+    Portal added_flag、本地台账做三方对账，决定每件跳过/重跑/人工处理。
+    """
+    s = state(page)
+    rows = rows_ext(page)
+    confirm_dlg = False
+    try:
+        confirm_dlg = bool(page.evaluate("""() => [...document.querySelectorAll('div')]
+            .some(e => { const b = e.getBoundingClientRect();
+                return b.width > 200 && b.height > 30 && (e.innerText||'').includes('您想保存修改吗'); })"""))
+    except Exception:
+        pass
+    snap = {
+        "ts": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "url_tail": (page.url or "")[-60:],
+        "faces_error": "/error" in (page.url or ""),
+        "login": "faces/login" in (page.url or ""),
+        "editor": bool(s["editor"]),
+        "tab": s["tab"],
+        "dirty": bool(s["dirty"]),
+        "rows": s["rows"],
+        "sel": s["sel"],
+        "confirm_dialog": confirm_dlg,
+        "row_texts": [r["text"] for r in rows],
+    }
+    with open("_tree_state.json", "w", encoding="utf-8") as f:
+        json.dump(snap, f, ensure_ascii=False, indent=1)
+    log(f"预检: tab={snap['tab']!r} dirty={snap['dirty']} rows={snap['rows']} "
+        f"确认弹窗={snap['confirm_dialog']} 错误页={snap['faces_error']} 登录页={snap['login']} → _tree_state.json")
+    return snap
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", required=True)
+    ap.add_argument("--part", default="",
+                    help="零件号；--check-tree 模式可省")
     ap.add_argument("--imds", default="")
     ap.add_argument("--len", dest="length", default="")
     ap.add_argument("--density", default="4.3")
@@ -2088,7 +2125,11 @@ def main():
                     help="length=导线/胶带（按长度算克重）；qty=论个的件（端子/连接器/卡钉/扎带）")
     ap.add_argument("--ident", default="", help="qty 模式：BOM 的 Ident（用于校验查找结果）")
     ap.add_argument("--qty", default="", help="qty 模式：BOM 系统用量")
+    ap.add_argument("--check-tree", action="store_true",
+                    help="只读预检：读树状态+行清单写 _tree_state.json，不点任何按钮")
     a = ap.parse_args()
+    if not a.check_tree and not a.part:
+        ap.error("--part is required (unless --check-tree)")
     global NAME_SUFFIX
     NAME_SUFFIX = a.suffix.strip() or "Wire"
 
@@ -2096,6 +2137,10 @@ def main():
         b = p.chromium.connect_over_cdp(CDP)
         page = next(pg for pg in b.contexts[0].pages if "mdsystem" in pg.url)
         install_watch(page)
+        if a.check_tree:
+            check_tree_only(page)
+            b.close()
+            return
         ok = False
         if a.mode == "qty":
             for attempt in (1,):

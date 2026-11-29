@@ -1,6 +1,12 @@
 # -*- coding: utf-8 -*-
 """batch_558.py —— 按 BOM 里指定模块的导线行，逐件跑 run_guarded 并汇总耗时。
-用法: python batch_558.py [模块号] [--dry]
+
+断点接续（2026-11-29 加，与 batch_qty.py 同款）：
+  · 每件成功 → 本地台账 _wire_done.json + Portal PATCH added_flag 双写
+  · 启动自动三方对账（Portal × 台账 × 官网树只读快照），
+    已完成/树里已挂的件跳过；中断后直接重跑本脚本即可接续
+  · 数据源默认 Portal API，不可达回退 BOM Excel
+用法: python batch_558.py [模块号] [--dry] [--check] [--force]
 输出: 每件一行汇总 + 步骤耗时合计表，落 _batch_summary.txt
 """
 import json
@@ -11,13 +17,18 @@ import time
 
 import openpyxl
 
+from batch_common import (
+    Portal, load_ledger, print_report, read_tree_snapshot, reconcile, save_ledger,
+)
+
 BOM = "../../参考数据/416-2 BSMV.xlsx"
-MOD = "30G971558AB"
+LEDGER = "_wire_done.json"
 STEPS = ["S0_页面", "S1_选根", "S2_建节点", "S3_命名", "S4_引用", "S5_查找",
          "S6_应用", "S7_计算", "S8_回填", "S9_保存", "S10_复核"]
 
 
-def load_rows(mod):
+def load_rows_excel(mod):
+    """回退数据源：直接读 BOM Excel（导线行）。"""
     wb = openpyxl.load_workbook(BOM, data_only=True)
     ws = wb["BOM"]
     out = []
@@ -33,8 +44,27 @@ def load_rows(mod):
         imds = str(ws.cell(r, 11).value or "").replace(" ", "").split("/")[0]
         if not part or qty is None:
             continue
-        out.append((part, str(qty), imds))
+        out.append({"part": part, "qty": str(qty), "imds": imds, "ident": ""})
     return out
+
+
+def load_rows(mod):
+    """首选 Portal（清洗后字段 + added_flag + part_id），不可达回退 Excel。"""
+    p = Portal().try_parts(mod)
+    if p is not None:
+        rows = []
+        for it in p["items"]:
+            if it.get("ref_type") != "weight":
+                continue                      # 导线/胶带按长度；论个的归 batch_qty
+            if (it.get("part_type") or "") == "胶带":
+                continue                      # 胶带引用带版本号有专门流程，别混进导线批
+            if not it.get("part_no") or it.get("qty") in (None, ""):
+                continue
+            rows.append({"part": it["part_no"], "qty": str(it["qty"]),
+                         "imds": str(it.get("imds_main") or ""), "ident": str(it.get("ident") or ""),
+                         "part_id": it.get("id"), "added_flag": bool(it.get("added_flag"))})
+        return rows, "portal"
+    return load_rows_excel(mod), "excel"
 
 
 def parse_timing(path):
@@ -81,41 +111,81 @@ def recover(ds):
 
 
 def main():
-    mod = MOD
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    mod = "30G971558AB"
+    args = [x for x in sys.argv[1:] if not x.startswith("--")]
     dry = "--dry" in sys.argv
+    check = "--check" in sys.argv
+    force = "--force" in sys.argv
     if args:
         mod = args[0]
-    rows = load_rows(mod)
+    ds_name = mod
+    for x in sys.argv[1:]:
+        if x.startswith("--ds="):
+            ds_name = x.split("=", 1)[1].strip()
     only = None
-    ds_name = "30G971558AB"
-    for a in sys.argv[1:]:
-        if a.startswith("--parts="):
-            only = [x.strip() for x in a.split("=", 1)[1].split(",") if x.strip()]
-        if a.startswith("--ds="):
-            ds_name = a.split("=", 1)[1].strip()
+    for x in sys.argv[1:]:
+        if x.startswith("--parts="):
+            only = [v.strip() for v in x.split("=", 1)[1].split(",") if v.strip()]
+
+    rows, source = load_rows(mod)
     if only:
-        rows = [r for r in rows if r[0] in only]
-    print(f"模块 {mod}：{len(rows)} 个导线件", flush=True)
-    for p, q, i in rows:
-        print(f"   {p}  用量={q}m  IMDS={i}", flush=True)
+        rows = [r for r in rows if r["part"] in only]
+    led = load_ledger(LEDGER)
+    print(f"模块 {mod}（数据源={source}）：{len(rows)} 个导线件", flush=True)
+
+    # ---- 断点对账 ----
+    portal = Portal()
+    snap = read_tree_snapshot()
+    rep = reconcile(rows, led, snap, mod)
+    print_report(rep)
+    if check:
+        print("\n(--check 只对账不跑件)", flush=True)
+        return
+
+    plan = []
+    for it in rep["items"]:
+        st = it["status"]
+        if force:
+            plan.append(it)
+            continue
+        if st == "done_ledger_only" and it.get("part_id"):
+            portal.mark_added(int(it["part_id"]), it["imds_main"], None)
+            print(f"  + 补 Portal 回写 {it['part']}", flush=True)
+            continue
+        if st == "done_portal_only":
+            led[it["key"]] = {"row_text": it["part"], "imds": it["imds_main"],
+                              "ts": time.strftime("%Y-%m-%d %H:%M:%S"),
+                              "note": "Portal 已标，台账补记"}
+            save_ledger(LEDGER, led)
+            print(f"  + 补台账 {it['part']}", flush=True)
+            continue
+        if st in ("done_both", "tree_matched"):
+            print(f"  - 跳过 {it['part']}（{st}）", flush=True)
+            continue
+        if st == "suspect_half":
+            print(f"  ⚠ 跳过 {it['part']}（数量 0 半成品行，先人工处理）", flush=True)
+            continue
+        plan.append(it)
+
+    for r in plan:
+        print(f"   {r['part']}  用量={r['qty']}m  IMDS={r['imds']}", flush=True)
 
     results = []
     t_all = time.time()
-    for p, q, i in rows:
-        cmd = [sys.executable, "run_guarded.py", "--part", p, "--imds", i, "--len", q,
-               "--ds", ds_name]
+    by_key = {f"{mod}|{r['ident'] or r['part']}": r for r in rows}
+    for it in plan:
+        r = by_key[it["key"]]
+        cmd = [sys.executable, "run_guarded.py", "--part", r["part"], "--imds", r["imds"],
+               "--len", r["qty"], "--ds", ds_name]
         if dry:
             cmd.append("--dry")
-        print(f"\n=== {p} ({q}m) ===", flush=True)
+        print(f"\n=== {r['part']} ({r['qty']}m) ===", flush=True)
         t0 = time.time()
-        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", timeout=300)
-        tail = [x for x in (r.stdout or "").strip().split("\n") if x.strip()][-3:]
+        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", timeout=300)
+        tail = [x for x in (proc.stdout or "").strip().split("\n") if x.strip()][-3:]
         for x in tail:
             print("   ", x, flush=True)
-        ok, last = parse_result(p)
-        if not ok and "faces/error" in (r.stdout or "") + "":   # 极少见，先兜一下
-            pass
+        ok, last = parse_result(r["part"])
         # 掉进错误页 → 自动恢复并重试一次
         if not ok:
             rec_url = subprocess.run([sys.executable, "-c",
@@ -132,13 +202,21 @@ def main():
                 tail2 = [x for x in (r2.stdout or "").strip().split("\n") if x.strip()][-3:]
                 for x in tail2:
                     print("   ", x, flush=True)
-                ok, last = parse_result(p)
+                ok, last = parse_result(r["part"])
         dur = time.time() - t0
-        results.append({"part": p, "len": q, "imds": i, "dur": round(dur, 1),
-                        "ok": bool(ok), "steps": parse_timing(f"_timing_{p}.txt"),
+        results.append({"part": r["part"], "len": r["qty"], "imds": r["imds"], "dur": round(dur, 1),
+                        "ok": bool(ok), "steps": parse_timing(f"_timing_{r['part']}.txt"),
                         "weight": (last or {}).get("sel"), "rows": (last or {}).get("rows")})
+        if ok:
+            led[f"{mod}|{r['ident'] or r['part']}"] = {
+                "row_text": r["part"], "imds": r["imds"], "qty": r["qty"],
+                "ts": time.strftime("%Y-%m-%d %H:%M:%S")}
+            save_ledger(LEDGER, led)
+            if r.get("part_id"):
+                portal.mark_added(int(r["part_id"]), r["imds"], None)
         if not ok:
-            print(f"!! {p} 未完成，停止批次", flush=True)
+            print(f"!! {r['part']} 未完成，停止批次（已完成的 {len(results)-1} 件已落台账，"
+                  f"重跑本脚本自动接续）", flush=True)
             break
 
     print("\n" + "=" * 78, flush=True)

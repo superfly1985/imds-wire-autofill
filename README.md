@@ -64,9 +64,21 @@ python run_guarded.py --part N0370935 --imds 560990131/1 --len 2.415 --ds 154231
 ### 加零件（按 BOM 批量）
 
 ```bash
-python batch_558.py 30G971558AB          # 逐件跑 run_guarded，最后出耗时汇总
+python batch_558.py 30G971558AB          # 导线批：对账后跑待跑件
 python batch_558.py 30G971558AB --dry
+python batch_qty.py 30G971558AB          # 论个件批（端子/连接器/卡钉/扎带）
+python batch_qty.py 30G971558AB --check  # 只做三方对账，不跑件
 ```
+
+**断点接续与数据检查（2026-11-29 加）**：
+- 每件成功 → 本地台账（`_wire_done.json` / `_qty_done.json`）+ Portal `PATCH added_flag` 双写；
+  中断后直接重跑脚本即自动接续。
+- 启动自动三方对账：Portal `added_flag` × 本地台账 × 官网树只读快照
+  （`run_guarded.py --check-tree`，纯只读不点按钮，落 `_tree_state.json`）。
+- 对账处置：两边已完成/树里已挂 → 跳过；台账有 Portal 没有 → 自动补回写；
+  数量 0 半成品行（`0ˣ…`）→ 标出跳过，等人工补数量或删除；
+  树脏/确认弹窗残留/错误页 → 告警提示先处理现场。
+- 数据源默认 Portal API（清洗后字段），Portal 不可达自动回退 BOM Excel。
 
 ### 跑完终检
 

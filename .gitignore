@@ -46,6 +46,8 @@ docs/官网探索归档/_run_*.jsonl
 docs/官网探索归档/_timing_*.txt
 docs/官网探索归档/_log*.txt
 docs/官网探索归档/_qty_done.json
+docs/官网探索归档/_wire_done.json
+docs/官网探索归档/_tree_state.json
 docs/官网探索归档/_qty_*.png
 docs/官网探索归档/_verify.json
 
