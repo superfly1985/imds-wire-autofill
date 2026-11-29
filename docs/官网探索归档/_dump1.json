@@ -1,0 +1,6220 @@
+{
+ "ts": "16:21:40",
+ "page": {
+  "url": "https://www.mdsystem.com/imdsnt/faces/datasheetSearch?Adf-Window-Id=w18fhfwevle&Adf-Page-Id=3",
+  "title": "材料数据系统",
+  "isLogin": false,
+  "tabs": [
+   "MDS/组件单元 查找",
+   "成分",
+   "供应商数据",
+   "接收人状态信息",
+   "分析",
+   "MDS的请求"
+  ],
+  "selectedTab": "成分",
+  "dirty": false,
+  "inEditor": true,
+  "treeRows": 34,
+  "selected": "LTGS.TUERSTEUERGER",
+  "detail": {
+   "name": "LTGS.TUERSTEUERGER",
+   "part": "30G971558AB",
+   "qty": null,
+   "weight": "11.7",
+   "marking": null
+  }
+ },
+ "layers": {
+  "menus": [],
+  "calc": [],
+  "confirm": null,
+  "frames": []
+ },
+ "elements": [
+  {
+   "group": "other",
+   "tag": "IMG",
+   "id": "pt1:pt_mainSpacer",
+   "text": "",
+   "rect": [
+    0,
+    0,
+    10,
+    36
+   ],
+   "center": [
+    5,
+    18
+   ],
+   "disabled": false,
+   "covered": "DIV#pt1:pt_psl2::c"
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Cao, Xiaobing Chang Chun KSD Automotive ",
+   "rect": [
+    10,
+    0,
+    320,
+    36
+   ],
+   "center": [
+    170,
+    18
+   ],
+   "disabled": false,
+   "covered": "DIV#pt1:pt_psl2::c"
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Cao, Xiaobing",
+   "rect": [
+    10,
+    -1,
+    72,
+    21
+   ],
+   "center": [
+    46,
+    9
+   ],
+   "disabled": false,
+   "covered": "DIV#pt1:pt_psl2::c"
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:pt_ctbLogoff::icon",
+   "text": "退出",
+   "rect": [
+    86,
+    9,
+    15,
+    11
+   ],
+   "center": [
+    94,
+    15
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Chang Chun KSD Automotive Components Co.",
+   "rect": [
+    10,
+    17,
+    320,
+    21
+   ],
+   "center": [
+    170,
+    27
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "MDS 功能 管理 帮助 Button has a popup, press d",
+   "rect": [
+    0,
+    36,
+    1696,
+    31
+   ],
+   "center": [
+    848,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "MDS 功能 管理 帮助",
+   "rect": [
+    5,
+    37,
+    181,
+    29
+   ],
+   "center": [
+    96,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "MDS",
+   "rect": [
+    5,
+    41,
+    44,
+    21
+   ],
+   "center": [
+    27,
+    51
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "MDS",
+   "rect": [
+    6,
+    44,
+    27,
+    16
+   ],
+   "center": [
+    20,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "功能",
+   "rect": [
+    49,
+    41,
+    44,
+    21
+   ],
+   "center": [
+    71,
+    51
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "功能",
+   "rect": [
+    50,
+    44,
+    27,
+    16
+   ],
+   "center": [
+    64,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "管理",
+   "rect": [
+    93,
+    41,
+    44,
+    21
+   ],
+   "center": [
+    115,
+    51
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "管理",
+   "rect": [
+    94,
+    44,
+    27,
+    16
+   ],
+   "center": [
+    108,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "帮助",
+   "rect": [
+    137,
+    41,
+    44,
+    21
+   ],
+   "center": [
+    159,
+    51
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "帮助",
+   "rect": [
+    138,
+    44,
+    27,
+    16
+   ],
+   "center": [
+    152,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "IMG",
+   "id": "pt1:pt_i1",
+   "text": "",
+   "rect": [
+    186,
+    40,
+    46,
+    24
+   ],
+   "center": [
+    209,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Button has a popup, press down arrow key",
+   "rect": [
+    246,
+    37,
+    41,
+    29
+   ],
+   "center": [
+    266,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:pt_ctbToolBarCreate::icon",
+   "text": "新的",
+   "rect": [
+    247,
+    44,
+    22,
+    16
+   ],
+   "center": [
+    258,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "TD",
+   "id": "pt1:pt_ctbToolBarCreate::popArea",
+   "text": "",
+   "rect": [
+    269,
+    42,
+    17,
+    19
+   ],
+   "center": [
+    277,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "A",
+   "id": "pt1:pt_ctbToolBarCreate::popEl",
+   "text": "新的",
+   "rect": [
+    272,
+    42,
+    11,
+    19
+   ],
+   "center": [
+    277,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:pt_ctbToolBarSave::icon",
+   "text": "保存",
+   "rect": [
+    288,
+    44,
+    22,
+    16
+   ],
+   "center": [
+    299,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:pt_ctbToolBarCheck::icon",
+   "text": "执行检查",
+   "rect": [
+    325,
+    44,
+    22,
+    16
+   ],
+   "center": [
+    336,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Button has a popup, press down arrow key",
+   "rect": [
+    348,
+    37,
+    41,
+    29
+   ],
+   "center": [
+    368,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:pt_ctbToolBarReport::icon",
+   "text": "创建MDS报告",
+   "rect": [
+    349,
+    44,
+    22,
+    16
+   ],
+   "center": [
+    360,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "TD",
+   "id": "pt1:pt_ctbToolBarReport::popArea",
+   "text": "",
+   "rect": [
+    371,
+    42,
+    17,
+    19
+   ],
+   "center": [
+    379,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "A",
+   "id": "pt1:pt_ctbToolBarReport::popEl",
+   "text": "创建MDS报告",
+   "rect": [
+    374,
+    42,
+    11,
+    19
+   ],
+   "center": [
+    379,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Button has a popup, press down arrow key",
+   "rect": [
+    403,
+    37,
+    41,
+    29
+   ],
+   "center": [
+    423,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:pt_ctbToolBarInbound::icon",
+   "text": "收件箱",
+   "rect": [
+    403,
+    44,
+    22,
+    16
+   ],
+   "center": [
+    414,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "TD",
+   "id": "pt1:pt_ctbToolBarInbound::popArea",
+   "text": "",
+   "rect": [
+    425,
+    42,
+    17,
+    19
+   ],
+   "center": [
+    434,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "A",
+   "id": "pt1:pt_ctbToolBarInbound::popEl",
+   "text": "收件箱",
+   "rect": [
+    428,
+    42,
+    11,
+    19
+   ],
+   "center": [
+    434,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Button has a popup, press down arrow key",
+   "rect": [
+    443,
+    37,
+    41,
+    29
+   ],
+   "center": [
+    464,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:pt_ctbToolBarOutbound::icon",
+   "text": "发件箱",
+   "rect": [
+    444,
+    44,
+    22,
+    16
+   ],
+   "center": [
+    455,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "TD",
+   "id": "pt1:pt_ctbToolBarOutbound::popArea",
+   "text": "",
+   "rect": [
+    466,
+    42,
+    17,
+    19
+   ],
+   "center": [
+    475,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "A",
+   "id": "pt1:pt_ctbToolBarOutbound::popEl",
+   "text": "发件箱",
+   "rect": [
+    469,
+    42,
+    11,
+    19
+   ],
+   "center": [
+    475,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:pt_ctbToolBarSearchComponent::icon",
+   "text": "组件查找",
+   "rect": [
+    499,
+    44,
+    22,
+    16
+   ],
+   "center": [
+    510,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:pt_ctbToolBarSearchSemicomponent::icon",
+   "text": "半成组件查找",
+   "rect": [
+    522,
+    44,
+    22,
+    16
+   ],
+   "center": [
+    533,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:pt_ctbToolBarSearchMaterial::icon",
+   "text": "材料查找",
+   "rect": [
+    546,
+    44,
+    22,
+    16
+   ],
+   "center": [
+    557,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:pt_ctbToolBarSearchAll::icon",
+   "text": "MDS/组件单元 查找",
+   "rect": [
+    570,
+    44,
+    22,
+    16
+   ],
+   "center": [
+    581,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "IMG",
+   "id": "pt1:ctbWhereUsedAnalysis::icon",
+   "text": "用途分析",
+   "rect": [
+    593,
+    44,
+    22,
+    16
+   ],
+   "center": [
+    604,
+    52
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "IMG",
+   "id": "pt1:sdiSearch::icon",
+   "text": "",
+   "rect": [
+    23,
+    73,
+    21,
+    17
+   ],
+   "center": [
+    34,
+    81
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "A",
+   "id": "pt1:sdiSearch::disAcr",
+   "text": "MDS/组件单元 查找",
+   "rect": [
+    44,
+    74,
+    101,
+    14
+   ],
+   "center": [
+    94,
+    80
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "A",
+   "id": "pt1:sdiDetailIngredients::disAcr",
+   "text": "成分",
+   "rect": [
+    181,
+    74,
+    22,
+    14
+   ],
+   "center": [
+    192,
+    80
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "A",
+   "id": "pt1:sdiDetailSupplier::disAcr",
+   "text": "供应商数据",
+   "rect": [
+    239,
+    74,
+    55,
+    14
+   ],
+   "center": [
+    266,
+    80
+   ],
+   "disabled": true,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "A",
+   "id": "pt1:sdiDetailRecipients::disAcr",
+   "text": "接收人状态信息",
+   "rect": [
+    330,
+    74,
+    77,
+    14
+   ],
+   "center": [
+    368,
+    80
+   ],
+   "disabled": true,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "A",
+   "id": "pt1:sdiDetailAnalysis::disAcr",
+   "text": "分析",
+   "rect": [
+    443,
+    74,
+    22,
+    14
+   ],
+   "center": [
+    454,
+    80
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "A",
+   "id": "pt1:sdiRequestDetail::disAcr",
+   "text": "MDS的请求",
+   "rect": [
+    501,
+    74,
+    58,
+    14
+   ],
+   "center": [
+    530,
+    80
+   ],
+   "disabled": true,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Button has a popup, press down arrow key",
+   "rect": [
+    10,
+    94,
+    1658,
+    23
+   ],
+   "center": [
+    839,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Button has a popup, press down arrow key",
+   "rect": [
+    15,
+    95,
+    41,
+    21
+   ],
+   "center": [
+    35,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:ctbExpandAll::icon",
+   "text": "展开树节点",
+   "rect": [
+    16,
+    98,
+    22,
+    16
+   ],
+   "center": [
+    27,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "TD",
+   "id": "pt1:dcIngr:ctbExpandAll::popArea",
+   "text": "",
+   "rect": [
+    38,
+    96,
+    17,
+    19
+   ],
+   "center": [
+    46,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "A",
+   "id": "pt1:dcIngr:ctbExpandAll::popEl",
+   "text": "展开树节点",
+   "rect": [
+    41,
+    96,
+    11,
+    19
+   ],
+   "center": [
+    46,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:ctbCollapseAll::icon",
+   "text": "折叠树节点",
+   "rect": [
+    56,
+    98,
+    22,
+    16
+   ],
+   "center": [
+    67,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "过滤 Appl. rel. subst. Biocides (GADSL) Ca",
+   "rect": [
+    79,
+    95,
+    266,
+    21
+   ],
+   "center": [
+    212,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "过滤",
+   "rect": [
+    81,
+    96,
+    28,
+    19
+   ],
+   "center": [
+    95,
+    105
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Appl. rel. subst. Biocides (GADSL) Calif",
+   "rect": [
+    109,
+    96,
+    234,
+    19
+   ],
+   "center": [
+    226,
+    105
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "SELECT",
+   "id": "pt1:dcIngr:socTreeFilter::content",
+   "text": "Appl. rel. subst. Biocides (GADSL) Calif",
+   "rect": [
+    110,
+    97,
+    232,
+    17
+   ],
+   "center": [
+    226,
+    105
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:ctbTreeSearch::icon",
+   "text": "查找树",
+   "rect": [
+    346,
+    98,
+    22,
+    16
+   ],
+   "center": [
+    357,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "显示法规信息",
+   "rect": [
+    369,
+    95,
+    88,
+    21
+   ],
+   "center": [
+    413,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "INPUT",
+   "id": "pt1:dcIngr:sbcRegShowTreeIcons::content",
+   "text": "t",
+   "rect": [
+    373,
+    99,
+    13,
+    13
+   ],
+   "center": [
+    379,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Button has a popup, press down arrow key",
+   "rect": [
+    470,
+    95,
+    41,
+    21
+   ],
+   "center": [
+    491,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:ctbAddComponent::icon",
+   "text": "添加组件",
+   "rect": [
+    471,
+    98,
+    22,
+    16
+   ],
+   "center": [
+    482,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "TD",
+   "id": "pt1:dcIngr:ctbAddComponent::popArea",
+   "text": "",
+   "rect": [
+    493,
+    96,
+    17,
+    19
+   ],
+   "center": [
+    502,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "A",
+   "id": "pt1:dcIngr:ctbAddComponent::popEl",
+   "text": "添加组件",
+   "rect": [
+    496,
+    96,
+    11,
+    19
+   ],
+   "center": [
+    502,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Button has a popup, press down arrow key",
+   "rect": [
+    511,
+    95,
+    41,
+    21
+   ],
+   "center": [
+    531,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:ctbAddSemiComponent::icon",
+   "text": "添加半成组件",
+   "rect": [
+    512,
+    98,
+    22,
+    16
+   ],
+   "center": [
+    523,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "TD",
+   "id": "pt1:dcIngr:ctbAddSemiComponent::popArea",
+   "text": "",
+   "rect": [
+    534,
+    96,
+    17,
+    19
+   ],
+   "center": [
+    542,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "A",
+   "id": "pt1:dcIngr:ctbAddSemiComponent::popEl",
+   "text": "添加半成组件",
+   "rect": [
+    537,
+    96,
+    11,
+    19
+   ],
+   "center": [
+    542,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:ctbAddMaterial::icon",
+   "text": "添加一个材料的引用",
+   "rect": [
+    552,
+    98,
+    22,
+    16
+   ],
+   "center": [
+    563,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:ctbAddSubstance::icon",
+   "text": "添加一个物质的引用",
+   "rect": [
+    576,
+    98,
+    22,
+    16
+   ],
+   "center": [
+    587,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Button has a popup, press down arrow key",
+   "rect": [
+    612,
+    95,
+    41,
+    21
+   ],
+   "center": [
+    632,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:ctbDelNode::icon",
+   "text": "删除",
+   "rect": [
+    613,
+    98,
+    22,
+    16
+   ],
+   "center": [
+    624,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "TD",
+   "id": "pt1:dcIngr:ctbDelNode::popArea",
+   "text": "",
+   "rect": [
+    635,
+    96,
+    17,
+    19
+   ],
+   "center": [
+    643,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "A",
+   "id": "pt1:dcIngr:ctbDelNode::popEl",
+   "text": "删除",
+   "rect": [
+    638,
+    96,
+    11,
+    19
+   ],
+   "center": [
+    643,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Button has a popup, press down arrow key",
+   "rect": [
+    653,
+    95,
+    41,
+    21
+   ],
+   "center": [
+    673,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:ctbReplace::icon",
+   "text": "替换",
+   "rect": [
+    653,
+    98,
+    22,
+    16
+   ],
+   "center": [
+    664,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "TD",
+   "id": "pt1:dcIngr:ctbReplace::popArea",
+   "text": "",
+   "rect": [
+    675,
+    96,
+    17,
+    19
+   ],
+   "center": [
+    684,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "A",
+   "id": "pt1:dcIngr:ctbReplace::popEl",
+   "text": "替换",
+   "rect": [
+    678,
+    96,
+    11,
+    19
+   ],
+   "center": [
+    684,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "Button has a popup, press down arrow key",
+   "rect": [
+    693,
+    95,
+    41,
+    21
+   ],
+   "center": [
+    714,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:ctbMoveNode::icon",
+   "text": "移动参考引用/节点",
+   "rect": [
+    694,
+    98,
+    22,
+    16
+   ],
+   "center": [
+    705,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "TD",
+   "id": "pt1:dcIngr:ctbMoveNode::popArea",
+   "text": "",
+   "rect": [
+    716,
+    96,
+    17,
+    19
+   ],
+   "center": [
+    725,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "A",
+   "id": "pt1:dcIngr:ctbMoveNode::popEl",
+   "text": "移动参考引用/节点",
+   "rect": [
+    719,
+    96,
+    11,
+    19
+   ],
+   "center": [
+    725,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "TD",
+   "id": "",
+   "text": "法规向导 Button has a popup, press down arro",
+   "rect": [
+    1569,
+    95,
+    94,
+    21
+   ],
+   "center": [
+    1616,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "TD",
+   "id": "",
+   "text": "法规向导",
+   "rect": [
+    1570,
+    96,
+    75,
+    19
+   ],
+   "center": [
+    1608,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:ctbRegWizard::icon",
+   "text": "",
+   "rect": [
+    1570,
+    98,
+    22,
+    16
+   ],
+   "center": [
+    1581,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "TD",
+   "id": "pt1:dcIngr:ctbRegWizard::popArea",
+   "text": "",
+   "rect": [
+    1645,
+    96,
+    17,
+    19
+   ],
+   "center": [
+    1654,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "toolbar",
+   "tag": "A",
+   "id": "pt1:dcIngr:ctbRegWizard::popEl",
+   "text": "法规向导",
+   "rect": [
+    1648,
+    96,
+    11,
+    19
+   ],
+   "center": [
+    1654,
+    106
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:0:gTree::td",
+   "text": "LTGS.TUERSTEUERGER",
+   "rect": [
+    10,
+    119,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    128
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:0::di",
+   "text": "Collapse",
+   "rect": [
+    11,
+    124,
+    9,
+    9
+   ],
+   "center": [
+    16,
+    128
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:0:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    25,
+    122,
+    3,
+    12
+   ],
+   "center": [
+    27,
+    128
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:0:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    28,
+    122,
+    16,
+    12
+   ],
+   "center": [
+    36,
+    128
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:1:gTree::td",
+   "text": "1ˣ32 Position MQS Rec. Housing - Natural",
+   "rect": [
+    10,
+    137,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    146
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:1::di",
+   "text": "Collapse",
+   "rect": [
+    27,
+    141,
+    9,
+    9
+   ],
+   "center": [
+    32,
+    146
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:1:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    41,
+    140,
+    3,
+    12
+   ],
+   "center": [
+    43,
+    146
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:1:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    44,
+    140,
+    16,
+    12
+   ],
+   "center": [
+    52,
+    146
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:7:gTree::td",
+   "text": "3.1595gPBT 3020-201",
+   "rect": [
+    10,
+    154,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    163
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:7::di",
+   "text": "Expand",
+   "rect": [
+    43,
+    159,
+    9,
+    9
+   ],
+   "center": [
+    48,
+    164
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:7:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    57,
+    158,
+    3,
+    12
+   ],
+   "center": [
+    59,
+    164
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:7:dc3:iTreeMat",
+   "text": "材料",
+   "rect": [
+    60,
+    158,
+    16,
+    12
+   ],
+   "center": [
+    68,
+    164
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:2:gTree::td",
+   "text": "13ˣASM TERM F MTS 0.64 SN",
+   "rect": [
+    10,
+    172,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    181
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:2::di",
+   "text": "Collapse",
+   "rect": [
+    27,
+    177,
+    9,
+    9
+   ],
+   "center": [
+    32,
+    181
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:2:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    41,
+    175,
+    3,
+    12
+   ],
+   "center": [
+    43,
+    181
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:2:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    44,
+    175,
+    16,
+    12
+   ],
+   "center": [
+    52,
+    181
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:11:gTree::td",
+   "text": "1ˣMOUN SPRING TERM",
+   "rect": [
+    10,
+    190,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    199
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:11::di",
+   "text": "Collapse",
+   "rect": [
+    43,
+    194,
+    9,
+    9
+   ],
+   "center": [
+    48,
+    199
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:11:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    57,
+    193,
+    3,
+    12
+   ],
+   "center": [
+    59,
+    199
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:11:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    60,
+    193,
+    16,
+    12
+   ],
+   "center": [
+    68,
+    199
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:12:gTree::td",
+   "text": "0.04gX10CrNi18-8",
+   "rect": [
+    10,
+    207,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    216
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:12::di",
+   "text": "Expand",
+   "rect": [
+    59,
+    212,
+    9,
+    9
+   ],
+   "center": [
+    64,
+    217
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:12:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    73,
+    211,
+    3,
+    12
+   ],
+   "center": [
+    75,
+    217
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:12:dc3:iTreeMat",
+   "text": "材料",
+   "rect": [
+    76,
+    211,
+    16,
+    12
+   ],
+   "center": [
+    84,
+    217
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:24:gTree::td",
+   "text": "1ˣTERM F MTS 0.64 SN",
+   "rect": [
+    10,
+    225,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    234
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:24::di",
+   "text": "Collapse",
+   "rect": [
+    43,
+    230,
+    9,
+    9
+   ],
+   "center": [
+    48,
+    234
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:24:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    57,
+    228,
+    3,
+    12
+   ],
+   "center": [
+    59,
+    234
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:24:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    60,
+    228,
+    16,
+    12
+   ],
+   "center": [
+    68,
+    234
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:25:gTree::td",
+   "text": "0.012gSn (hot-dip plating)",
+   "rect": [
+    10,
+    243,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    252
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:25::di",
+   "text": "Expand",
+   "rect": [
+    59,
+    248,
+    9,
+    9
+   ],
+   "center": [
+    64,
+    252
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:25:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    73,
+    246,
+    3,
+    12
+   ],
+   "center": [
+    75,
+    252
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:25:dc3:iTreeMat",
+   "text": "材料",
+   "rect": [
+    76,
+    246,
+    16,
+    12
+   ],
+   "center": [
+    84,
+    252
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:30:gTree::td",
+   "text": "0.108gCuNi3Si1Mg",
+   "rect": [
+    10,
+    261,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    269
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:30::di",
+   "text": "Expand",
+   "rect": [
+    59,
+    265,
+    9,
+    9
+   ],
+   "center": [
+    64,
+    270
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:30:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    73,
+    264,
+    3,
+    12
+   ],
+   "center": [
+    75,
+    270
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:30:dc3:iTreeMat",
+   "text": "材料",
+   "rect": [
+    76,
+    264,
+    16,
+    12
+   ],
+   "center": [
+    84,
+    270
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:3:gTree::td",
+   "text": "3ˣASM TERM F MTS 0.64 SN",
+   "rect": [
+    10,
+    278,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    287
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:3::di",
+   "text": "Collapse",
+   "rect": [
+    27,
+    283,
+    9,
+    9
+   ],
+   "center": [
+    32,
+    287
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:3:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    41,
+    281,
+    3,
+    12
+   ],
+   "center": [
+    43,
+    287
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:3:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    44,
+    281,
+    16,
+    12
+   ],
+   "center": [
+    52,
+    287
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:40:gTree::td",
+   "text": "1ˣMOUN SPRING TERM",
+   "rect": [
+    10,
+    296,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    305
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:40::di",
+   "text": "Collapse",
+   "rect": [
+    43,
+    301,
+    9,
+    9
+   ],
+   "center": [
+    48,
+    305
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:40:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    57,
+    299,
+    3,
+    12
+   ],
+   "center": [
+    59,
+    305
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:40:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    60,
+    299,
+    16,
+    12
+   ],
+   "center": [
+    68,
+    305
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:41:gTree::td",
+   "text": "0.04gX10CrNi18-8",
+   "rect": [
+    10,
+    314,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    323
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:41::di",
+   "text": "Expand",
+   "rect": [
+    59,
+    318,
+    9,
+    9
+   ],
+   "center": [
+    64,
+    323
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:41:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    73,
+    317,
+    3,
+    12
+   ],
+   "center": [
+    75,
+    323
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:41:dc3:iTreeMat",
+   "text": "材料",
+   "rect": [
+    76,
+    317,
+    16,
+    12
+   ],
+   "center": [
+    84,
+    323
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:53:gTree::td",
+   "text": "1ˣTERM F MTS 0.64 F.SN3",
+   "rect": [
+    10,
+    331,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    340
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:53::di",
+   "text": "Collapse",
+   "rect": [
+    43,
+    336,
+    9,
+    9
+   ],
+   "center": [
+    48,
+    341
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:53:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    57,
+    335,
+    3,
+    12
+   ],
+   "center": [
+    59,
+    341
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:53:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    60,
+    335,
+    16,
+    12
+   ],
+   "center": [
+    68,
+    341
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:54:gTree::td",
+   "text": "0.001gEp-Sn",
+   "rect": [
+    10,
+    349,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    358
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:54::di",
+   "text": "Expand",
+   "rect": [
+    59,
+    354,
+    9,
+    9
+   ],
+   "center": [
+    64,
+    358
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:54:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    73,
+    352,
+    3,
+    12
+   ],
+   "center": [
+    75,
+    358
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:54:dc3:iTreeMat",
+   "text": "材料",
+   "rect": [
+    76,
+    352,
+    16,
+    12
+   ],
+   "center": [
+    84,
+    358
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:57:gTree::td",
+   "text": "0.092gCuNi3Si1Mg",
+   "rect": [
+    10,
+    367,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    376
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:57::di",
+   "text": "Expand",
+   "rect": [
+    59,
+    371,
+    9,
+    9
+   ],
+   "center": [
+    64,
+    376
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:57:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    73,
+    370,
+    3,
+    12
+   ],
+   "center": [
+    75,
+    376
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:57:dc3:iTreeMat",
+   "text": "材料",
+   "rect": [
+    76,
+    370,
+    16,
+    12
+   ],
+   "center": [
+    84,
+    376
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:4:gTree::td",
+   "text": "1ˣCover Assembly",
+   "rect": [
+    10,
+    384,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    393
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:4::di",
+   "text": "Collapse",
+   "rect": [
+    27,
+    389,
+    9,
+    9
+   ],
+   "center": [
+    32,
+    394
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:4:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    41,
+    388,
+    3,
+    12
+   ],
+   "center": [
+    43,
+    394
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:4:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    44,
+    388,
+    16,
+    12
+   ],
+   "center": [
+    52,
+    394
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:67:gTree::td",
+   "text": "1ˣCover 32 Position MQS Reverse - Blue",
+   "rect": [
+    10,
+    402,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    411
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:67::di",
+   "text": "Collapse",
+   "rect": [
+    43,
+    407,
+    9,
+    9
+   ],
+   "center": [
+    48,
+    411
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:67:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    57,
+    405,
+    3,
+    12
+   ],
+   "center": [
+    59,
+    411
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:67:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    60,
+    405,
+    16,
+    12
+   ],
+   "center": [
+    68,
+    411
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:68:gTree::td",
+   "text": "4.73gPBT-GF20",
+   "rect": [
+    10,
+    420,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    429
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:68::di",
+   "text": "Expand",
+   "rect": [
+    59,
+    425,
+    9,
+    9
+   ],
+   "center": [
+    64,
+    429
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:68:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    73,
+    423,
+    3,
+    12
+   ],
+   "center": [
+    75,
+    429
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:68:dc3:iTreeMat",
+   "text": "材料",
+   "rect": [
+    76,
+    423,
+    16,
+    12
+   ],
+   "center": [
+    84,
+    429
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:73:gTree::td",
+   "text": "1ˣLever - Natural",
+   "rect": [
+    10,
+    438,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    446
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:73::di",
+   "text": "Collapse",
+   "rect": [
+    43,
+    442,
+    9,
+    9
+   ],
+   "center": [
+    48,
+    447
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:73:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    57,
+    441,
+    3,
+    12
+   ],
+   "center": [
+    59,
+    447
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:73:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    60,
+    441,
+    16,
+    12
+   ],
+   "center": [
+    68,
+    447
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:74:gTree::td",
+   "text": "1.4gPBT-GF20",
+   "rect": [
+    10,
+    455,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    464
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:74::di",
+   "text": "Expand",
+   "rect": [
+    59,
+    460,
+    9,
+    9
+   ],
+   "center": [
+    64,
+    464
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:74:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    73,
+    458,
+    3,
+    12
+   ],
+   "center": [
+    75,
+    464
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:74:dc3:iTreeMat",
+   "text": "材料",
+   "rect": [
+    76,
+    458,
+    16,
+    12
+   ],
+   "center": [
+    84,
+    464
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:5:gTree::td",
+   "text": "1ˣN10707401 Tabe",
+   "rect": [
+    10,
+    473,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    482
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:5::di",
+   "text": "Collapse",
+   "rect": [
+    27,
+    478,
+    9,
+    9
+   ],
+   "center": [
+    32,
+    482
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:5:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    41,
+    476,
+    3,
+    12
+   ],
+   "center": [
+    43,
+    482
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:5:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    44,
+    476,
+    16,
+    12
+   ],
+   "center": [
+    52,
+    482
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:78:gTree::td",
+   "text": "0.024gCoroplast 8302 38MMx50M SW",
+   "rect": [
+    10,
+    491,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    500
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:78::di",
+   "text": "Expand",
+   "rect": [
+    43,
+    495,
+    9,
+    9
+   ],
+   "center": [
+    48,
+    500
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:78:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    57,
+    494,
+    3,
+    12
+   ],
+   "center": [
+    59,
+    500
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:78:dc3:iTreeSemi",
+   "text": "半成组件",
+   "rect": [
+    60,
+    494,
+    16,
+    12
+   ],
+   "center": [
+    68,
+    500
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:6:gTree::td",
+   "text": "1ˣN0370940 Wire",
+   "rect": [
+    10,
+    508,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    517
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:6::di",
+   "text": "Collapse",
+   "rect": [
+    27,
+    513,
+    9,
+    9
+   ],
+   "center": [
+    32,
+    518
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:6:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    41,
+    512,
+    3,
+    12
+   ],
+   "center": [
+    43,
+    518
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:6:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    44,
+    512,
+    16,
+    12
+   ],
+   "center": [
+    52,
+    518
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:87:gTree::td",
+   "text": "11.094gFLRY-0.35(4.3g/m)",
+   "rect": [
+    10,
+    526,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    535
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:87::di",
+   "text": "Expand",
+   "rect": [
+    43,
+    531,
+    9,
+    9
+   ],
+   "center": [
+    48,
+    535
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:87:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    57,
+    529,
+    3,
+    12
+   ],
+   "center": [
+    59,
+    535
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:87:dc3:iTreeSemi",
+   "text": "半成组件",
+   "rect": [
+    60,
+    529,
+    16,
+    12
+   ],
+   "center": [
+    68,
+    535
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:117:gTree::td",
+   "text": "1ˣN0370988 Wire",
+   "rect": [
+    10,
+    544,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    553
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:117::di",
+   "text": "Collapse",
+   "rect": [
+    27,
+    548,
+    9,
+    9
+   ],
+   "center": [
+    32,
+    553
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:117:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    41,
+    547,
+    3,
+    12
+   ],
+   "center": [
+    43,
+    553
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:117:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    44,
+    547,
+    16,
+    12
+   ],
+   "center": [
+    52,
+    553
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:118:gTree::td",
+   "text": "2.064gFLRY0.35A/T105(4.3g/m)",
+   "rect": [
+    10,
+    561,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    570
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:118::di",
+   "text": "Expand",
+   "rect": [
+    43,
+    566,
+    9,
+    9
+   ],
+   "center": [
+    48,
+    571
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:118:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    57,
+    565,
+    3,
+    12
+   ],
+   "center": [
+    59,
+    571
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:118:dc3:iTreeSemi",
+   "text": "半成组件",
+   "rect": [
+    60,
+    565,
+    16,
+    12
+   ],
+   "center": [
+    68,
+    571
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:148:gTree::td",
+   "text": "1ˣN0370935 Wire",
+   "rect": [
+    10,
+    579,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    588
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:148::di",
+   "text": "Collapse",
+   "rect": [
+    27,
+    584,
+    9,
+    9
+   ],
+   "center": [
+    32,
+    588
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:148:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    41,
+    582,
+    3,
+    12
+   ],
+   "center": [
+    43,
+    588
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:148:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    44,
+    582,
+    16,
+    12
+   ],
+   "center": [
+    52,
+    588
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:149:gTree::td",
+   "text": "10.3845gFLRY0.35A/T105(4.3g/m)",
+   "rect": [
+    10,
+    597,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    606
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:149::di",
+   "text": "Expand",
+   "rect": [
+    43,
+    602,
+    9,
+    9
+   ],
+   "center": [
+    48,
+    606
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:149:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    57,
+    600,
+    3,
+    12
+   ],
+   "center": [
+    59,
+    606
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:149:dc3:iTreeSemi",
+   "text": "半成组件",
+   "rect": [
+    60,
+    600,
+    16,
+    12
+   ],
+   "center": [
+    68,
+    606
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:150:gTree::td",
+   "text": "1ˣN0370951 Wire",
+   "rect": [
+    10,
+    615,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    623
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:150::di",
+   "text": "Collapse",
+   "rect": [
+    27,
+    619,
+    9,
+    9
+   ],
+   "center": [
+    32,
+    624
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:150:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    41,
+    618,
+    3,
+    12
+   ],
+   "center": [
+    43,
+    624
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:150:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    44,
+    618,
+    16,
+    12
+   ],
+   "center": [
+    52,
+    624
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:151:gTree::td",
+   "text": "9.3525gFLRY0.35A/T105(4.3g/m)",
+   "rect": [
+    10,
+    632,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    641
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:151::di",
+   "text": "Expand",
+   "rect": [
+    43,
+    637,
+    9,
+    9
+   ],
+   "center": [
+    48,
+    641
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:151:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    57,
+    635,
+    3,
+    12
+   ],
+   "center": [
+    59,
+    641
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:151:dc3:iTreeSemi",
+   "text": "半成组件",
+   "rect": [
+    60,
+    635,
+    16,
+    12
+   ],
+   "center": [
+    68,
+    641
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:152:gTree::td",
+   "text": "1ˣN0370977 Wire",
+   "rect": [
+    10,
+    650,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    659
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:152::di",
+   "text": "Collapse",
+   "rect": [
+    27,
+    655,
+    9,
+    9
+   ],
+   "center": [
+    32,
+    659
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:152:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    41,
+    653,
+    3,
+    12
+   ],
+   "center": [
+    43,
+    659
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:152:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    44,
+    653,
+    16,
+    12
+   ],
+   "center": [
+    52,
+    659
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:153:gTree::td",
+   "text": "28.84698gFLRY0.35A/T105(4.3g/m)",
+   "rect": [
+    10,
+    668,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    677
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:153::di",
+   "text": "Expand",
+   "rect": [
+    43,
+    672,
+    9,
+    9
+   ],
+   "center": [
+    48,
+    677
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:153:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    57,
+    671,
+    3,
+    12
+   ],
+   "center": [
+    59,
+    677
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:153:dc3:iTreeSemi",
+   "text": "半成组件",
+   "rect": [
+    60,
+    671,
+    16,
+    12
+   ],
+   "center": [
+    68,
+    677
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:154:gTree::td",
+   "text": "1ˣN0370905 Wire",
+   "rect": [
+    10,
+    685,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    694
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:154::di",
+   "text": "Collapse",
+   "rect": [
+    27,
+    690,
+    9,
+    9
+   ],
+   "center": [
+    32,
+    695
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:154:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    41,
+    689,
+    3,
+    12
+   ],
+   "center": [
+    43,
+    695
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:154:dc3:iTreeComp",
+   "text": "组件",
+   "rect": [
+    44,
+    689,
+    16,
+    12
+   ],
+   "center": [
+    52,
+    695
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "TD",
+   "id": "pt1:dcIngr:trStruc:155:gTree::td",
+   "text": "1.763gFLRY0.35A/T105(4.3g/m)",
+   "rect": [
+    10,
+    703,
+    271,
+    18
+   ],
+   "center": [
+    146,
+    712
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "A",
+   "id": "pt1:dcIngr:trStruc:155::di",
+   "text": "Expand",
+   "rect": [
+    43,
+    708,
+    9,
+    9
+   ],
+   "center": [
+    48,
+    712
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:155:dc3:iTreeNoMulti",
+   "text": "",
+   "rect": [
+    57,
+    706,
+    3,
+    12
+   ],
+   "center": [
+    59,
+    712
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "tree",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:trStruc:155:dc3:iTreeSemi",
+   "text": "半成组件",
+   "rect": [
+    60,
+    706,
+    16,
+    12
+   ],
+   "center": [
+    68,
+    712
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "A",
+   "id": "pt1:dcIngr:psIngredients::i",
+   "text": "Collapse Pane",
+   "rect": [
+    940,
+    959,
+    7,
+    24
+   ],
+   "center": [
+    944,
+    971
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "详情",
+   "rect": [
+    950,
+    119,
+    707,
+    22
+   ],
+   "center": [
+    1304,
+    130
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "详情",
+   "rect": [
+    950,
+    124,
+    26,
+    16
+   ],
+   "center": [
+    963,
+    132
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "普通信息",
+   "rect": [
+    953,
+    143,
+    702,
+    21
+   ],
+   "center": [
+    1304,
+    154
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "A",
+   "id": "pt1:dcIngr:dcDtail:sdhCommonInformation::_afrDscl",
+   "text": "Collapse 普通信息",
+   "rect": [
+    954,
+    144,
+    13,
+    20
+   ],
+   "center": [
+    960,
+    154
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:sdhCommonInformation::_afrTtxt",
+   "text": "普通信息",
+   "rect": [
+    969,
+    143,
+    44,
+    21
+   ],
+   "center": [
+    991,
+    154
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:sdhCommonInformation::_afrStr",
+   "text": "",
+   "rect": [
+    1015,
+    143,
+    640,
+    21
+   ],
+   "center": [
+    1335,
+    154
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "类型 组件 (组件单元) ID / 版本 1542074870 / 0.01 节",
+   "rect": [
+    962,
+    164,
+    394,
+    170
+   ],
+   "center": [
+    1159,
+    249
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "类型",
+   "rect": [
+    962,
+    164,
+    150,
+    24
+   ],
+   "center": [
+    1037,
+    176
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "组件 (组件单元)",
+   "rect": [
+    1112,
+    164,
+    244,
+    24
+   ],
+   "center": [
+    1234,
+    176
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "组件 (组件单元)",
+   "rect": [
+    1121,
+    166,
+    78,
+    22
+   ],
+   "center": [
+    1160,
+    177
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "ID / 版本",
+   "rect": [
+    962,
+    188,
+    150,
+    20
+   ],
+   "center": [
+    1037,
+    198
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "1542074870 / 0.01",
+   "rect": [
+    1112,
+    188,
+    244,
+    20
+   ],
+   "center": [
+    1234,
+    198
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "1542074870 / 0.01",
+   "rect": [
+    1121,
+    190,
+    92,
+    14
+   ],
+   "center": [
+    1167,
+    197
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "节点ID",
+   "rect": [
+    962,
+    208,
+    150,
+    20
+   ],
+   "center": [
+    1037,
+    218
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "1542074870",
+   "rect": [
+    1112,
+    208,
+    244,
+    20
+   ],
+   "center": [
+    1234,
+    218
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "节点数量计算",
+   "rect": [
+    962,
+    228,
+    150,
+    20
+   ],
+   "center": [
+    1037,
+    238
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "272",
+   "rect": [
+    1112,
+    228,
+    244,
+    20
+   ],
+   "center": [
+    1234,
+    238
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "命名",
+   "rect": [
+    962,
+    248,
+    150,
+    24
+   ],
+   "center": [
+    1037,
+    260
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "*",
+   "rect": [
+    1112,
+    248,
+    244,
+    24
+   ],
+   "center": [
+    1234,
+    260
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "*",
+   "rect": [
+    1114,
+    250,
+    183,
+    22
+   ],
+   "center": [
+    1205,
+    261
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "INPUT",
+   "id": "pt1:dcIngr:dcDtail:itDescription::content",
+   "text": "LTGS.TUERSTEUERGER",
+   "rect": [
+    1116,
+    252,
+    170,
+    17
+   ],
+   "center": [
+    1201,
+    261
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "零件/条目 号",
+   "rect": [
+    962,
+    272,
+    150,
+    21
+   ],
+   "center": [
+    1037,
+    283
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "INPUT",
+   "id": "pt1:dcIngr:dcDtail:itPartItemNo::content",
+   "text": "30G971558AB",
+   "rect": [
+    1116,
+    275,
+    170,
+    17
+   ],
+   "center": [
+    1201,
+    284
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "初级的MDS",
+   "rect": [
+    962,
+    293,
+    150,
+    21
+   ],
+   "center": [
+    1037,
+    304
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "INPUT",
+   "id": "pt1:dcIngr:dcDtail:sbcDevSample::content",
+   "text": "t",
+   "rect": [
+    1116,
+    298,
+    13,
+    13
+   ],
+   "center": [
+    1122,
+    305
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "多源的",
+   "rect": [
+    962,
+    314,
+    150,
+    20
+   ],
+   "center": [
+    1037,
+    324
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "否",
+   "rect": [
+    1112,
+    314,
+    244,
+    20
+   ],
+   "center": [
+    1234,
+    324
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "日期",
+   "rect": [
+    953,
+    335,
+    702,
+    21
+   ],
+   "center": [
+    1304,
+    346
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "A",
+   "id": "pt1:dcIngr:dcDtail:sdhDates::_afrDscl",
+   "text": "Collapse 日期",
+   "rect": [
+    954,
+    336,
+    13,
+    20
+   ],
+   "center": [
+    960,
+    346
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:sdhDates::_afrTtxt",
+   "text": "日期",
+   "rect": [
+    969,
+    335,
+    22,
+    21
+   ],
+   "center": [
+    980,
+    346
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:sdhDates::_afrStr",
+   "text": "",
+   "rect": [
+    991,
+    335,
+    664,
+    21
+   ],
+   "center": [
+    1323,
+    346
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "创建日期 2026-11-27 检验/发布 日期 无效 建议",
+   "rect": [
+    962,
+    356,
+    230,
+    50
+   ],
+   "center": [
+    1077,
+    381
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "创建日期",
+   "rect": [
+    962,
+    356,
+    150,
+    25
+   ],
+   "center": [
+    1037,
+    369
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "2026-11-27",
+   "rect": [
+    1112,
+    356,
+    80,
+    25
+   ],
+   "center": [
+    1152,
+    369
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "2026-11-27",
+   "rect": [
+    1114,
+    358,
+    56,
+    23
+   ],
+   "center": [
+    1142,
+    370
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:dcDtail:ctb9::icon",
+   "text": "帮助",
+   "rect": [
+    1176,
+    362,
+    22,
+    16
+   ],
+   "center": [
+    1187,
+    370
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "检验/发布 日期",
+   "rect": [
+    962,
+    381,
+    150,
+    25
+   ],
+   "center": [
+    1037,
+    394
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "无效 建议",
+   "rect": [
+    1112,
+    381,
+    80,
+    25
+   ],
+   "center": [
+    1152,
+    394
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "无效 建议",
+   "rect": [
+    1114,
+    383,
+    78,
+    23
+   ],
+   "center": [
+    1153,
+    395
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "无效",
+   "rect": [
+    1114,
+    383,
+    22,
+    23
+   ],
+   "center": [
+    1125,
+    395
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "建议",
+   "rect": [
+    1136,
+    383,
+    56,
+    23
+   ],
+   "center": [
+    1164,
+    395
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:dcDtail:ctb6::icon",
+   "text": "帮助",
+   "rect": [
+    1142,
+    387,
+    22,
+    16
+   ],
+   "center": [
+    1153,
+    395
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "建议",
+   "rect": [
+    1164,
+    384,
+    55,
+    21
+   ],
+   "center": [
+    1192,
+    395
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "A",
+   "id": "",
+   "text": "建议",
+   "rect": [
+    1165,
+    385,
+    53,
+    19
+   ],
+   "center": [
+    1192,
+    395
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:dcDtail:ctb13::icon",
+   "text": "",
+   "rect": [
+    1165,
+    387,
+    22,
+    16
+   ],
+   "center": [
+    1176,
+    395
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "数量和重量",
+   "rect": [
+    953,
+    407,
+    702,
+    21
+   ],
+   "center": [
+    1304,
+    417
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "A",
+   "id": "pt1:dcIngr:dcDtail:sdhAmountsAndWeights::_afrDscl",
+   "text": "Collapse 数量和重量",
+   "rect": [
+    954,
+    407,
+    13,
+    20
+   ],
+   "center": [
+    960,
+    417
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:sdhAmountsAndWeights::_afrTtxt",
+   "text": "数量和重量",
+   "rect": [
+    969,
+    407,
+    55,
+    21
+   ],
+   "center": [
+    996,
+    417
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:sdhAmountsAndWeights::_afrStr",
+   "text": "",
+   "rect": [
+    1026,
+    407,
+    629,
+    21
+   ],
+   "center": [
+    1340,
+    417
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "单个的测量重量 mg g kg * 单个的计算重量 75.29748g 偏差 5",
+   "rect": [
+    962,
+    428,
+    295,
+    66
+   ],
+   "center": [
+    1110,
+    461
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "单个的测量重量",
+   "rect": [
+    962,
+    428,
+    150,
+    21
+   ],
+   "center": [
+    1037,
+    438
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "mg g kg *",
+   "rect": [
+    1112,
+    428,
+    145,
+    21
+   ],
+   "center": [
+    1185,
+    438
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "mg g kg *",
+   "rect": [
+    1114,
+    430,
+    143,
+    19
+   ],
+   "center": [
+    1186,
+    439
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "INPUT",
+   "id": "pt1:dcIngr:dcDtail:itWeight::content",
+   "text": "11.7",
+   "rect": [
+    1116,
+    431,
+    90,
+    17
+   ],
+   "center": [
+    1161,
+    439
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "mg g kg",
+   "rect": [
+    1207,
+    430,
+    41,
+    19
+   ],
+   "center": [
+    1227,
+    439
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "SELECT",
+   "id": "pt1:dcIngr:dcDtail:selectOneChoice3::content",
+   "text": "mg g kg",
+   "rect": [
+    1209,
+    431,
+    38,
+    17
+   ],
+   "center": [
+    1227,
+    439
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "*",
+   "rect": [
+    1247,
+    430,
+    10,
+    19
+   ],
+   "center": [
+    1252,
+    439
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "单个的计算重量",
+   "rect": [
+    962,
+    449,
+    150,
+    20
+   ],
+   "center": [
+    1037,
+    459
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "75.29748g",
+   "rect": [
+    1112,
+    449,
+    145,
+    20
+   ],
+   "center": [
+    1185,
+    459
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "偏差",
+   "rect": [
+    962,
+    469,
+    150,
+    25
+   ],
+   "center": [
+    1037,
+    482
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "543.568%",
+   "rect": [
+    1112,
+    469,
+    145,
+    25
+   ],
+   "center": [
+    1185,
+    482
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "543.568%",
+   "rect": [
+    1121,
+    471,
+    50,
+    23
+   ],
+   "center": [
+    1146,
+    483
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:dcDtail:ctbHlpDv::icon",
+   "text": "帮助",
+   "rect": [
+    1185,
+    475,
+    22,
+    16
+   ],
+   "center": [
+    1196,
+    483
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "SCIP",
+   "rect": [
+    953,
+    495,
+    702,
+    21
+   ],
+   "center": [
+    1304,
+    505
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "A",
+   "id": "pt1:dcIngr:dcDtail:sdhComponentScipInformation::_afrDscl",
+   "text": "Collapse SCIP",
+   "rect": [
+    954,
+    495,
+    13,
+    20
+   ],
+   "center": [
+    960,
+    505
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:sdhComponentScipInformation::_afrTtxt",
+   "text": "SCIP",
+   "rect": [
+    969,
+    495,
+    27,
+    21
+   ],
+   "center": [
+    982,
+    505
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:sdhComponentScipInformation::_afrStr",
+   "text": "",
+   "rect": [
+    998,
+    495,
+    657,
+    21
+   ],
+   "center": [
+    1326,
+    505
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "SCIP 编号 SCIP 提交编号 欧盟生产 欧盟生产的 欧盟进口的 欧盟生产的",
+   "rect": [
+    962,
+    516,
+    622,
+    151
+   ],
+   "center": [
+    1273,
+    591
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "SCIP 编号",
+   "rect": [
+    962,
+    516,
+    150,
+    21
+   ],
+   "center": [
+    1037,
+    526
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "INPUT",
+   "id": "pt1:dcIngr:dcDtail:itSCIP_NUM::content",
+   "text": "",
+   "rect": [
+    1116,
+    519,
+    170,
+    17
+   ],
+   "center": [
+    1201,
+    527
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "SCIP 提交编号",
+   "rect": [
+    962,
+    537,
+    150,
+    21
+   ],
+   "center": [
+    1037,
+    548
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "INPUT",
+   "id": "pt1:dcIngr:dcDtail:itSCIP_SUB_NUM::content",
+   "text": "",
+   "rect": [
+    1116,
+    540,
+    170,
+    17
+   ],
+   "center": [
+    1201,
+    549
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "欧盟生产",
+   "rect": [
+    962,
+    558,
+    150,
+    21
+   ],
+   "center": [
+    1037,
+    569
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "欧盟生产的 欧盟进口的 欧盟生产的和进口的 无数据",
+   "rect": [
+    1112,
+    558,
+    472,
+    21
+   ],
+   "center": [
+    1348,
+    569
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "SELECT",
+   "id": "pt1:dcIngr:dcDtail:socPiEU::content",
+   "text": "欧盟生产的 欧盟进口的 欧盟生产的和进口的 无数据",
+   "rect": [
+    1116,
+    561,
+    121,
+    17
+   ],
+   "center": [
+    1176,
+    570
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "物品类别",
+   "rect": [
+    962,
+    579,
+    150,
+    25
+   ],
+   "center": [
+    1037,
+    592
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:dcDtail:ctbAddTaricCode::icon",
+   "text": "添加",
+   "rect": [
+    1128,
+    585,
+    22,
+    16
+   ],
+   "center": [
+    1139,
+    593
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:dcDtail:ctbDeleteTaricCode::icon",
+   "text": "删除",
+   "rect": [
+    1151,
+    585,
+    22,
+    16
+   ],
+   "center": [
+    1162,
+    593
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:dcDtail:btnResetArticleCategory::icon",
+   "text": "将所有物品类别重置为默认",
+   "rect": [
+    1175,
+    585,
+    22,
+    16
+   ],
+   "center": [
+    1186,
+    593
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "关税代码 说明级别1 说明级别2 说明级别3 说明级别 4 - 10 87089",
+   "rect": [
+    1112,
+    604,
+    472,
+    41
+   ],
+   "center": [
+    1348,
+    625
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:componentTaricCodeList:0:cTrcCd",
+   "text": "8708999790",
+   "rect": [
+    1115,
+    627,
+    65,
+    19
+   ],
+   "center": [
+    1147,
+    637
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:componentTaricCodeList:0:cTrDesc1",
+   "text": "Vehicles, aircraft, vessels and associat",
+   "rect": [
+    1180,
+    627,
+    65,
+    19
+   ],
+   "center": [
+    1212,
+    637
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:componentTaricCodeList:0:cTrDesc2",
+   "text": "Vehicles other than railway or tramway r",
+   "rect": [
+    1245,
+    627,
+    65,
+    19
+   ],
+   "center": [
+    1277,
+    637
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:componentTaricCodeList:0:cTrDesc3",
+   "text": "Parts and accessories of the motor vehic",
+   "rect": [
+    1310,
+    627,
+    65,
+    19
+   ],
+   "center": [
+    1342,
+    637
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:componentTaricCodeList:0:cTrDesc4to10",
+   "text": "Other parts and accessories > Other > Ot",
+   "rect": [
+    1375,
+    627,
+    187,
+    19
+   ],
+   "center": [
+    1468,
+    637
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:componentTaricCodeList:0:descRest",
+   "text": "",
+   "rect": [
+    1562,
+    627,
+    21,
+    19
+   ],
+   "center": [
+    1572,
+    637
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "A",
+   "id": "pt1:dcIngr:dcDtail:componentTaricCodeList:0:cImg1",
+   "text": "物品类别描述",
+   "rect": [
+    1564,
+    628,
+    16,
+    14
+   ],
+   "center": [
+    1572,
+    635
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:dcDtail:componentTaricCodeList:0:cImg1::icon",
+   "text": "物品类别描述",
+   "rect": [
+    1564,
+    628,
+    16,
+    16
+   ],
+   "center": [
+    1572,
+    636
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "需要SVHC安全使用说明",
+   "rect": [
+    962,
+    645,
+    150,
+    22
+   ],
+   "center": [
+    1037,
+    656
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "INPUT",
+   "id": "pt1:dcIngr:dcDtail:safeuse1::content",
+   "text": "t",
+   "rect": [
+    1126,
+    651,
+    13,
+    13
+   ],
+   "center": [
+    1132,
+    658
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "产品碳足迹",
+   "rect": [
+    953,
+    668,
+    702,
+    21
+   ],
+   "center": [
+    1304,
+    678
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "A",
+   "id": "pt1:dcIngr:dcDtail:sdh1::_afrDscl",
+   "text": "Collapse 产品碳足迹",
+   "rect": [
+    954,
+    668,
+    13,
+    20
+   ],
+   "center": [
+    960,
+    678
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:sdh1::_afrTtxt",
+   "text": "产品碳足迹",
+   "rect": [
+    969,
+    668,
+    55,
+    21
+   ],
+   "center": [
+    996,
+    678
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "pt1:dcIngr:dcDtail:sdh1::_afrStr",
+   "text": "",
+   "rect": [
+    1024,
+    668,
+    631,
+    21
+   ],
+   "center": [
+    1339,
+    678
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "参考MDS的PCF - 每个生产站点的PCF 展示停产的生产基地 区域 国家/地",
+   "rect": [
+    962,
+    689,
+    672,
+    118
+   ],
+   "center": [
+    1298,
+    748
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "参考MDS的PCF",
+   "rect": [
+    962,
+    689,
+    150,
+    25
+   ],
+   "center": [
+    1037,
+    701
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "-",
+   "rect": [
+    1112,
+    689,
+    522,
+    25
+   ],
+   "center": [
+    1373,
+    701
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "-",
+   "rect": [
+    1114,
+    691,
+    520,
+    23
+   ],
+   "center": [
+    1374,
+    702
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "-",
+   "rect": [
+    1119,
+    692,
+    4,
+    21
+   ],
+   "center": [
+    1121,
+    702
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:dcDtail:b3::icon",
+   "text": "帮助",
+   "rect": [
+    1124,
+    695,
+    22,
+    16
+   ],
+   "center": [
+    1135,
+    703
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "每个生产站点的PCF",
+   "rect": [
+    962,
+    714,
+    150,
+    25
+   ],
+   "center": [
+    1037,
+    726
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "展示停产的生产基地",
+   "rect": [
+    1112,
+    714,
+    522,
+    25
+   ],
+   "center": [
+    1373,
+    726
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "展示停产的生产基地",
+   "rect": [
+    1114,
+    716,
+    167,
+    23
+   ],
+   "center": [
+    1197,
+    727
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "展示停产的生产基地",
+   "rect": [
+    1122,
+    716,
+    159,
+    23
+   ],
+   "center": [
+    1201,
+    727
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "IMG",
+   "id": "pt1:dcIngr:dcDtail:b6::icon",
+   "text": "编辑所选生产站点",
+   "rect": [
+    1128,
+    720,
+    22,
+    16
+   ],
+   "center": [
+    1139,
+    728
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "INPUT",
+   "id": "pt1:dcIngr:dcDtail:sbcDiscont::content",
+   "text": "t",
+   "rect": [
+    1164,
+    722,
+    13,
+    13
+   ],
+   "center": [
+    1171,
+    728
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "展示停产的生产基地",
+   "rect": [
+    1182,
+    717,
+    109,
+    21
+   ],
+   "center": [
+    1237,
+    727
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "展示停产的生产基地",
+   "rect": [
+    1190,
+    718,
+    101,
+    18
+   ],
+   "center": [
+    1241,
+    727
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "detail",
+   "tag": "TD",
+   "id": "",
+   "text": "区域 国家/地区 邮编 PCF总量（包括生物成因） 时间段 TeR TiR Ge",
+   "rect": [
+    1112,
+    739,
+    522,
+    68
+   ],
+   "center": [
+    1373,
+    773
+   ],
+   "disabled": false,
+   "covered": null
+  },
+  {
+   "group": "other",
+   "tag": "A",
+   "id": "pt1:psMdsDetail::i",
+   "text": "Restore Pane",
+   "rect": [
+    1646,
+    1024,
+    23,
+    14
+   ],
+   "center": [
+    1658,
+    1030
+   ],
+   "disabled": false,
+   "covered": "DIV.xyb"
+  },
+  {
+   "group": "other",
+   "tag": "A",
+   "id": "pt1:pt_psClipboard::i",
+   "text": "Restore Pane",
+   "rect": [
+    1678,
+    996,
+    7,
+    24
+   ],
+   "center": [
+    1682,
+    1008
+   ],
+   "disabled": false,
+   "covered": null
+  }
+ ],
+ "tree": [
+  {
+   "level": 1,
+   "selected": true,
+   "text": "LTGS.TUERSTEUERGER"
+  },
+  {
+   "level": 2,
+   "selected": false,
+   "text": "1ˣ32 Position MQS Rec. Housing - Natural"
+  },
+  {
+   "level": 3,
+   "selected": false,
+   "text": "3.1595gPBT 3020-201"
+  },
+  {
+   "level": 2,
+   "selected": false,
+   "text": "13ˣASM TERM F MTS 0.64 SN"
+  },
+  {
+   "level": 3,
+   "selected": false,
+   "text": "1ˣMOUN SPRING TERM"
+  },
+  {
+   "level": 4,
+   "selected": false,
+   "text": "0.04gX10CrNi18-8"
+  },
+  {
+   "level": 3,
+   "selected": false,
+   "text": "1ˣTERM F MTS 0.64 SN"
+  },
+  {
+   "level": 4,
+   "selected": false,
+   "text": "0.012gSn (hot-dip plating)"
+  },
+  {
+   "level": 4,
+   "selected": false,
+   "text": "0.108gCuNi3Si1Mg"
+  },
+  {
+   "level": 2,
+   "selected": false,
+   "text": "3ˣASM TERM F MTS 0.64 SN"
+  },
+  {
+   "level": 3,
+   "selected": false,
+   "text": "1ˣMOUN SPRING TERM"
+  },
+  {
+   "level": 4,
+   "selected": false,
+   "text": "0.04gX10CrNi18-8"
+  },
+  {
+   "level": 3,
+   "selected": false,
+   "text": "1ˣTERM F MTS 0.64 F.SN3"
+  },
+  {
+   "level": 4,
+   "selected": false,
+   "text": "0.001gEp-Sn"
+  },
+  {
+   "level": 4,
+   "selected": false,
+   "text": "0.092gCuNi3Si1Mg"
+  },
+  {
+   "level": 2,
+   "selected": false,
+   "text": "1ˣCover Assembly"
+  },
+  {
+   "level": 3,
+   "selected": false,
+   "text": "1ˣCover 32 Position MQS Reverse - Blue"
+  },
+  {
+   "level": 4,
+   "selected": false,
+   "text": "4.73gPBT-GF20"
+  },
+  {
+   "level": 3,
+   "selected": false,
+   "text": "1ˣLever - Natural"
+  },
+  {
+   "level": 4,
+   "selected": false,
+   "text": "1.4gPBT-GF20"
+  },
+  {
+   "level": 2,
+   "selected": false,
+   "text": "1ˣN10707401 Tabe"
+  },
+  {
+   "level": 3,
+   "selected": false,
+   "text": "0.024gCoroplast 8302 38MMx50M SW"
+  },
+  {
+   "level": 2,
+   "selected": false,
+   "text": "1ˣN0370940 Wire"
+  },
+  {
+   "level": 3,
+   "selected": false,
+   "text": "11.094gFLRY-0.35(4.3g/m)"
+  },
+  {
+   "level": 2,
+   "selected": false,
+   "text": "1ˣN0370988 Wire"
+  },
+  {
+   "level": 3,
+   "selected": false,
+   "text": "2.064gFLRY0.35A/T105(4.3g/m)"
+  },
+  {
+   "level": 2,
+   "selected": false,
+   "text": "1ˣN0370935 Wire"
+  },
+  {
+   "level": 3,
+   "selected": false,
+   "text": "10.3845gFLRY0.35A/T105(4.3g/m)"
+  },
+  {
+   "level": 2,
+   "selected": false,
+   "text": "1ˣN0370951 Wire"
+  },
+  {
+   "level": 3,
+   "selected": false,
+   "text": "9.3525gFLRY0.35A/T105(4.3g/m)"
+  },
+  {
+   "level": 2,
+   "selected": false,
+   "text": "1ˣN0370977 Wire"
+  },
+  {
+   "level": 3,
+   "selected": false,
+   "text": "28.84698gFLRY0.35A/T105(4.3g/m)"
+  },
+  {
+   "level": 2,
+   "selected": false,
+   "text": "1ˣN0370905 Wire"
+  },
+  {
+   "level": 3,
+   "selected": false,
+   "text": "1.763gFLRY0.35A/T105(4.3g/m)"
+  }
+ ]
+}

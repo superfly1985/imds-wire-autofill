@@ -1,0 +1,67 @@
+async page => {
+  const T = {};
+  const t = (k) => { T[k] = Date.now(); };
+  const sleep = ms => page.waitForTimeout(ms);
+  const getFrame = () => page.frames().find(f => f.url().includes('lookupDatasheet'));
+  async function poll(descFn, timeoutMs, interval) {
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) { if (await descFn()) return Date.now() - start; await sleep(interval || 300); }
+    return -1;
+  }
+  t('s2_cb');
+  let frame = getFrame();
+  const off = await page.evaluate(() => { const f = Array.from(document.querySelectorAll('iframe')).find(x => x.src && x.src.includes('lookupDatasheet')); const r = f.getBoundingClientRect(); return { left: r.left, top: r.top }; });
+  const cbState = await frame.evaluate(() => { const c1 = document.querySelector('input[id$="sbcAcceptedMDSs::content"]'); const c2 = document.querySelector('input[id$="sbcPublishedMDSs::content"]'); const b = { c1: c1.checked, c2: c2.checked }; if (!c1.checked) c1.click(); if (!c2.checked) c2.click(); return b; });
+  const w2 = await poll(async () => { const f = getFrame(); return f && await f.evaluate(() => document.querySelector('input[id$="sbcAcceptedMDSs::content"]').checked && document.querySelector('input[id$="sbcPublishedMDSs::content"]').checked); }, 10000, 400);
+  if (w2 < 0) return 'cb timeout';
+  t('s2_done');
+  t('s3_type');
+  frame = getFrame();
+  let c = await frame.evaluate(() => { const i = document.querySelector('input[id$="itModuleId::content"]'); const r = i.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; });
+  await page.mouse.click(off.left + c.x, off.top + c.y); await sleep(400);
+  await page.keyboard.press('Control+a'); await sleep(150);
+  await page.keyboard.type('554060288'); await sleep(400);
+  await page.keyboard.press('Tab');
+  const w3 = await poll(async () => { const f = getFrame(); return f && await f.evaluate(() => document.querySelector('input[id$="itModuleId::content"]').value === '554060288'); }, 8000, 250);
+  if (w3 < 0) return 'id commit timeout';
+  t('s3_committed');
+  t('s4_search');
+  frame = getFrame();
+  c = await frame.evaluate(() => { const vis = el => !!(el.offsetParent || el.getClientRects().length); const el = Array.from(document.querySelectorAll('[role=button], button, a')).filter(vis).find(e => e.textContent.replace(/\s+/g, ' ').trim().startsWith('查找')); const r = el.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; });
+  await page.mouse.click(off.left + c.x, off.top + c.y);
+  const w4 = await poll(async () => { const f = getFrame(); return f && await f.evaluate(() => { const m = document.body.textContent.match(/找到的记录总和\s*(\d+)/); return m && parseInt(m[1]) > 0; }); }, 25000, 300);
+  if (w4 < 0) return 'search timeout';
+  t('s4_results');
+  const beforeCount = await page.evaluate(() => { const vis = el => !!(el.offsetParent || el.getClientRects().length); const tr = Array.from(document.querySelectorAll('[role="tree"]')).filter(vis)[0]; return tr.querySelectorAll('[role="treeitem"]').length; });
+  t('s5_dblclick');
+  frame = getFrame();
+  c = await frame.evaluate(() => { const vis = el => !!(el.offsetParent || el.getClientRects().length); const grids = Array.from(document.querySelectorAll('[role="grid"]')).filter(vis); const grid = grids.find(g => g.textContent.includes('554060288')); const rows = Array.from(grid.querySelectorAll('[role="row"]')).filter(r2 => r2.querySelectorAll('[role="gridcell"]').length > 2); const r = rows[0].getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; });
+  await page.mouse.dblclick(off.left + c.x, off.top + c.y);
+  const w5 = await poll(async () => await page.evaluate((n) => { const vis = el => !!(el.offsetParent || el.getClientRects().length); const tr = Array.from(document.querySelectorAll('[role="tree"]')).filter(vis)[0]; return tr.querySelectorAll('[role="treeitem"]').length > n; }, beforeCount), 15000, 300);
+  if (w5 < 0) return 'tree add timeout';
+  t('s5_in_tree');
+  t('s6_qty');
+  c = await page.evaluate(() => { const vis = el => !!(el.offsetParent || el.getClientRects().length); const tr = Array.from(document.querySelectorAll('[role="tree"]')).filter(vis)[0]; const items = Array.from(tr.querySelectorAll('[role="treeitem"]')); const el = items.find(i => i.textContent.trim().startsWith('0ˣ')) || items[items.length - 1]; const r = el.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; });
+  await page.mouse.click(c.x, c.y);
+  const w6a = await poll(async () => await page.evaluate(() => { const vis = el => !!(el.offsetParent || el.getClientRects().length); return Array.from(document.querySelectorAll('input[type=text]')).filter(vis).some(i => i.id.includes('insQuantity')); }), 10000, 250);
+  if (w6a < 0) return 'qty input timeout';
+  c = await page.evaluate(() => { const vis = el => !!(el.offsetParent || el.getClientRects().length); const i = Array.from(document.querySelectorAll('input[type=text]')).filter(vis).find(i2 => i2.id.includes('insQuantity')); const r = i.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; });
+  await page.mouse.click(c.x, c.y); await sleep(300);
+  await page.keyboard.press('Control+a'); await sleep(150);
+  await page.keyboard.type('3'); await sleep(300);
+  await page.keyboard.press('Tab');
+  const w6 = await poll(async () => await page.evaluate(() => { const vis = el => !!(el.offsetParent || el.getClientRects().length); const tr = Array.from(document.querySelectorAll('[role="tree"]')).filter(vis)[0]; return Array.from(tr.querySelectorAll('[role="treeitem"]')).some(i => i.textContent.trim().startsWith('3ˣ')); }), 10000, 300);
+  if (w6 < 0) return 'qty timeout';
+  t('s6_done');
+  t('s7_save');
+  c = await page.evaluate(() => { const vis = el => !!(el.offsetParent || el.getClientRects().length); const img = Array.from(document.querySelectorAll('img')).filter(vis).find(i => i.alt === '保存'); const btn = img.closest('a, [role=button]'); const r = btn.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; });
+  await page.mouse.click(c.x, c.y);
+  const w7 = await poll(async () => await page.evaluate(() => { const vis = el => !!(el.offsetParent || el.getClientRects().length); const img = Array.from(document.querySelectorAll('img')).filter(vis).find(i => i.alt === '保存'); const btn = img.closest('a, [role=button]'); return btn.getAttribute('aria-disabled') === 'true' || btn.className.includes('disabled'); }), 25000, 400);
+  if (w7 < 0) return 'save timeout';
+  t('s7_saved');
+  const keys = Object.keys(T);
+  const deltas = {};
+  for (let i = 1; i < keys.length; i++) deltas[keys[i - 1] + '->' + keys[i]] = T[keys[i]] - T[keys[i - 1]];
+  deltas.TOTAL_s2_to_s7 = T.s7_saved - T.s2_cb;
+  return JSON.stringify({ deltas, cbBefore: cbState, waits: { w2: w2, w3: w3, w4: w4, w5: w5, w6: w6, w7: w7 } });
+}

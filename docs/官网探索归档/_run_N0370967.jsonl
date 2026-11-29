@@ -1,0 +1,9 @@
+{"t": 0.41, "lv": "info", "step": "S0_页面", "tab": "成分 *", "rows": 35, "dirty": true, "sel": "LTGS.TUERSTEUERGER"}
+{"t": 0.43, "lv": 1, "step": "S1_选中根", "sel": "LTGS.TUERSTEUERGER"}
+{"t": 1.92, "lv": "info", "step": "S2_复用已有节点", "rows": 35, "sel": "0ˣN0370967 Wire"}
+{"t": 9.98, "lv": "info", "step": "S3_命名", "name": "N0370967 Wire", "part": "N0370967"}
+{"t": 12.27, "lv": "info", "step": "S4_弹窗", "ok": true}
+{"t": 15.8, "lv": "info", "step": "S5_查找", "row": "\tFLRY0.35A/T105(4.3g/m)\tN 0370967\t561005261 / 1\tChangchun Force Automo"}
+{"t": 19.38, "lv": 3, "step": "S6_应用", "child": "0.0gFLRY0.35A/T105(4.3g/m)"}
+{"t": 26.47, "lv": "info", "step": "S7_计算", "w": "3.956g", "exp": "3.956g"}
+{"t": 28.56, "lv": "fail", "step": "S8", "msg": "重量不对", "weight": "0.0"}

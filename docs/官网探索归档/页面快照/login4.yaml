@@ -1,0 +1,17 @@
+- generic [ref=f5e6]:
+  - banner [ref=f5e7]:
+    - button "languages" [ref=f5e11] [cursor=pointer]: 中文 (简体) (中文 (简体))˅
+    - generic [ref=f5e12]: ggusw006
+  - generic [ref=f5e15]:
+    - generic [ref=f5e18]:
+      - generic [ref=f5e19]:
+        - separator [ref=f5e20]
+        - generic [ref=f5e21]: 密码
+        - generic [ref=f5e22]:
+          - textbox "密码" [active] [ref=f5e23]
+          - button "显示密码" [ref=f5e24] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f5e25]: 
+      - button "登录" [ref=f5e27] [cursor=pointer]
+    - link "重新开始登录" [ref=f5e28] [cursor=pointer]:
+      - /url: /realms/MDSYSTEM/login-actions/restart?client_id=IMDS-PROD&tab_id=FEGi9Cp1f7k&client_data=eyJydSI6Imh0dHBzOi8vd3d3Lm1kc3lzdGVtLmNvbS9pbWRzbnQvZmFjZXMvc2FtbDIvc3AvYWNzL3Bvc3QiLCJybSI6InBvc3QifQ&skip_logout=false
+      - text: 取消

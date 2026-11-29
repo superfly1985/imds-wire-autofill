@@ -1,0 +1,222 @@
+- generic [ref=e1]:
+  - generic:
+    - generic:
+      - status
+      - generic [ref=e4]:
+        - generic [ref=e10]:
+          - generic [ref=e18]:
+            - toolbar [ref=e20]:
+              - text: Cao, Xiaobing
+              - button [ref=e21]:
+                - img "Log off" [ref=e22]
+            - toolbar [ref=e24]: Chang Chun KSD Automotive Components Co., Ltd [160826]
+          - group [ref=e26]:
+            - toolbar [ref=e28]:
+              - menubar [ref=e29]:
+                - menuitem "MDS" [ref=e30]:
+                  - link "MDS" [ref=e31]:
+                    - /url: "#"
+                - menuitem "Functions" [ref=e33]:
+                  - link "Functions" [ref=e34]:
+                    - /url: "#"
+                - menuitem "Administration" [active] [ref=e36]:
+                  - link "Administration" [ref=e37]:
+                    - /url: "#"
+                - menuitem "Help" [ref=e39]:
+                  - link "Help" [ref=e40]:
+                    - /url: "#"
+              - separator [ref=e43]
+              - button [ref=e44]:
+                - img "New" [ref=e45]
+              - generic "New" [ref=e46]
+              - generic: Button has a popup, press down arrow key to access the popup.
+              - button [disabled] [ref=e47]:
+                - img "Save" [ref=e48]
+              - separator [ref=e49]
+              - button [disabled] [ref=e50]:
+                - img "Execute check" [ref=e51]
+              - button [disabled] [ref=e52]:
+                - img "Create MDS Report" [ref=e53]
+              - generic "Create MDS Report" [ref=e54]
+              - generic: Button has a popup, press down arrow key to access the popup.
+              - separator [ref=e55]
+              - button [ref=e56]:
+                - img "Inbox" [ref=e57]
+              - generic "Inbox" [ref=e58]
+              - generic: Button has a popup, press down arrow key to access the popup.
+              - button [ref=e59]:
+                - img "Outbox" [ref=e60]
+              - generic "Outbox" [ref=e61]
+              - generic: Button has a popup, press down arrow key to access the popup.
+              - separator [ref=e62]
+              - button [ref=e63]:
+                - img "Component Search" [ref=e64]
+              - button [ref=e65]:
+                - img "Semicomponent Search" [ref=e66]
+              - button [ref=e67]:
+                - img "Material Search" [ref=e68]
+              - button [ref=e69]:
+                - img "MDS/Module Search" [ref=e70]
+              - button [ref=e71]:
+                - img "Where-Used Analysis" [ref=e72]
+        - generic [ref=e77]:
+          - generic [ref=e83]:
+            - tablist [ref=e87]:
+              - tab "MDS/Module Search" [selected] [ref=e88] [cursor=pointer]
+              - tab "Ingredients" [disabled] [ref=e89]
+              - tab "Supplier Data" [disabled] [ref=e90]
+              - tab "Recipient data" [disabled] [ref=e91]
+              - tab "Analysis" [disabled] [ref=e92]
+              - tab "MDS Request" [disabled] [ref=e93]
+            - tabpanel [ref=e97]:
+              - generic [ref=e99]:
+                - generic [ref=e101]:
+                  - generic [ref=e104]:
+                    - generic [ref=e106]:
+                      - heading "Name, ID, Version, Date" [level=1] [ref=e108]
+                      - generic [ref=e113]:
+                        - text: Name
+                        - textbox "Name" [ref=e114]
+                        - text: Part/Item No., Item- /Mat.-No., Material No.
+                        - textbox "Part/Item No., Item- /Mat.-No., Material No." [ref=e116]
+                        - text: ID
+                        - textbox "ID" [ref=e118]
+                        - combobox "Current versions" [ref=e120]:
+                          - option "Current versions" [selected]
+                          - option "All versions"
+                        - text: Preliminary MDS
+                        - combobox "Preliminary MDS" [ref=e121]:
+                          - option [selected]
+                          - option "Yes"
+                          - option "No"
+                        - separator [ref=e122]
+                        - text: Date
+                        - generic [ref=e125]:
+                          - checkbox "published / accepted / internally released" [ref=e126]
+                          - generic [ref=e127]: published / accepted / internally released
+                        - generic [ref=e129]:
+                          - checkbox "created" [ref=e130]
+                          - generic [ref=e131]: created
+                        - text: from
+                        - generic [ref=e132]:
+                          - textbox "from from" [disabled] [ref=e133]:
+                            - /placeholder: mm/dd/yyyy
+                            - text: 10/27/2026
+                          - generic: Press down arrow to access Calendar
+                        - text: to
+                        - generic [ref=e135]:
+                          - textbox "to to" [disabled] [ref=e136]:
+                            - /placeholder: mm/dd/yyyy
+                            - text: 11/27/2026
+                          - generic: Press down arrow to access Calendar
+                        - separator [ref=e138]
+                        - text: Regulation Request
+                        - generic [ref=e140]:
+                          - checkbox "Regulation Request Received request for regulation update" [ref=e141]
+                          - generic: Regulation Request
+                          - generic [ref=e142]: Received request for regulation update
+                        - text: from
+                        - generic [ref=e143]:
+                          - textbox "mm/dd/yyyy" [disabled] [ref=e144]: 10/27/2026
+                          - generic: Press down arrow to access Calendar
+                        - text: to
+                        - generic [ref=e146]:
+                          - textbox "mm/dd/yyyy" [disabled] [ref=e147]: 11/27/2026
+                          - generic: Press down arrow to access Calendar
+                    - generic [ref=e151]:
+                      - heading "Supplier MDSs, Own MDSs/Modules" [level=1] [ref=e153]
+                      - generic [ref=e156]:
+                        - generic [ref=e157]:
+                          - generic [ref=e159]:
+                            - checkbox "accepted MDSs" [ref=e160]
+                            - generic [ref=e161]: accepted MDSs
+                          - generic [ref=e163]:
+                            - checkbox "published MDSs" [ref=e164]
+                            - generic [ref=e165]: published MDSs
+                          - generic [ref=e167]:
+                            - checkbox "own MDSs" [checked] [ref=e168]
+                            - generic [ref=e169]: own MDSs
+                          - generic [ref=e171]:
+                            - checkbox "own Modules" [checked] [ref=e172]
+                            - generic [ref=e173]: own Modules
+                        - separator [ref=e175]
+                        - generic [ref=e177]:
+                          - generic [ref=e178]:
+                            - generic [ref=e180]:
+                              - checkbox "Enable search by supplier" [disabled] [ref=e181]
+                              - generic: Enable search by supplier
+                            - generic [ref=e183]:
+                              - checkbox "Valid MDSs" [checked] [disabled] [ref=e184]
+                              - generic: Valid MDSs
+                          - group [ref=e186]:
+                            - toolbar [ref=e188]:
+                              - button [disabled] [ref=e189]:
+                                - img "Add supplier to list" [ref=e190]
+                              - button [disabled] [ref=e191]:
+                                - img "Remove supplier from list" [ref=e192]
+                              - button [disabled] [ref=e193]:
+                                - img "Save current supplier list" [ref=e194]
+                        - grid "favorite suppliers" [ref=e196]:
+                          - row [ref=e197]:
+                            - columnheader "Supplier" [ref=e201]
+                            - columnheader "Company- / Org.-ID" [ref=e203]
+                          - generic [ref=e205]: Supplier search is disabled.
+                        - separator [ref=e207]
+                        - generic [ref=e209]:
+                          - generic [ref=e212]:
+                            - checkbox "last edited by me" [ref=e213]
+                            - generic [ref=e214]: last edited by me
+                          - generic [ref=e216]:
+                            - text: Assigned Org Unit
+                            - combobox "Assigned Org Unit" [ref=e217]:
+                              - option [selected]
+                              - option "Chang Chun KSD Automotive Components Co., Ltd"
+                            - text: Assigned Contact
+                            - combobox "Assigned Contact" [ref=e218]:
+                              - option [selected]
+                              - option "Fu, Liye"
+                              - option "Li, Xin"
+                              - option "Cao, Xiaobing (deleted)"
+                              - option "Cao, Xiaobing (deleted)"
+                              - option "Cao, Xiaobing (deleted)"
+                              - option "Li, Xin (deleted)"
+                              - option "Zhang, Meiling (deleted)"
+                              - option "wang, ying (deleted)"
+                        - separator [ref=e220]
+                  - group [ref=e223]:
+                    - toolbar [ref=e225]:
+                      - button "Search" [ref=e226]
+                - button "Collapse Pane" [expanded] [ref=e230]
+                - generic [ref=e235]:
+                  - group [ref=e237]:
+                    - generic [ref=e238]:
+                      - menubar [ref=e239]:
+                        - menuitem "View" [ref=e240]:
+                          - link "View" [ref=e241]:
+                            - /url: "#"
+                      - toolbar [ref=e243]:
+                        - button "Menu" [disabled] [ref=e244]
+                        - separator [ref=e246]
+                        - button "Export" [ref=e247]
+                  - grid "datasheets" [ref=e250]:
+                    - row [ref=e251]:
+                      - columnheader "Type" [ref=e261]
+                      - columnheader "Name" [ref=e263]
+                      - columnheader "Part/Item No., Item- /Mat.-No., Material No." [ref=e265]
+                      - columnheader "ID / Version" [ref=e267]
+                      - columnheader "Supplier" [ref=e269]
+                      - columnheader "last status changed" [ref=e271]
+                      - columnheader "Received reg. requests" [ref=e273]
+                      - columnheader "Date of first request" [ref=e275]
+                    - generic [ref=e277]: No data to display
+                  - status [ref=e279]:
+                    - generic [ref=e280]:
+                      - toolbar [ref=e281]:
+                        - separator [ref=e282]
+                        - separator [ref=e283]
+                      - toolbar [ref=e284]:
+                        - button "Menu" [disabled] [ref=e285]
+                        - text: Total records found 0
+            - tablist [ref=e291]
+          - button "Restore Pane" [ref=e294] [cursor=pointer]
+      - alert

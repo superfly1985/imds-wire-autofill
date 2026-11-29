@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# 数据与密钥(永不进仓库)
+data/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+
+# Node(前端暂缓,预留)
+node_modules/
+dist/
+
+# 临时
+*.log
+.DS_Store

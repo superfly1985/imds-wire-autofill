@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    // 不用 composite/-b 构建:避免 vue-tsc -b 把 vite.config.ts 编译输出 vite.config.js
+    // (Vite 加载 config 时 .js 优先于 .ts,陈旧 .js 会让配置改动"永不生效"——已踩坑)
+    "noEmit": true,
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true,
+    "types": ["node"]
+  },
+  "include": ["vite.config.ts"]
+}

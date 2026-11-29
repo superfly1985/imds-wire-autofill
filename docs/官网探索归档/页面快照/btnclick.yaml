@@ -1,0 +1,286 @@
+- generic [ref=e1]:
+  - generic:
+    - generic:
+      - status
+      - generic [ref=e4]:
+        - generic [ref=e10]:
+          - generic [ref=e18]:
+            - toolbar [ref=e20]:
+              - text: Cao, Xiaobing
+              - button [ref=e21]:
+                - img "退出" [ref=e22]
+            - toolbar [ref=e24]: Chang Chun KSD Automotive Components Co., Ltd [160826]
+          - group [ref=e26]:
+            - toolbar [ref=e28]:
+              - menubar [ref=e29]:
+                - menuitem "MDS" [ref=e30]:
+                  - link "MDS" [ref=e31]:
+                    - /url: "#"
+                - menuitem "功能" [ref=e33]:
+                  - link "功能" [ref=e34]:
+                    - /url: "#"
+                - menuitem "管理" [ref=e36]:
+                  - link "管理" [ref=e37]:
+                    - /url: "#"
+                - menuitem "帮助" [ref=e39]:
+                  - link "帮助" [ref=e40]:
+                    - /url: "#"
+              - separator [ref=e43]
+              - button [ref=e44]:
+                - img "新的" [ref=e45]
+              - generic "新的" [ref=e46]
+              - generic: Button has a popup, press down arrow key to access the popup.
+              - button [disabled] [ref=e47]:
+                - img "保存" [ref=e48]
+              - separator [ref=e49]
+              - button [ref=e50]:
+                - img "执行检查" [ref=e51]
+              - button [disabled] [ref=e52]:
+                - img "创建MDS报告" [ref=e53]
+              - generic "创建MDS报告" [ref=e54]
+              - generic: Button has a popup, press down arrow key to access the popup.
+              - separator [ref=e55]
+              - button [ref=e56]:
+                - img "收件箱" [ref=e57]
+              - generic "收件箱" [ref=e58]
+              - generic: Button has a popup, press down arrow key to access the popup.
+              - button [ref=e59]:
+                - img "发件箱" [ref=e60]
+              - generic "发件箱" [ref=e61]
+              - generic: Button has a popup, press down arrow key to access the popup.
+              - separator [ref=e62]
+              - button [ref=e63]:
+                - img "组件查找" [ref=e64]
+              - button [ref=e65]:
+                - img "半成组件查找" [ref=e66]
+              - button [ref=e67]:
+                - img "材料查找" [ref=e68]
+              - button [ref=e69]:
+                - img "MDS/组件单元 查找" [ref=e70]
+              - button [ref=e71]:
+                - img "用途分析" [ref=e72]
+        - generic [ref=e77]:
+          - generic [ref=e81]:
+            - generic [ref=e83]:
+              - tablist [ref=e87]:
+                - tab "MDS/组件单元 查找" [ref=e88] [cursor=pointer]
+                - tab "成分" [selected] [ref=e89] [cursor=pointer]
+                - tab "供应商数据" [disabled] [ref=e90]
+                - tab "接收人状态信息" [disabled] [ref=e91]
+                - tab "分析" [ref=e92] [cursor=pointer]
+                - tab "MDS的请求" [disabled] [ref=e93]
+              - tabpanel [ref=e97]:
+                - generic [ref=e99]:
+                  - group [ref=e102]:
+                    - toolbar [ref=e104]:
+                      - button [ref=e105]:
+                        - img "展开树节点" [ref=e106]
+                      - generic "展开树节点" [ref=e107]
+                      - generic: Button has a popup, press down arrow key to access the popup.
+                      - button [ref=e108]:
+                        - img "折叠树节点" [ref=e109]
+                      - text: 过滤
+                      - combobox "过滤" [ref=e110]:
+                        - option "Appl. rel. subst."
+                        - option "Biocides (GADSL)"
+                        - option "California Proposition 65"
+                        - option "Conflict Minerals"
+                        - option "Critical Raw Materials"
+                        - option "EU Deforestation Regulation (EUDR)"
+                        - option "EU POP Regulation"
+                        - option "Extended Minerals"
+                        - option "GADSL" [selected]
+                        - option "Other PFAS Substances"
+                        - option "Per and Poly- fluoroalkyl substances (PFAS)"
+                        - option "PFBS, salts and related compounds"
+                        - option "PFCAs, salts and related compounds"
+                        - option "PFDA, salts and related compounds"
+                        - option "PFHxA, salts and related compounds"
+                        - option "PFHxS, salts and related compounds"
+                        - option "PFNA, salts and related compounds"
+                        - option "PFOA, salts and related substances"
+                        - option "PFOS, salts and related compounds"
+                        - option "Polybrominated biphenyls (PBB)"
+                        - option "Polybrominated diphenyl ethers (PBDE)"
+                        - option "Potentially MCCP Containing Substances"
+                        - option "Process Chemicals"
+                        - option "REACH Annex XIV"
+                        - option "REACH Annex XVII Group 2"
+                        - option "RNES B 00027 - Complete"
+                        - option "RNES B 00027 - Declarable"
+                        - option "RNES B 00027 - Prohibited"
+                        - option "RNES B 00027 - Restricted"
+                        - option "RoHS"
+                        - option "RoHS Phtalates"
+                        - option "SCIP SVHC"
+                      - button [ref=e111]:
+                        - img "查找树" [ref=e112]
+                      - generic [ref=e115]:
+                        - checkbox "显示法规信息" [ref=e116]
+                        - generic [ref=e117]: 显示法规信息
+                      - separator [ref=e118]
+                      - button [active] [ref=e119]:
+                        - img "添加组件" [ref=e120]
+                      - generic "添加组件" [ref=e121]
+                      - generic: Button has a popup, press down arrow key to access the popup.
+                      - button [ref=e122]:
+                        - img "添加半成组件" [ref=e123]
+                      - generic "添加半成组件" [ref=e124]
+                      - generic: Button has a popup, press down arrow key to access the popup.
+                      - button [ref=e125]:
+                        - img "添加一个材料的引用" [ref=e126]
+                      - button [disabled] [ref=e127]:
+                        - img "添加一个物质的引用" [ref=e128]
+                      - separator [ref=e129]
+                      - button [disabled] [ref=e130]:
+                        - img "删除" [ref=e131]
+                      - generic "删除" [ref=e132]
+                      - generic: Button has a popup, press down arrow key to access the popup.
+                      - button [disabled] [ref=e133]:
+                        - img "替换" [ref=e134]
+                      - generic "替换" [ref=e135]
+                      - generic: Button has a popup, press down arrow key to access the popup.
+                      - button [disabled] [ref=e136]:
+                        - img "移动参考引用/节点" [ref=e137]
+                      - generic "移动参考引用/节点" [ref=e138]
+                      - generic: Button has a popup, press down arrow key to access the popup.
+                  - generic [ref=e140]:
+                    - tree "MDS tree" [ref=e142]:
+                      - treeitem "组件LTGS.TUERSTEUERGER" [level=1] [ref=e144]:
+                        - generic [ref=e145]:
+                          - img "组件" [ref=e149]
+                          - generic [ref=e150]: LTGS.TUERSTEUERGER
+                    - button "Collapse Pane" [expanded] [ref=e154] [cursor=pointer]
+                    - generic [ref=e158]:
+                      - heading "详情" [level=1] [ref=e159]
+                      - generic [ref=e161]:
+                        - generic [ref=e162]:
+                          - button "Collapse 普通信息" [expanded] [ref=e163]
+                          - generic "普通信息" [ref=e164]:
+                            - heading "普通信息" [level=2] [ref=e165]
+                          - generic [ref=e168]:
+                            - text: 类型 组件 (组件单元)
+                            - group [ref=e169]:
+                              - toolbar [ref=e171]
+                            - text: ID / 版本 1542074870 / 0.01 节点ID 1542074870 节点数量计算 1 命名
+                            - textbox "命名" [ref=e173]: LTGS.TUERSTEUERGER
+                            - text: "*"
+                            - group [ref=e174]:
+                              - toolbar [ref=e176]
+                            - text: 零件/条目 号
+                            - textbox [ref=e178]: 30G971558AB
+                            - text: 初级的MDS
+                            - checkbox "初级的MDS" [ref=e182]
+                            - text: 多源的 否
+                        - generic [ref=e183]:
+                          - button "Collapse 日期" [expanded] [ref=e184]
+                          - generic "日期" [ref=e185]:
+                            - heading "日期" [level=2] [ref=e186]
+                          - generic [ref=e189]:
+                            - text: 创建日期 2026-11-27
+                            - group [ref=e190]:
+                              - toolbar [ref=e192]:
+                                - button [ref=e193]:
+                                  - img "帮助" [ref=e194]
+                            - text: 检验/发布 日期 无效
+                            - group [ref=e195]:
+                              - toolbar [ref=e197]:
+                                - button [ref=e198]:
+                                  - img "帮助" [ref=e199]
+                                - button "建议" [ref=e200]
+                        - generic [ref=e202]:
+                          - button "Collapse 数量和重量" [expanded] [ref=e203]
+                          - generic "数量和重量" [ref=e204]:
+                            - heading "数量和重量" [level=2] [ref=e205]
+                          - generic [ref=e208]:
+                            - text: 单个的测量重量
+                            - textbox [ref=e210]: "36.0"
+                            - combobox "g" [ref=e212]:
+                              - option "mg"
+                              - option "g" [selected]
+                              - option "kg"
+                            - text: "* 单个的计算重量 0.0"
+                            - generic [ref=e213]: g
+                            - text: 偏差 -100.0%
+                            - group [ref=e214]:
+                              - toolbar [ref=e216]:
+                                - button [ref=e217]:
+                                  - img "帮助" [ref=e218]
+                        - generic [ref=e219]:
+                          - button "Collapse SCIP" [expanded] [ref=e220]
+                          - generic "SCIP" [ref=e221]:
+                            - heading "SCIP" [level=2] [ref=e222]
+                          - generic [ref=e225]:
+                            - text: SCIP 编号
+                            - textbox [ref=e227]
+                            - text: SCIP 提交编号
+                            - textbox [ref=e229]
+                            - text: 欧盟生产
+                            - combobox "无数据" [ref=e231]:
+                              - option "欧盟生产的"
+                              - option "欧盟进口的"
+                              - option "欧盟生产的和进口的"
+                              - option "无数据" [selected]
+                            - text: 物品类别
+                            - group [ref=e232]:
+                              - toolbar [ref=e234]:
+                                - button [ref=e235]:
+                                  - img "添加" [ref=e236]
+                                - button [ref=e237]:
+                                  - img "删除" [ref=e238]
+                                - button [disabled] [ref=e239]:
+                                  - img "将所有物品类别重置为默认" [ref=e240]
+                            - grid [ref=e241]:
+                              - row [ref=e242]:
+                                - columnheader "关税代码" [ref=e250]
+                                - columnheader "说明级别1" [ref=e252]
+                                - columnheader "说明级别2" [ref=e254]
+                                - columnheader "说明级别3" [ref=e256]
+                                - columnheader "说明级别 4 - 10" [ref=e258]
+                                - columnheader [ref=e260]
+                              - row [ref=e269]:
+                                - gridcell "8708999790" [ref=e270]
+                                - gridcell "Vehicles, aircraft, vessels and associated transport equipment" [ref=e272]
+                                - gridcell "Vehicles other than railway or tramway rolling stock, and parts and accessories thereof" [ref=e274]
+                                - gridcell "Parts and accessories of the motor vehicles of headings|8701|to 8705" [ref=e276]
+                                - gridcell "Other parts and accessories > Other > Other > Other > Other" [ref=e278]
+                                - gridcell [ref=e280]:
+                                  - link [ref=e282] [cursor=pointer]:
+                                    - /url: "#"
+                                    - img "物品类别描述" [ref=e283]
+                            - text: 需要SVHC安全使用说明
+                            - checkbox [ref=e287]
+                        - generic [ref=e288]:
+                          - button "Collapse 产品碳足迹" [expanded] [ref=e289]
+                          - generic "产品碳足迹" [ref=e290]:
+                            - heading "产品碳足迹" [level=2] [ref=e291]
+                          - generic [ref=e294]:
+                            - text: 参考MDS的PCF
+                            - group [ref=e295]:
+                              - toolbar [ref=e297]:
+                                - text: "-"
+                                - button [ref=e298]:
+                                  - img "帮助" [ref=e299]
+                            - text: 每个生产站点的PCF
+                            - group [ref=e300]:
+                              - toolbar [ref=e302]:
+                                - button [disabled] [ref=e303]:
+                                  - img "编辑所选生产站点" [ref=e304]
+                                - checkbox [ref=e308]
+                                - text: 展示停产的生产基地
+                            - grid "每个生产站点的PCF" [ref=e309]:
+                              - row [ref=e310]:
+                                - columnheader "区域" [ref=e321]
+                                - columnheader "国家/地区" [ref=e323]
+                                - columnheader "邮编" [ref=e325]
+                                - columnheader "PCF总量（包括生物成因）" [ref=e327]
+                                - columnheader "时间段" [ref=e329]
+                                - columnheader "TeR" [ref=e331]
+                                - columnheader "TiR" [ref=e333]
+                                - columnheader "GeR" [ref=e335]
+                                - columnheader "PDS" [ref=e337]
+                              - generic [ref=e339]: "-"
+              - tablist [ref=e346]
+            - button "Restore Pane" [ref=e349]
+          - button "Restore Pane" [ref=e352] [cursor=pointer]
+      - alert

@@ -1,0 +1,238 @@
+- generic [ref=f10e1]:
+  - generic:
+    - generic:
+      - status
+      - generic:
+        - generic [ref=f10e4]:
+          - generic [ref=f10e10]:
+            - generic [ref=f10e18]:
+              - toolbar [ref=f10e20]:
+                - text: Cao, Xiaobing
+                - button [ref=f10e21]:
+                  - img "退出" [ref=f10e22]
+              - toolbar [ref=f10e24]: Chang Chun KSD Automotive Components Co., Ltd [160826]
+            - group [ref=f10e26]:
+              - toolbar [ref=f10e28]:
+                - menubar [ref=f10e29]:
+                  - menuitem "MDS" [ref=f10e30]:
+                    - link "MDS" [ref=f10e31]:
+                      - /url: "#"
+                  - menuitem "功能" [ref=f10e33]:
+                    - link "功能" [ref=f10e34]:
+                      - /url: "#"
+                  - menuitem "管理" [ref=f10e36]:
+                    - link "管理" [ref=f10e37]:
+                      - /url: "#"
+                  - menuitem "帮助" [ref=f10e39]:
+                    - link "帮助" [ref=f10e40]:
+                      - /url: "#"
+                - separator [ref=f10e43]
+                - button [ref=f10e44]:
+                  - img "新的" [ref=f10e45]
+                - generic "新的" [ref=f10e46]
+                - generic: Button has a popup, press down arrow key to access the popup.
+                - button [disabled] [ref=f10e47]:
+                  - img "保存" [ref=f10e48]
+                - separator [ref=f10e49]
+                - button [disabled] [ref=f10e50]:
+                  - img "执行检查" [ref=f10e51]
+                - button [disabled] [ref=f10e52]:
+                  - img "创建MDS报告" [ref=f10e53]
+                - generic "创建MDS报告" [ref=f10e54]
+                - generic: Button has a popup, press down arrow key to access the popup.
+                - separator [ref=f10e55]
+                - button [ref=f10e56]:
+                  - img "收件箱" [ref=f10e57]
+                - generic "收件箱" [ref=f10e58]
+                - generic: Button has a popup, press down arrow key to access the popup.
+                - button [ref=f10e59]:
+                  - img "发件箱" [ref=f10e60]
+                - generic "发件箱" [ref=f10e61]
+                - generic: Button has a popup, press down arrow key to access the popup.
+                - separator [ref=f10e62]
+                - button [ref=f10e63]:
+                  - img "组件查找" [ref=f10e64]
+                - button [ref=f10e65]:
+                  - img "半成组件查找" [ref=f10e66]
+                - button [ref=f10e67]:
+                  - img "材料查找" [ref=f10e68]
+                - button [ref=f10e69]:
+                  - img "MDS/组件单元 查找" [ref=f10e70]
+                - button [ref=f10e71]:
+                  - img "用途分析" [ref=f10e72]
+          - generic [ref=f10e77]:
+            - generic [ref=f10e83]:
+              - tablist [ref=f10e87]:
+                - tab "MDS/组件单元 查找" [selected] [ref=f10e88] [cursor=pointer]
+                - tab "成分" [disabled] [ref=f10e89]
+                - tab "供应商数据" [disabled] [ref=f10e90]
+                - tab "接收人状态信息" [disabled] [ref=f10e91]
+                - tab "分析" [disabled] [ref=f10e92]
+                - tab "MDS的请求" [disabled] [ref=f10e93]
+              - tabpanel [ref=f10e97]:
+                - generic [ref=f10e99]:
+                  - generic [ref=f10e101]:
+                    - generic [ref=f10e104]:
+                      - generic [ref=f10e106]:
+                        - heading "名称, ID, 版本, 日期" [level=1] [ref=f10e108]
+                        - generic [ref=f10e113]:
+                          - text: 名称
+                          - textbox "名称" [ref=f10e114]
+                          - text: 零件/条目号, 条目/材料号, 材料号
+                          - textbox "零件/条目号, 条目/材料号, 材料号" [ref=f10e116]
+                          - text: ID
+                          - textbox "ID" [ref=f10e118]
+                          - combobox "当前版本" [ref=f10e120]:
+                            - option "当前版本" [selected]
+                            - option "所有版本"
+                          - text: 初级的MDS
+                          - combobox "初级的MDS" [ref=f10e121]:
+                            - option [selected]
+                            - option "是"
+                            - option "否"
+                          - separator [ref=f10e122]
+                          - text: 日期
+                          - generic [ref=f10e125]:
+                            - checkbox "已发布 / 已接受 / 已在内部发布" [ref=f10e126]
+                            - generic [ref=f10e127]: 已发布 / 已接受 / 已在内部发布
+                          - generic [ref=f10e129]:
+                            - checkbox "已创建" [ref=f10e130]
+                            - generic [ref=f10e131]: 已创建
+                          - text: 从
+                          - generic [ref=f10e132]:
+                            - textbox "从 从" [disabled] [ref=f10e133]:
+                              - /placeholder: yyyy-mm-dd
+                              - text: 2026-10-27
+                            - generic: Press down arrow to access Calendar
+                          - text: 到
+                          - generic [ref=f10e135]:
+                            - textbox "到 到" [disabled] [ref=f10e136]:
+                              - /placeholder: yyyy-mm-dd
+                              - text: 2026-11-27
+                            - generic: Press down arrow to access Calendar
+                          - separator [ref=f10e138]
+                          - text: 法规请求
+                          - generic [ref=f10e140]:
+                            - checkbox "法规请求 接收到法规更新请求" [ref=f10e141]
+                            - generic: 法规请求
+                            - generic [ref=f10e142]: 接收到法规更新请求
+                          - text: 从
+                          - generic [ref=f10e143]:
+                            - textbox "yyyy-mm-dd" [disabled] [ref=f10e144]: 2026-10-27
+                            - generic: Press down arrow to access Calendar
+                          - text: 到
+                          - generic [ref=f10e146]:
+                            - textbox "yyyy-mm-dd" [disabled] [ref=f10e147]: 2026-11-27
+                            - generic: Press down arrow to access Calendar
+                      - generic [ref=f10e151]:
+                        - heading "供应商MDS, 自己的 MDS/组件单元" [level=1] [ref=f10e153]
+                        - generic [ref=f10e156]:
+                          - generic [ref=f10e157]:
+                            - generic [ref=f10e159]:
+                              - checkbox "已接受的MDS" [ref=f10e160]
+                              - generic [ref=f10e161]: 已接受的MDS
+                            - generic [ref=f10e163]:
+                              - checkbox "已发布的MDS" [ref=f10e164]
+                              - generic [ref=f10e165]: 已发布的MDS
+                            - generic [ref=f10e167]:
+                              - checkbox "自己的MDS" [checked] [ref=f10e168]
+                              - generic [ref=f10e169]: 自己的MDS
+                            - generic [ref=f10e171]:
+                              - checkbox "自己的组件单元" [checked] [ref=f10e172]
+                              - generic [ref=f10e173]: 自己的组件单元
+                          - separator [ref=f10e175]
+                          - generic [ref=f10e177]:
+                            - generic [ref=f10e178]:
+                              - generic [ref=f10e180]:
+                                - checkbox "允许查找供应商" [disabled] [ref=f10e181]
+                                - generic: 允许查找供应商
+                              - generic [ref=f10e183]:
+                                - checkbox "有效的MDS" [checked] [disabled] [ref=f10e184]
+                                - generic: 有效的MDS
+                            - group [ref=f10e186]:
+                              - toolbar [ref=f10e188]:
+                                - button [disabled] [ref=f10e189]:
+                                  - img "向列表中添加供应商" [ref=f10e190]
+                                - button [disabled] [ref=f10e191]:
+                                  - img "从列表中删除供应商" [ref=f10e192]
+                                - button [disabled] [ref=f10e193]:
+                                  - img "保存当前的供应商列表" [ref=f10e194]
+                          - grid "favorite suppliers" [ref=f10e196]:
+                            - row [ref=f10e197]:
+                              - columnheader "供应商" [ref=f10e201]
+                              - columnheader "企业/组织-ID" [ref=f10e203]
+                            - generic [ref=f10e205]: 关闭查找供应商.
+                          - separator [ref=f10e207]
+                          - generic [ref=f10e209]:
+                            - generic [ref=f10e212]:
+                              - checkbox "最近由我处理的" [ref=f10e213]
+                              - generic [ref=f10e214]: 最近由我处理的
+                            - generic [ref=f10e216]:
+                              - text: 被指派的组织单位
+                              - combobox "被指派的组织单位" [ref=f10e217]:
+                                - option [selected]
+                                - option "Chang Chun KSD Automotive Components Co., Ltd"
+                              - text: 被指派的联系人
+                              - combobox "被指派的联系人" [ref=f10e218]:
+                                - option [selected]
+                                - option "Fu, Liye"
+                                - option "Li, Xin"
+                                - option "Cao, Xiaobing (deleted)"
+                                - option "Cao, Xiaobing (deleted)"
+                                - option "Cao, Xiaobing (deleted)"
+                                - option "Li, Xin (deleted)"
+                                - option "Zhang, Meiling (deleted)"
+                                - option "wang, ying (deleted)"
+                          - separator [ref=f10e220]
+                    - group [ref=f10e223]:
+                      - toolbar [ref=f10e225]:
+                        - button "查找" [ref=f10e226]
+                  - button "Collapse Pane" [expanded] [ref=f10e230]
+                  - generic [ref=f10e235]:
+                    - group [ref=f10e237]:
+                      - generic [ref=f10e238]:
+                        - menubar [ref=f10e239]:
+                          - menuitem "View" [ref=f10e240]:
+                            - link "View" [ref=f10e241]:
+                              - /url: "#"
+                        - toolbar [ref=f10e243]:
+                          - button "主菜单" [disabled] [ref=f10e244]
+                          - separator [ref=f10e246]
+                          - button "导出" [ref=f10e247]
+                    - grid "datasheets" [ref=f10e250]:
+                      - row [ref=f10e251]:
+                        - columnheader "类型" [ref=f10e261]
+                        - columnheader "名称" [ref=f10e263]
+                        - columnheader "零件/条目号, 条目/材料号, 材料号" [ref=f10e265]
+                        - columnheader "ID / 版本" [ref=f10e267]
+                        - columnheader "供应商" [ref=f10e269]
+                        - columnheader "最近的状态变动" [ref=f10e271]
+                        - columnheader "已接受的注册请求" [ref=f10e273]
+                        - columnheader "第一次请求日期" [ref=f10e275]
+                      - generic [ref=f10e277]: No data to display
+                    - status [ref=f10e279]:
+                      - generic [ref=f10e280]:
+                        - toolbar [ref=f10e281]:
+                          - separator [ref=f10e282]
+                          - separator [ref=f10e283]
+                        - toolbar [ref=f10e284]:
+                          - button "主菜单" [disabled] [ref=f10e285]
+                          - text: 找到的记录总和 0
+              - tablist [ref=f10e291]
+            - button "Restore Pane" [ref=f10e294] [cursor=pointer]
+        - generic [ref=f10e304]:
+          - iframe [ref=f10e306]
+          - menu [ref=f10e479]:
+            - rowgroup [ref=f10e480]:
+              - row:
+                - cell
+              - row [ref=f10e481]:
+                - cell [ref=f10e482]:
+                  - generic [ref=f10e483]:
+                    - menuitem "数据表" [active] [ref=f10e484]
+                    - menuitem "组件单元" [ref=f10e486]
+                    - separator [ref=f10e488]
+                    - menuitem "MDS的请求" [ref=f10e490]
+              - row:
+                - cell
+      - alert

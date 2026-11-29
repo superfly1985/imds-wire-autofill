@@ -1,0 +1,63 @@
+### Result
+"{\"Functions > Inbox > MDS Alt+Shift+I\":{\"url\":\"https://www.mdsystem.com/imdsnt/faces/sentReceivedSearch\",\"headings\":[\"General / Date\",\"Status\",\"Supplier\"],\"inputs\":[\"pt1:dcCmds:sfIbLU:itMdsName::content\",\"pt1:dcCmds:sfIbLU:itExtMdsCode::content\",\"pt1:dcCmds:sfIbLU:itModuleId::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcTransmittedDate::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcStatusChangeDate::content\",\"mm/dd/yyyy\",\"mm/dd/yyyy\",\"[chk] pt1:dcCmds:sfIbLU:sbcUnseen::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcBrowsed::content\",\"[chk] pt1:dcCmds:sfIbLU:abcAccepted::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcRejected::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcModified::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcCancelledBySender::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcProcessAtRecipient::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcFUp::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcAllSuppliers::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcIgnoreOrgUnits::content\",\"[sel] All versions\",\"[sel] pt1:dcCmds:sfIbLU:socDev::content\",\"[sel] pt1:dcCmds:sfIbLU:socOrgUnit::content\"],\"buttons\":[],\"tabs\":[\"Received MDSs\",\"Ingredients\",\"Supplier Data\",\"Recipient data\",\"Analysis\",\"MDS Request\"],\"cols\":[\"Supplier\",\"Company- / Org.-ID\",\"Type\",\"Name\",\"ID / Version\",\"Part/Item No., Item- /Mat.-No., Material No.\",\"transmitted\",\"from comp. (Org Unit) [ID-No.]\",\"Supplier Code\",\"Legacy Spare Part\",\"Status\",\"last status changed\",\"Follow Up Date\",\"Reason for denial\"]},\"Functions > Outbox > MDS Alt+Shift+O\":{\"url\":\"https://www.mdsystem.com/imdsnt/faces/sentReceivedSearch\",\"headings\":[\"General / Date\",\"Status\",\"Recipient\"],\"inputs\":[\"pt1:dcCmds:sfIbLU:itMdsName::content\",\"pt1:dcCmds:sfIbLU:itIntMdsCode::content\",\"pt1:dcCmds:sfIbLU:itExtMdsCode::content\",\"pt1:dcCmds:sfIbLU:itModuleId::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcTransmittedDate::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcStatusChangeDate::content\",\"mm/dd/yyyy\",\"mm/dd/yyyy\",\"[chk] pt1:dcCmds:sfIbLU:sbcUnseen::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcBrowsed::content\",\"[chk] pt1:dcCmds:sfIbLU:abcAccepted::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcRejected::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcModified::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcCancelledBySender::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcProcessAtRecipient::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcForwarded::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcAllSuppliers::content\",\"[chk] pt1:dcCmds:sfIbLU:sbcIgnoreOrgUnits::content\",\"[sel] All versions\",\"[sel] pt1:dcCmds:sfIbLU:socDev::content\",\"[sel] pt1:dcCmds:sfIbLU:socOrgUnit::content\"],\"buttons\":[],\"tabs\":[\"Sent MDSs\",\"Ingredients\",\"Supplier Data\",\"Recipient data\",\"Analysis\",\"MDS Request\"],\"cols\":[\"Recipient\",\"Company- / Org.-ID\",\"Type\",\"Name\",\"ID / Version\",\"Internal number\",\"External number\",\"transmitted\",\"to comp. (Org Unit) [ID-No.]\",\"Supplier Code\",\"Legacy Spare Part\",\"Status\",\"last status changed\",\"Reason for denial\"]},\"Functions > Where-Used Analysis\":{\"error\":\"TimeoutError: locator.click: Timeout 30000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for getByRole('link', { name: 'Function\"},\"Functions > Clipboard\":{\"error\":\"TimeoutError: locator.click: Timeout 30000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for getByRole('link', { name: 'Function\"},\"Functions > Basic Substance Request\":{\"url\":\"https://www.mdsystem.com/imdsnt/faces/substanceRequest\",\"headings\":[\"Search Criteria\"],\"inputs\":[\"pt1:substanceName::content\",\"pt1:casNumber::content\",\"[sel] pt1:soc1::content\"],\"buttons\":[],\"tabs\":[\"Basic Substance Request\",\"Details\"],\"cols\":[\"Substance name (English)\",\"Substance name (German)\",\"CAS No.\",\"Status\",\"Date\"]},\"Functions > MDS updates\":{\"url\":\"https://www.mdsystem.com/imdsnt/faces/mdsUpdate\",\"headings\":[\"own MDS\",\"Reference\"],\"inputs\":[\"pt1:dcMdsUp:sfMdsUp:itOName::content\",\"pt1:dcMdsUp:sfMdsUp:itOPartN::content\",\"pt1:dcMdsUp:sfMdsUp:itOId::content\",\"pt1:dcMdsUp:sfMdsUp:itRName::content\",\"pt1:dcMdsUp:sfMdsUp:itRPartN::content\",\"pt1:dcMdsUp:sfMdsUp:itRId::content\",\"mm/dd/yyyy\",\"mm/dd/yyyy\",\"[sel] \",\"[sel] \",\"[sel] \",\"[sel] \"],\"buttons\":[],\"tabs\":[\"MDS updates\",\"Ingredients\",\"Supplier Data\",\"Recipient data\",\"Analysis\",\"MDS Request\"],\"cols\":[\"own MDS\",\"Reference\",\"Type\",\"Name\",\"Part/Item No.\",\"ID / Version\",\"New Version\",\"Check results\",\"Type\",\"Name\",\"Part/Item No.\",\"ID / Version\",\"New Version\",\"Change Date\"]},\"Functions > SCIP Submissions\":{\"url\":\"https://www.mdsystem.com/imdsnt/faces/scipSubmission\",\"headings\":[\"Name, ID, Version\",\"State\",\"\",\"Date\"],\"inputs\":[\"pt1:dc1:sfScipSub:itNodeName::content\",\"pt1:dc1:sfScipSub:inputText2::content\",\"pt1:dc1:sfScipSub:itModuleId::content\",\"[chk] pt1:dc1:sfScipSub:sbcDefault::content\",\"[chk] pt1:dc1:sfScipSub:smcStates::content\",\"[chk] pt1:dc1:sfScipSub:smcStatesj_id_1::content\",\"[chk] pt1:dc1:sfScipSub:smcStatesj_id_2::content\",\"[chk] pt1:dc1:sfScipSub:smcStatesj_id_3::content\",\"mm/dd/yyyy\",\"mm/dd/yyyy\",\"[sel] All versions\",\"[sel] Create Date\"],\"buttons\":[],\"tabs\":[\"SCIP Submissions\"],\"cols\":[\"Type\",\"Article Name\",\"Part/Item No.\",\"ID / Version\",\"State\",\"State Change Date\",\"Create Date\",\"Submission Date\",\"SCIP Submission No.\",\"SCIP No.\",\"Assume SCIP Defaults\",\"Include classification 9.x\",\"Error Message\",\"Legal Entity\"]},\"Functions > Regulation Wizard\":{\"error\":\"TimeoutError: locator.click: Timeout 30000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for getByRole('link', { name: 'Function\"}}"
+### Ran Playwright code
+```js
+await (async page => {
+  const sleep = ms => page.waitForTimeout(ms);
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  async function summarize() {
+    return await page.evaluate(() => {
+      const clean = s => (s || '').replace(/\s+/g, ' ').trim();
+      const vis = el => !!(el.offsetParent || el.getClientRects().length);
+      const res = { url: location.href.split('?')[0], headings: [], inputs: [], buttons: [], tabs: [], cols: [] };
+      document.querySelectorAll('h1,h2').forEach(h => { if (vis(h)) res.headings.push(clean(h.textContent)); });
+      document.querySelectorAll('input,textarea').forEach(i => {
+        if (i.type === 'hidden' || !vis(i)) return;
+        const label = clean(i.title || i.getAttribute('aria-label') || i.placeholder || i.id || i.type);
+        res.inputs.push((i.type === 'checkbox' ? '[chk] ' : '') + label);
+      });
+      document.querySelectorAll('select').forEach(s => { if (vis(s)) res.inputs.push('[sel] ' + clean(s.title || s.id || '')); });
+      document.querySelectorAll('button').forEach(b => {
+        if (!vis(b)) return;
+        const img = b.querySelector('img');
+        const t = clean(b.title || b.textContent || (img ? img.alt : ''));
+        if (t) res.buttons.push(t);
+      });
+      document.querySelectorAll('[role="tab"]').forEach(t => { if (vis(t)) res.tabs.push(clean(t.textContent)); });
+      document.querySelectorAll('[role="columnheader"]').forEach(c => { if (vis(c)) res.cols.push(clean(c.textContent)); });
+      return res;
+    });
+  }
+  async function nav(path) {
+    await page.keyboard.press('Escape');
+    await sleep(500);
+    await page.getByRole('link', { name: path[0], exact: true }).click();
+    await sleep(1500);
+    for (let i = 1; i < path.length; i++) {
+      const loc = page.getByRole('menuitem', { name: new RegExp('^' + esc(path[i])) }).first();
+      if (i < path.length - 1) { await loc.hover(); await sleep(1500); }
+      else { await loc.click(); await sleep(3500); }
+    }
+  }
+  const out = {};
+  const pages = [
+    ['Functions', 'Inbox', 'MDS Alt+Shift+I'],
+    ['Functions', 'Outbox', 'MDS Alt+Shift+O'],
+    ['Functions', 'Where-Used Analysis'],
+    ['Functions', 'Clipboard'],
+    ['Functions', 'Basic Substance Request'],
+    ['Functions', 'MDS updates'],
+    ['Functions', 'SCIP Submissions'],
+    ['Functions', 'Regulation Wizard']
+  ];
+  for (const p of pages) {
+    const key = p.join(' > ');
+    try { await nav(p); out[key] = await summarize(); }
+    catch (e) { out[key] = { error: String(e).slice(0, 120) }; }
+  }
+  return JSON.stringify(out);
+})(page);
+```
+### Page
+- Page URL: https://www.mdsystem.com/imdsnt/faces/scipSubmission
+- Page Title: MDS - MATERIAL DATA SYSTEM

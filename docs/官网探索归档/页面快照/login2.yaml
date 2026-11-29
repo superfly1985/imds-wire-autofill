@@ -1,0 +1,108 @@
+- generic [active] [ref=f1e1]:
+  - generic:
+    - generic:
+      - status
+      - generic [ref=f1e26]:
+        - generic [ref=f1e28]:
+          - generic [ref=f1e30]:
+            - heading "登录" [level=1] [ref=f1e31]
+            - generic [ref=f1e34]:
+              - generic [ref=f1e35]:
+                - text: 语言
+                - combobox "语言" [ref=f1e36]:
+                  - option "Deutsch"
+                  - option "English"
+                  - option "Italiano"
+                  - option "Español"
+                  - option "Português"
+                  - option "Français"
+                  - option "日本語"
+                  - option "한국어"
+                  - option "中文" [selected]
+                - group [ref=f1e37]:
+                  - toolbar [ref=f1e39]:
+                    - button "登录" [ref=f1e40]
+              - separator [ref=f1e42]
+              - list [ref=f1e44]:
+                - listitem [ref=f1e45]:
+                  - link "忘记用户ID" [ref=f1e46] [cursor=pointer]:
+                    - /url: "#"
+                - listitem [ref=f1e47]:
+                  - link "申请新密码" [ref=f1e48] [cursor=pointer]:
+                    - /url: "#"
+          - generic [ref=f1e50]:
+            - heading "注册" [level=1] [ref=f1e51]
+            - list [ref=f1e55]:
+              - listitem [ref=f1e56]:
+                - link "注册您的企业" [ref=f1e57] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f1e58]:
+                - link "企业登记的提示" [ref=f1e59] [cursor=pointer]:
+                  - /url: https://public.mdsystem.com/documents/10906/16811/imds_registering_tips.pdf
+          - generic [ref=f1e61]:
+            - heading "帮助" [level=1] [ref=f1e62]
+            - list [ref=f1e66]:
+              - listitem [ref=f1e67]:
+                - link "在线用户手册" [ref=f1e68] [cursor=pointer]:
+                  - /url: https://public.mdsystem.com/documents/d/imds-public-pages/imds_usermanual_15-4_zh
+              - listitem [ref=f1e69]:
+                - link "多因素身份验证指南" [ref=f1e70] [cursor=pointer]:
+                  - /url: https://public.mdsystem.com/documents/d/imds-public-pages/02-mfa-
+              - listitem [ref=f1e71]:
+                - link "联系 IMDS 服务中心" [ref=f1e72] [cursor=pointer]:
+                  - /url: http://public.mdsystem.com/zh/web/imds-public-pages/imds-service-centers
+              - listitem [ref=f1e73]:
+                - link "IMDS 培训" [ref=f1e74] [cursor=pointer]:
+                  - /url: https://public.mdsystem.com/zh/web/imds-public-pages/imds-training-courses
+              - listitem [ref=f1e75]:
+                - link "常见问题(FAQ)" [ref=f1e76] [cursor=pointer]:
+                  - /url: https://public.mdsystem.com/web/imds-public-pages/faq
+          - generic [ref=f1e78]:
+            - heading "快速入门" [level=1] [ref=f1e79]
+            - list [ref=f1e83]:
+              - listitem [ref=f1e84]:
+                - link "如何创建一个组件MDS" [ref=f1e85] [cursor=pointer]:
+                  - /url: http://public.mdsystem.com/documents/10906/17094/IMDS+Create+MDS+tips_Component.pdf/426cf575-8398-474e-9c62-8f39d7db9b32
+              - listitem [ref=f1e86]:
+                - link "如何创建一个材料MDS" [ref=f1e87] [cursor=pointer]:
+                  - /url: http://public.mdsystem.com/documents/10906/17094/IMDS+Create+MDS+tips_Material.pdf/11ee4395-31de-4b44-ae30-6e3b34d2e98d
+          - generic [ref=f1e89]:
+            - heading "法律条款" [level=1] [ref=f1e90]
+            - list [ref=f1e95]:
+              - listitem [ref=f1e96]:
+                - link "使用条件" [ref=f1e97] [cursor=pointer]:
+                  - /url: https://public.mdsystem.com/documents/d/imds-public-pages/imds-tou-v7
+              - listitem [ref=f1e98]:
+                - link "隐私声明" [ref=f1e99] [cursor=pointer]:
+                  - /url: https://public.mdsystem.com/documents/10906/16811/IMDS_Data-Privacy.pdf
+        - generic [ref=f1e103]:
+          - generic [ref=f1e104]:
+            - heading "信息" [level=1] [ref=f1e105]
+            - generic [ref=f1e107]:
+              - link [ref=f1e108] [cursor=pointer]:
+                - /url: https://www.imds-professional.com/en/imds-in-practice/
+              - link [ref=f1e110] [cursor=pointer]:
+                - /url: https://public.cdxsystem.com/en/web/cdx/events
+          - generic [ref=f1e112]:
+            - heading "讯息" [level=1] [ref=f1e113]
+            - generic [ref=f1e116]:
+              - separator [ref=f1e118]
+              - generic [ref=f1e119]:
+                - text: 2026-11-24
+                - img "信息" [ref=f1e120]
+                - generic [ref=f1e121]:
+                  - generic [ref=f1e122]: Gebauer & Griller
+                  - generic [ref=f1e124]: Kabelkonfektion Gebauer & Griller Ges.m.b.H. (company ID 11287) was incorporated into Gebauer & Griller Kabelwerke GesmbH (company ID 17916).From now on only Gebauer & Griller Kabelwerke GesmbH (company ID 17916) will be used for IMDS information transfer.
+              - separator [ref=f1e128]
+              - generic [ref=f1e129]:
+                - text: 2026-11-10
+                - img "信息" [ref=f1e130]
+                - generic [ref=f1e131]:
+                  - generic [ref=f1e132]: Ferrari-specific information
+                  - generic [ref=f1e135]:
+                    - text: Please get informed on the
+                    - link "IMDS News page" [ref=f1e136] [cursor=pointer]:
+                      - /url: https://public.mdsystem.com/en/web/imds-public-pages/imds-news
+                    - text: about specific Ferrari supplier information.
+              - separator [ref=f1e139]
+      - alert

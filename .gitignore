@@ -1,0 +1,39 @@
+# ===== 浏览器接管用的独立 Chrome profile（数百 MB，且含登录态 Cookie）=====
+.browser-profile/
+.browser-profile.bak-*/
+.playwright/
+.playwright-cli/
+
+# ===== 依赖与构建产物 =====
+node_modules/
+dist/
+build/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.tsbuildinfo
+
+# ===== 凭据 / 环境变量（绝不入库）=====
+参考数据/账号密码.txt
+imds-portal/backend/data/
+.workbuddy/memory/
+.env
+.env.*
+*.local
+
+# ===== 运行期临时文件 =====
+~$*
+*.log
+Thumbs.db
+.DS_Store
+.pytest_cache/
+.coverage
+
+# ===== 探路用的一次性截图（页面结构证据图保留，这些是调试残留）=====
+docs/官网探索归档/_probe_*.png
+docs/官网探索归档/shot_*.png
+
+# ===== 误建的 URL 编码目录（0 字节，历史遗留）=====
+imds-portal/backend/D%3A*/

@@ -1,0 +1,7 @@
+- generic [ref=f4e6]:
+  - banner [ref=f4e7]:
+    - button "languages" [ref=f4e11] [cursor=pointer]: 中文 (简体) (中文 (简体))˅
+    - heading "登录到您的账户" [level=1] [ref=f4e12]
+  - generic [ref=f4e17]:
+    - textbox [active] [ref=f4e19]
+    - button "登录" [ref=f4e21] [cursor=pointer]

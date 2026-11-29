@@ -1,0 +1,65 @@
+### Result
+"{\"Functions > Where-Used Analysis\":{\"url\":\"https://www.mdsystem.com/imdsnt/faces/whereUsedAnalysis\",\"headings\":[\"Analysis type\",\"Analysis Parameter\",\"MDS to analyze\",\"Name, ID, Version, Date\",\"Supplier MDSs, Own MDSs/Modules\"],\"inputs\":[\"pt1:dcWher:sfWUA:sorSelectionType:_0\",\"pt1:dcWher:sfWUA:sorSelectionType:_1\",\"pt1:dcWher:sfWUA:dcRuleB:itNodeName::content\",\"pt1:dcWher:sfWUA:dcRuleB:itPartNum::content\",\"pt1:dcWher:sfWUA:dcRuleB:itModuleId::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbc1::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbc2::content\",\"mm/dd/yyyy\",\"mm/dd/yyyy\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcRegReq::content\",\"mm/dd/yyyy\",\"mm/dd/yyyy\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcAcceptedMDSs::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcPublishedMDSs::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcOwnMDSs::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcMod::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcSupplier::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcValidMdss::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcLastEditedByMe::content\",\"[sel] Classification\",\"[sel] Component\",\"[sel] Current versions\",\"[sel] pt1:dcWher:sfWUA:dcRuleB:socDvr::content\",\"[sel] pt1:dcWher:sfWUA:dcRuleB:socScipStatus::content\",\"[sel] pt1:dcWher:sfWUA:dcRuleB:soc5::content\",\"[sel] \",\"[sel] \"],\"buttons\":[],\"tabs\":[\"Where-Used Analysis\",\"Ingredients\",\"Supplier Data\",\"Recipient data\",\"Analysis\",\"MDS Request\"],\"cols\":[\"Supplier\",\"Company- / Org.-ID\",\"Name\",\"Part/Item No., Item- /Mat.-No., Material No.\",\"ID / Version\",\"Supplier\",\"Type\",\"Name\"]},\"Functions > Clipboard\":{\"url\":\"https://www.mdsystem.com/imdsnt/faces/whereUsedAnalysis\",\"headings\":[\"Analysis type\",\"Analysis Parameter\",\"MDS to analyze\",\"Name, ID, Version, Date\",\"Supplier MDSs, Own MDSs/Modules\"],\"inputs\":[\"pt1:dcWher:sfWUA:sorSelectionType:_0\",\"pt1:dcWher:sfWUA:sorSelectionType:_1\",\"pt1:dcWher:sfWUA:dcRuleB:itNodeName::content\",\"pt1:dcWher:sfWUA:dcRuleB:itPartNum::content\",\"pt1:dcWher:sfWUA:dcRuleB:itModuleId::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbc1::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbc2::content\",\"mm/dd/yyyy\",\"mm/dd/yyyy\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcRegReq::content\",\"mm/dd/yyyy\",\"mm/dd/yyyy\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcAcceptedMDSs::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcPublishedMDSs::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcOwnMDSs::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcMod::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcSupplier::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcValidMdss::content\",\"[chk] pt1:dcWher:sfWUA:dcRuleB:sbcLastEditedByMe::content\",\"[sel] Classification\",\"[sel] Component\",\"[sel] Current versions\",\"[sel] pt1:dcWher:sfWUA:dcRuleB:socDvr::content\",\"[sel] pt1:dcWher:sfWUA:dcRuleB:socScipStatus::content\",\"[sel] pt1:dcWher:sfWUA:dcRuleB:soc5::content\",\"[sel] \",\"[sel] \"],\"buttons\":[],\"tabs\":[\"Where-Used Analysis\",\"Ingredients\",\"Supplier Data\",\"Recipient data\",\"Analysis\",\"MDS Request\"],\"cols\":[\"Supplier\",\"Company- / Org.-ID\",\"Name\",\"Part/Item No., Item- /Mat.-No., Material No.\",\"ID / Version\",\"Supplier\",\"Type\",\"Name\"]},\"Functions > Regulation Wizard\":{\"url\":\"https://www.mdsystem.com/imdsnt/faces/chemistryManagerWizard\",\"headings\":[\"Name, ID, Version, Date, MDS Type, Regulatory Info status\",\"Supplier MDSs, Own MDSs/Modules\",\"Regulatory Information\",\"Regulation Request\"],\"inputs\":[\"pt1:dcSear:sfMdsLU:dcSearP:itNodeName::content\",\"pt1:dcSear:sfMdsLU:dcSearP:inputText2::content\",\"pt1:dcSear:sfMdsLU:dcSearP:itModuleId::content\",\"[chk] pt1:dcSear:sfMdsLU:dcSearP:sbc1::content\",\"[chk] pt1:dcSear:sfMdsLU:dcSearP:sbc2::content\",\"mm/dd/yyyy\",\"mm/dd/yyyy\",\"[chk] pt1:dcSear:sfMdsLU:dcSearP:sbcAcceptedMDSs::content\",\"[chk] pt1:dcSear:sfMdsLU:dcSearP:sbcOwnMDSs::content\",\"[chk] pt1:dcSear:sfMdsLU:dcSearP:sbcMod::content\",\"[chk] pt1:dcSear:sfMdsLU:dcSearP:sbcSupplier::content\",\"[chk] pt1:dcSear:sfMdsLU:dcSearP:sbcLastEditedByMe::content\",\"[chk] pt1:dcSear:sfMdsLU:dcSearP:slv2::content\",\"mm/dd/yyyy\",\"mm/dd/yyyy\",\"[chk] pt1:dcSear:sfMdsLU:dcSearP:sbc3::content\",\"[chk] pt1:dcSear:sfMdsLU:dcSearP:sbc6::content\",\"[chk] pt1:dcSear:sfMdsLU:dcSearP:sbc4::content\",\"[chk] pt1:dcSear:sfMdsLU:dcSearP:sbc5::content\",\"mm/dd/yyyy\",\"mm/dd/yyyy\",\"[sel] Current versions\",\"[sel] pt1:dcSear:sfMdsLU:dcSearP:socDvr::content\",\"[sel] pt1:dcSear:sfMdsLU:dcSearP:socMdstyp::content\",\"[sel] pt1:dcSear:sfMdsLU:dcSearP:socRegSts::content\",\"[sel] \",\"[sel] \",\"[sel] \",\"[sel] own\",\"[sel] \"],\"buttons\":[],\"tabs\":[\"Regulation Wizard\",\"Regulatory Information\"],\"cols\":[\"Supplier\",\"Company- / Org.-ID\",\"Select\",\"Type\",\"Description\",\"Part/Item No.\",\"ID / Version\",\"Supplier\",\"Type\",\"Name\"]},\"Administration > Company\":{\"error\":\"TimeoutError: locator.click: Timeout 30000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for getByRole('link', { name: 'Administ\"}}"
+### Ran Playwright code
+```js
+await (async page => {
+  const sleep = ms => page.waitForTimeout(ms);
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  async function summarize() {
+    return await page.evaluate(() => {
+      const clean = s => (s || '').replace(/\s+/g, ' ').trim();
+      const vis = el => !!(el.offsetParent || el.getClientRects().length);
+      const res = { url: location.href.split('?')[0], headings: [], inputs: [], buttons: [], tabs: [], cols: [] };
+      document.querySelectorAll('h1,h2').forEach(h => { if (vis(h)) res.headings.push(clean(h.textContent)); });
+      document.querySelectorAll('input,textarea').forEach(i => {
+        if (i.type === 'hidden' || !vis(i)) return;
+        const label = clean(i.title || i.getAttribute('aria-label') || i.placeholder || i.id || i.type);
+        res.inputs.push((i.type === 'checkbox' ? '[chk] ' : '') + label);
+      });
+      document.querySelectorAll('select').forEach(s => { if (vis(s)) res.inputs.push('[sel] ' + clean(s.title || s.id || '')); });
+      document.querySelectorAll('button').forEach(b => {
+        if (!vis(b)) return;
+        const img = b.querySelector('img');
+        const t = clean(b.title || b.textContent || (img ? img.alt : ''));
+        if (t) res.buttons.push(t);
+      });
+      document.querySelectorAll('[role="tab"]').forEach(t => { if (vis(t)) res.tabs.push(clean(t.textContent)); });
+      document.querySelectorAll('[role="columnheader"]').forEach(c => { if (vis(c)) res.cols.push(clean(c.textContent)); });
+      return res;
+    });
+  }
+  async function nav(path) {
+    await page.keyboard.press('Escape');
+    await sleep(800);
+    try { await page.getByRole('link', { name: 'MDS/Module Search', exact: true }).click(); await sleep(3000); } catch (e) {}
+    await page.keyboard.press('Escape');
+    await sleep(800);
+    await page.getByRole('link', { name: path[0], exact: true }).click();
+    await sleep(1500);
+    for (let i = 1; i < path.length; i++) {
+      const loc = page.getByRole('menuitem', { name: new RegExp('^' + esc(path[i])) }).first();
+      if (i < path.length - 1) { await loc.hover(); await sleep(1500); }
+      else { await loc.click(); await sleep(3500); }
+    }
+  }
+  const out = {};
+  const pages = [
+    ['Functions', 'Where-Used Analysis'],
+    ['Functions', 'Clipboard'],
+    ['Functions', 'Regulation Wizard'],
+    ['Administration', 'Company']
+  ];
+  for (const p of pages) {
+    const key = p.join(' > ');
+    try { await nav(p); out[key] = await summarize(); }
+    catch (e) { out[key] = { error: String(e).slice(0, 120) }; }
+  }
+  return JSON.stringify(out);
+})(page);
+```
+### Page
+- Page URL: https://www.mdsystem.com/imdsnt/faces/chemistryManagerWizard
+- Page Title: MDS - MATERIAL DATA SYSTEM
+- Console: 2 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-11-27T04-47-17-726Z.log#L12-L22

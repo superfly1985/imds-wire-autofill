@@ -1,0 +1,13 @@
+- generic [ref=f6e6]:
+  - banner [ref=f6e7]:
+    - button "languages" [ref=f6e11] [cursor=pointer]: 中文 (简体) (中文 (简体))˅
+    - generic [ref=f6e12]: ggusw006
+  - generic [ref=f6e15]:
+    - generic [ref=f6e16]:
+      - generic [ref=f6e17]:
+        - generic [ref=f6e18]: 一次性代码
+        - textbox "一次性代码" [active] [ref=f6e21]
+      - button "登录" [ref=f6e25] [cursor=pointer]
+    - link "重新开始登录" [ref=f6e26] [cursor=pointer]:
+      - /url: /realms/MDSYSTEM/login-actions/restart?client_id=IMDS-PROD&tab_id=FEGi9Cp1f7k&client_data=eyJydSI6Imh0dHBzOi8vd3d3Lm1kc3lzdGVtLmNvbS9pbWRzbnQvZmFjZXMvc2FtbDIvc3AvYWNzL3Bvc3QiLCJybSI6InBvc3QifQ&skip_logout=false
+      - text: 取消

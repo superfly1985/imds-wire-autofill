@@ -1,0 +1,72 @@
+- generic [ref=e1]:
+  - generic:
+    - generic:
+      - link "Skip to main content" [ref=e2] [cursor=pointer]:
+        - /url: "#"
+      - status
+      - generic [ref=e5]:
+        - generic [ref=e11]:
+          - generic [ref=e19]:
+            - toolbar [ref=e21]:
+              - text: Cao, Xiaobing
+              - button [ref=e22]:
+                - img "退出" [ref=e23]
+            - toolbar [ref=e25]: Chang Chun KSD Automotive Components Co., Ltd [160826]
+          - group [ref=e27]:
+            - toolbar [ref=e29]:
+              - menubar [ref=e30]:
+                - menuitem "MDS" [ref=e31]:
+                  - link "MDS" [ref=e32]:
+                    - /url: "#"
+                - menuitem "功能" [ref=e34]:
+                  - link "功能" [ref=e35]:
+                    - /url: "#"
+                - menuitem "管理" [ref=e37]:
+                  - link "管理" [ref=e38]:
+                    - /url: "#"
+                - menuitem "帮助" [ref=e40]:
+                  - link "帮助" [ref=e41]:
+                    - /url: "#"
+              - separator [ref=e44]
+              - button [ref=e45]:
+                - img "新的" [ref=e46]
+              - generic "新的" [ref=e47]
+              - generic: Button has a popup, press down arrow key to access the popup.
+              - button [disabled] [ref=e48]:
+                - img "保存" [ref=e49]
+              - separator [ref=e50]
+              - button [disabled] [ref=e51]:
+                - img "执行检查" [ref=e52]
+              - button [disabled] [ref=e53]:
+                - img "创建MDS报告" [ref=e54]
+              - generic "创建MDS报告" [ref=e55]
+              - generic: Button has a popup, press down arrow key to access the popup.
+              - separator [ref=e56]
+              - button [ref=e57]:
+                - img "收件箱" [ref=e58]
+              - generic "收件箱" [ref=e59]
+              - generic: Button has a popup, press down arrow key to access the popup.
+              - button [ref=e60]:
+                - img "发件箱" [ref=e61]
+              - generic "发件箱" [ref=e62]
+              - generic: Button has a popup, press down arrow key to access the popup.
+              - separator [ref=e63]
+              - button [ref=e64]:
+                - img "组件查找" [ref=e65]
+              - button [ref=e66]:
+                - img "半成组件查找" [ref=e67]
+              - button [ref=e68]:
+                - img "材料查找" [ref=e69]
+              - button [ref=e70]:
+                - img "MDS/组件单元 查找" [ref=e71]
+              - button [ref=e72]:
+                - img "用途分析" [ref=e73]
+        - generic [ref=e84]:
+          - tablist [ref=e88]:
+            - tab "MDS/组件单元 查找" [selected] [ref=e89] [cursor=pointer]
+            - tab "成分" [disabled] [ref=e90]
+            - tab "供应商数据" [disabled] [ref=e91]
+            - tab "接收人状态信息" [disabled] [ref=e92]
+            - tab "分析" [disabled] [ref=e93]
+            - tab "MDS的请求" [disabled] [ref=e94]
+          - tabpanel [ref=e98]

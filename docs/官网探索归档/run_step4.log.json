@@ -1,0 +1,110 @@
+[
+  {
+    "step": "0_弹窗已开",
+    "t": "15:19:56",
+    "offset": {
+      "x": 331,
+      "y": 272
+    }
+  },
+  {
+    "step": "1_勾选",
+    "t": "15:19:57",
+    "label": "已接受的MDS",
+    "before": false,
+    "clicked": true,
+    "after": true
+  },
+  {
+    "step": "1_勾选",
+    "t": "15:19:59",
+    "label": "已发布的MDS",
+    "before": false,
+    "clicked": true,
+    "after": true
+  },
+  {
+    "step": "2_填ID",
+    "t": "15:20:01",
+    "value": "561151725"
+  },
+  {
+    "step": "3_查找按钮",
+    "t": "15:20:01",
+    "cands": [
+      {
+        "x": 1002.1000366210938,
+        "y": 322.5,
+        "w": 53,
+        "h": 19,
+        "tag": "A"
+      },
+      {
+        "x": 1002.0999889373779,
+        "y": 322.5,
+        "w": 54.60000228881836,
+        "h": 21,
+        "tag": "TD"
+      },
+      {
+        "x": 517.2000122070312,
+        "y": 322.5,
+        "w": 1034.4000244140625,
+        "h": 23,
+        "tag": "TD"
+      }
+    ]
+  },
+  {
+    "step": "4_结果行",
+    "t": "15:20:11",
+    "rows": [
+      " | 名称, ID, 版本, 日期 | 名称, ID, 版本, 日期 | ",
+      "物品名称\t\n条目/材料号\t\n\t\n\nID\t\n\t\t\n当前版本\n所有版本\n\n初级的MDS\t\n是\n否\n\n\t\n\n日期\t已发布 / 已接受 / 已在内部发布\n\t已创建\n从\t\nPress down arrow to access Calendar\n\t\n到\t\nPress down arrow t",
+      "条目/材料号 |  |  | ",
+      "ID | 当前版本\n所有版本 |  |  | 当前版本\n所有版本",
+      " |  | 当前版本\n所有版本",
+      "从 | Press down arrow to access Calendar\n\t\n到\t\nPress down arrow to access Calendar | Press down arrow to access Calendar | 到\t\nPress down arrow",
+      "Press down arrow to access Calendar | 到\t\nPress down arrow to access Calendar | 到 | Press down arrow to access Calendar",
+      "从 | Press down arrow to access Calendar\n\t\n到\t\nPress down arrow to access Calendar | Press down arrow to access Calendar | 到\t\nPress down arrow",
+      "Press down arrow to access Calendar | 到\t\nPress down arrow to access Calendar | 到 | Press down arrow to access Calendar",
+      " |  | "
+    ]
+  },
+  {
+    "step": "5_命中行",
+    "t": "15:20:11",
+    "hit": {
+      "x": 200.80000001192093,
+      "y": 394.70001220703125,
+      "text": " FLRY0.35A/T105(4.3g/m) N 0370988 561151725 / 1 Changchun Force Automotive Wire Co., Ltd 2015-10-30 - -"
+    }
+  },
+  {
+    "step": "6_应用按钮",
+    "t": "15:20:14",
+    "cands": [
+      {
+        "x": 947.5000133514404,
+        "y": 493.70001220703125,
+        "t": "应用",
+        "w": 54.60000228881836
+      },
+      {
+        "x": 947.5,
+        "y": 493.70001220703125,
+        "t": "应用",
+        "w": 53
+      }
+    ]
+  },
+  {
+    "step": "7_回主页",
+    "t": "15:20:22",
+    "state": {
+      "count": 80,
+      "sel": "0.0gFLRY0.35A/T105(4.3g/m)",
+      "dialog": false
+    }
+  }
+]

@@ -1,0 +1,231 @@
+{
+  "组件查找": {
+    "url": "https://www.mdsystem.com/imdsnt/faces/datasheetSearch",
+    "selTab": "组件查找",
+    "sfRegions": [
+      "sfMdsLU"
+    ],
+    "inputs": [
+      "",
+      "",
+      ""
+    ],
+    "grids": [
+      {
+        "id": "pt1:dcSear:sfMdsLU:pc2:tMdsRes::ch::t",
+        "rows": 0
+      },
+      {
+        "id": "pt1:dcCheck:tChkRes::ch::t",
+        "rows": 0
+      }
+    ],
+    "tabs": [
+      {
+        "text": "组件查找",
+        "selected": true,
+        "disabled": false
+      },
+      {
+        "text": "成分",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "供应商数据",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "接收人状态信息",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "分析",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "MDS的请求",
+        "selected": false,
+        "disabled": true
+      }
+    ]
+  },
+  "半成组件查找": {
+    "url": "https://www.mdsystem.com/imdsnt/faces/datasheetSearch",
+    "selTab": "半成组件查找",
+    "sfRegions": [
+      "sfMdsLU"
+    ],
+    "inputs": [
+      "",
+      "",
+      ""
+    ],
+    "grids": [
+      {
+        "id": "pt1:dcSear:sfMdsLU:pc2:tMdsRes::ch::t",
+        "rows": 0
+      },
+      {
+        "id": "pt1:dcCheck:tChkRes::ch::t",
+        "rows": 0
+      }
+    ],
+    "tabs": [
+      {
+        "text": "半成组件查找",
+        "selected": true,
+        "disabled": false
+      },
+      {
+        "text": "成分",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "供应商数据",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "接收人状态信息",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "分析",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "MDS的请求",
+        "selected": false,
+        "disabled": true
+      }
+    ]
+  },
+  "材料查找": {
+    "url": "https://www.mdsystem.com/imdsnt/faces/datasheetSearch",
+    "selTab": "材料查找",
+    "sfRegions": [
+      "sfMdsLU"
+    ],
+    "inputs": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "grids": [
+      {
+        "id": "pt1:dcSear:sfMdsLU:pc2:tMdsRes::ch::t",
+        "rows": 0
+      },
+      {
+        "id": "pt1:dcCheck:tChkRes::ch::t",
+        "rows": 0
+      }
+    ],
+    "tabs": [
+      {
+        "text": "材料查找",
+        "selected": true,
+        "disabled": false
+      },
+      {
+        "text": "成分",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "供应商数据",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "接收人状态信息",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "分析",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "MDS的请求",
+        "selected": false,
+        "disabled": true
+      }
+    ]
+  },
+  "MDS/组件单元 查找": {
+    "url": "https://www.mdsystem.com/imdsnt/faces/datasheetSearch",
+    "selTab": "MDS/组件单元 查找",
+    "sfRegions": [
+      "sfMdsLU"
+    ],
+    "inputs": [
+      "",
+      "",
+      ""
+    ],
+    "grids": [
+      {
+        "id": "pt1:dcSear:sfMdsLU:pc2:tMdsRes::ch::t",
+        "rows": 0
+      },
+      {
+        "id": "pt1:dcCheck:tChkRes::ch::t",
+        "rows": 0
+      }
+    ],
+    "tabs": [
+      {
+        "text": "MDS/组件单元 查找",
+        "selected": true,
+        "disabled": false
+      },
+      {
+        "text": "成分",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "供应商数据",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "接收人状态信息",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "分析",
+        "selected": false,
+        "disabled": true
+      },
+      {
+        "text": "MDS的请求",
+        "selected": false,
+        "disabled": true
+      }
+    ]
+  },
+  "发件箱": {
+    "url": "https://www.mdsystem.com/imdsnt/faces/sentReceivedSearch",
+    "selTab": "已发送的MDS",
+    "region": "pt1:dcCmds:sfIbLU",
+    "grid": "pt1:dcCmds:sfIbLU:pc2:tResult"
+  },
+  "收件箱": {
+    "url": "https://www.mdsystem.com/imdsnt/faces/sentReceivedSearch",
+    "selTab": "已接收的MDS",
+    "region": "pt1:dcCmds:sfIbLU",
+    "grid": "pt1:dcCmds:sfIbLU:pc2:tResult"
+  }
+}

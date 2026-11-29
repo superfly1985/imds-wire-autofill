@@ -1,0 +1,28 @@
+# imds.service — IMDS 记录管理网站后端
+# 形状参考 70.Config_Search_Ref/deploy/systemd/cs.service(加固模式)
+# 安装位置:/etc/systemd/system/imds.service
+
+[Unit]
+Description=IMDS Portal backend (FastAPI/uvicorn)
+After=network-online.target
+
+[Service]
+Type=simple
+User=imds
+Group=imds
+WorkingDirectory=/srv/imds/backend
+EnvironmentFile=/etc/imds/imds.env
+Environment=UV_PYTHON_INSTALL_DIR=/srv/imds/python
+ExecStart=/srv/imds/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 9223 --workers 1
+Restart=on-failure
+RestartSec=3
+
+# 加固(遵循 PROJECT_DEPLOYMENT_STANDARD)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/imds/data
+
+[Install]
+WantedBy=multi-user.target

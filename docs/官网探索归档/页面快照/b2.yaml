@@ -1,0 +1,477 @@
+- generic [ref=e1]:
+  - generic:
+    - generic:
+      - status
+      - generic:
+        - generic [ref=e4]:
+          - generic [ref=e10]:
+            - generic [ref=e18]:
+              - toolbar [ref=e20]:
+                - text: Cao, Xiaobing
+                - button [ref=e21]:
+                  - img "退出" [ref=e22]
+              - toolbar [ref=e24]: Chang Chun KSD Automotive Components Co., Ltd [160826]
+            - group [ref=e26]:
+              - toolbar [ref=e28]:
+                - menubar [ref=e29]:
+                  - menuitem "MDS" [ref=e390]:
+                    - link "MDS" [ref=e391]:
+                      - /url: "#"
+                  - menuitem "功能" [ref=e33]:
+                    - link "功能" [ref=e34]:
+                      - /url: "#"
+                  - menuitem "管理" [ref=e36]:
+                    - link "管理" [ref=e37]:
+                      - /url: "#"
+                  - menuitem "帮助" [ref=e39]:
+                    - link "帮助" [ref=e40]:
+                      - /url: "#"
+                - separator [ref=e43]
+                - button [ref=e44]:
+                  - img "新的" [ref=e45]
+                - generic "新的" [ref=e46]
+                - generic: Button has a popup, press down arrow key to access the popup.
+                - button [disabled] [ref=e47]:
+                  - img "保存" [ref=e48]
+                - separator [ref=e49]
+                - button [ref=e50]:
+                  - img "执行检查" [ref=e51]
+                - button [disabled] [ref=e52]:
+                  - img "创建MDS报告" [ref=e53]
+                - generic "创建MDS报告" [ref=e54]
+                - generic: Button has a popup, press down arrow key to access the popup.
+                - separator [ref=e55]
+                - button [ref=e56]:
+                  - img "收件箱" [ref=e57]
+                - generic "收件箱" [ref=e58]
+                - generic: Button has a popup, press down arrow key to access the popup.
+                - button [ref=e59]:
+                  - img "发件箱" [ref=e60]
+                - generic "发件箱" [ref=e61]
+                - generic: Button has a popup, press down arrow key to access the popup.
+                - separator [ref=e62]
+                - button [ref=e63]:
+                  - img "组件查找" [ref=e64]
+                - button [ref=e65]:
+                  - img "半成组件查找" [ref=e66]
+                - button [ref=e67]:
+                  - img "材料查找" [ref=e68]
+                - button [ref=e69]:
+                  - img "MDS/组件单元 查找" [ref=e70]
+                - button [ref=e71]:
+                  - img "用途分析" [ref=e72]
+          - generic [ref=e77]:
+            - generic [ref=e81]:
+              - generic [ref=e83]:
+                - tablist [ref=e87]:
+                  - tab "MDS/组件单元 查找" [ref=e88] [cursor=pointer]
+                  - tab "成分" [selected] [ref=e89] [cursor=pointer]
+                  - tab "供应商数据" [disabled] [ref=e90]
+                  - tab "接收人状态信息" [disabled] [ref=e91]
+                  - tab "分析" [ref=e92] [cursor=pointer]
+                  - tab "MDS的请求" [disabled] [ref=e93]
+                - tabpanel [ref=e97]:
+                  - generic [ref=e99]:
+                    - group [ref=e102]:
+                      - toolbar [ref=e104]:
+                        - button [ref=e105]:
+                          - img "展开树节点" [ref=e106]
+                        - generic "展开树节点" [ref=e107]
+                        - generic: Button has a popup, press down arrow key to access the popup.
+                        - button [ref=e108]:
+                          - img "折叠树节点" [ref=e109]
+                        - text: 过滤
+                        - combobox "过滤" [ref=e110]:
+                          - option "Appl. rel. subst."
+                          - option "Biocides (GADSL)"
+                          - option "California Proposition 65"
+                          - option "Conflict Minerals"
+                          - option "Critical Raw Materials"
+                          - option "EU Deforestation Regulation (EUDR)"
+                          - option "EU POP Regulation"
+                          - option "Extended Minerals"
+                          - option "GADSL" [selected]
+                          - option "Other PFAS Substances"
+                          - option "Per and Poly- fluoroalkyl substances (PFAS)"
+                          - option "PFBS, salts and related compounds"
+                          - option "PFCAs, salts and related compounds"
+                          - option "PFDA, salts and related compounds"
+                          - option "PFHxA, salts and related compounds"
+                          - option "PFHxS, salts and related compounds"
+                          - option "PFNA, salts and related compounds"
+                          - option "PFOA, salts and related substances"
+                          - option "PFOS, salts and related compounds"
+                          - option "Polybrominated biphenyls (PBB)"
+                          - option "Polybrominated diphenyl ethers (PBDE)"
+                          - option "Potentially MCCP Containing Substances"
+                          - option "Process Chemicals"
+                          - option "REACH Annex XIV"
+                          - option "REACH Annex XVII Group 2"
+                          - option "RNES B 00027 - Complete"
+                          - option "RNES B 00027 - Declarable"
+                          - option "RNES B 00027 - Prohibited"
+                          - option "RNES B 00027 - Restricted"
+                          - option "RoHS"
+                          - option "RoHS Phtalates"
+                          - option "SCIP SVHC"
+                        - button [ref=e111]:
+                          - img "查找树" [ref=e112]
+                        - generic [ref=e115]:
+                          - checkbox "显示法规信息" [ref=e116]
+                          - generic [ref=e117]: 显示法规信息
+                        - separator [ref=e118]
+                        - button [ref=e119]:
+                          - img "添加组件" [ref=e120]
+                        - generic "添加组件" [ref=e121]
+                        - generic: Button has a popup, press down arrow key to access the popup.
+                        - button [ref=e122]:
+                          - img "添加半成组件" [ref=e123]
+                        - generic "添加半成组件" [ref=e124]
+                        - generic: Button has a popup, press down arrow key to access the popup.
+                        - button [ref=e125]:
+                          - img "添加一个材料的引用" [ref=e126]
+                        - button [disabled] [ref=e127]:
+                          - img "添加一个物质的引用" [ref=e128]
+                        - separator [ref=e129]
+                        - button [disabled] [ref=e130]:
+                          - img "删除" [ref=e131]
+                        - generic "删除" [ref=e132]
+                        - generic: Button has a popup, press down arrow key to access the popup.
+                        - button [disabled] [ref=e133]:
+                          - img "替换" [ref=e134]
+                        - generic "替换" [ref=e135]
+                        - generic: Button has a popup, press down arrow key to access the popup.
+                        - button [disabled] [ref=e136]:
+                          - img "移动参考引用/节点" [ref=e137]
+                        - generic "移动参考引用/节点" [ref=e138]
+                        - generic: Button has a popup, press down arrow key to access the popup.
+                    - generic [ref=e140]:
+                      - tree "MDS tree" [ref=e142]:
+                        - generic [ref=e143]:
+                          - treeitem "组件LTGS.TUERSTEUERGER" [expanded] [level=1] [ref=e144]:
+                            - generic [ref=e145]:
+                              - generic "Collapse" [ref=e147] [cursor=pointer]
+                              - img "组件" [ref=e149]
+                              - generic [ref=e150]: LTGS.TUERSTEUERGER
+                          - treeitem "组件1ˣ32 Position MQS Rec. Housing - Natural" [level=2] [ref=e151]:
+                            - generic [ref=e152]:
+                              - generic "Expand" [ref=e154] [cursor=pointer]
+                              - img "组件" [ref=e156]
+                              - generic [ref=e157]: 1ˣ
+                              - generic [ref=e158]: 32 Position MQS Rec. Housing - Natural
+                      - button "Collapse Pane" [expanded] [ref=e162] [cursor=pointer]
+                      - generic [ref=e166]:
+                        - heading "详情" [level=1] [ref=e167]
+                        - generic [ref=e169]:
+                          - generic [ref=e170]:
+                            - button "Collapse 普通信息" [expanded] [ref=e171]
+                            - generic "普通信息" [ref=e172]:
+                              - heading "普通信息" [level=2] [ref=e173]
+                            - generic [ref=e176]:
+                              - text: 类型 组件 (组件单元)
+                              - group [ref=e177]:
+                                - toolbar [ref=e179]
+                              - text: ID / 版本 1542074870 / 0.01 节点ID 1542074870 节点数量计算 6 命名
+                              - textbox "命名" [ref=e181]: LTGS.TUERSTEUERGER
+                              - text: "*"
+                              - group [ref=e182]:
+                                - toolbar [ref=e184]
+                              - text: 零件/条目 号
+                              - textbox [ref=e186]: 30G971558AB
+                              - text: 初级的MDS
+                              - checkbox "初级的MDS" [ref=e190]
+                              - text: 多源的 否
+                          - generic [ref=e191]:
+                            - button "Collapse 日期" [expanded] [ref=e192]
+                            - generic "日期" [ref=e193]:
+                              - heading "日期" [level=2] [ref=e194]
+                            - generic [ref=e197]:
+                              - text: 创建日期 2026-11-27
+                              - group [ref=e198]:
+                                - toolbar [ref=e200]:
+                                  - button [ref=e201]:
+                                    - img "帮助" [ref=e202]
+                              - text: 检验/发布 日期 无效
+                              - group [ref=e203]:
+                                - toolbar [ref=e205]:
+                                  - button [ref=e206]:
+                                    - img "帮助" [ref=e207]
+                                  - button "建议" [ref=e208]
+                          - generic [ref=e210]:
+                            - button "Collapse 数量和重量" [expanded] [ref=e211]
+                            - generic "数量和重量" [ref=e212]:
+                              - heading "数量和重量" [level=2] [ref=e213]
+                            - generic [ref=e216]:
+                              - text: 单个的测量重量
+                              - textbox [ref=e218]: "36.0"
+                              - combobox "g" [ref=e220]:
+                                - option "mg"
+                                - option "g" [selected]
+                                - option "kg"
+                              - text: "* 单个的计算重量 3.1595"
+                              - generic [ref=e221]: g
+                              - text: 偏差 -91.224%
+                              - group [ref=e222]:
+                                - toolbar [ref=e224]:
+                                  - button [ref=e225]:
+                                    - img "帮助" [ref=e226]
+                          - generic [ref=e227]:
+                            - button "Collapse SCIP" [expanded] [ref=e228]
+                            - generic "SCIP" [ref=e229]:
+                              - heading "SCIP" [level=2] [ref=e230]
+                            - generic [ref=e233]:
+                              - text: SCIP 编号
+                              - textbox [ref=e235]
+                              - text: SCIP 提交编号
+                              - textbox [ref=e237]
+                              - text: 欧盟生产
+                              - combobox "无数据" [ref=e239]:
+                                - option "欧盟生产的"
+                                - option "欧盟进口的"
+                                - option "欧盟生产的和进口的"
+                                - option "无数据" [selected]
+                              - text: 物品类别
+                              - group [ref=e240]:
+                                - toolbar [ref=e242]:
+                                  - button [ref=e243]:
+                                    - img "添加" [ref=e244]
+                                  - button [ref=e245]:
+                                    - img "删除" [ref=e246]
+                                  - button [disabled] [ref=e247]:
+                                    - img "将所有物品类别重置为默认" [ref=e248]
+                              - grid [ref=e249]:
+                                - row [ref=e250]:
+                                  - columnheader "关税代码" [ref=e258]
+                                  - columnheader "说明级别1" [ref=e260]
+                                  - columnheader "说明级别2" [ref=e262]
+                                  - columnheader "说明级别3" [ref=e264]
+                                  - columnheader "说明级别 4 - 10" [ref=e266]
+                                  - columnheader [ref=e268]
+                                - row [ref=e277]:
+                                  - gridcell "8708999790" [ref=e278]
+                                  - gridcell "Vehicles, aircraft, vessels and associated transport equipment" [ref=e280]
+                                  - gridcell "Vehicles other than railway or tramway rolling stock, and parts and accessories thereof" [ref=e282]
+                                  - gridcell "Parts and accessories of the motor vehicles of headings|8701|to 8705" [ref=e284]
+                                  - gridcell "Other parts and accessories > Other > Other > Other > Other" [ref=e286]
+                                  - gridcell [ref=e288]:
+                                    - link [ref=e290] [cursor=pointer]:
+                                      - /url: "#"
+                                      - img "物品类别描述" [ref=e291]
+                              - text: 需要SVHC安全使用说明
+                              - checkbox [ref=e295]
+                          - generic [ref=e296]:
+                            - button "Collapse 产品碳足迹" [expanded] [ref=e297]
+                            - generic "产品碳足迹" [ref=e298]:
+                              - heading "产品碳足迹" [level=2] [ref=e299]
+                            - generic [ref=e302]:
+                              - text: 参考MDS的PCF
+                              - group [ref=e303]:
+                                - toolbar [ref=e305]:
+                                  - text: "-"
+                                  - button [ref=e306]:
+                                    - img "帮助" [ref=e307]
+                              - text: 每个生产站点的PCF
+                              - group [ref=e308]:
+                                - toolbar [ref=e310]:
+                                  - button [disabled] [ref=e311]:
+                                    - img "编辑所选生产站点" [ref=e312]
+                                  - checkbox [ref=e316]
+                                  - text: 展示停产的生产基地
+                              - grid "每个生产站点的PCF" [ref=e317]:
+                                - row [ref=e318]:
+                                  - columnheader "区域" [ref=e329]
+                                  - columnheader "国家/地区" [ref=e331]
+                                  - columnheader "邮编" [ref=e333]
+                                  - columnheader "PCF总量（包括生物成因）" [ref=e335]
+                                  - columnheader "时间段" [ref=e337]
+                                  - columnheader "TeR" [ref=e339]
+                                  - columnheader "TiR" [ref=e341]
+                                  - columnheader "GeR" [ref=e343]
+                                  - columnheader "PDS" [ref=e345]
+                                - generic [ref=e347]: "-"
+                - tablist [ref=e354]
+              - button "Restore Pane" [ref=e357]
+            - button "Restore Pane" [ref=e360] [cursor=pointer]
+        - generic [ref=e366]:
+          - iframe [ref=e378]
+          - dialog "材料数据系统" [ref=e393]:
+            - generic [ref=e382]:
+              - generic [ref=e394]: 材料数据系统
+              - iframe [active] [ref=e386]:
+                - generic [active] [ref=f13e1]:
+                  - generic:
+                    - generic:
+                      - status
+                      - generic [ref=f13e4]:
+                        - generic [ref=f13e6]:
+                          - generic [ref=f13e8]:
+                            - generic [ref=f13e11]:
+                              - generic [ref=f13e13]:
+                                - heading "名称, ID, 版本, 日期" [level=1] [ref=f13e15]
+                                - generic [ref=f13e20]:
+                                  - text: 命名
+                                  - textbox "命名" [ref=f13e21]
+                                  - text: 零件/条目 号
+                                  - textbox "零件/条目 号" [ref=f13e23]
+                                  - text: ID
+                                  - textbox "ID" [ref=f13e25]
+                                  - combobox "当前版本" [ref=f13e27]:
+                                    - option "当前版本" [selected]
+                                    - option "所有版本"
+                                  - text: 初级的MDS
+                                  - combobox "初级的MDS" [ref=f13e28]:
+                                    - option [selected]
+                                    - option "是"
+                                    - option "否"
+                                  - separator [ref=f13e29]
+                                  - text: 日期
+                                  - generic [ref=f13e32]:
+                                    - checkbox "已发布 / 已接受 / 已在内部发布" [ref=f13e33]
+                                    - generic [ref=f13e34]: 已发布 / 已接受 / 已在内部发布
+                                  - generic [ref=f13e36]:
+                                    - checkbox "已创建" [ref=f13e37]
+                                    - generic [ref=f13e38]: 已创建
+                                  - text: 从
+                                  - generic [ref=f13e39]:
+                                    - textbox "从 从" [disabled] [ref=f13e40]:
+                                      - /placeholder: yyyy-mm-dd
+                                      - text: 2026-10-27
+                                    - generic: Press down arrow to access Calendar
+                                  - text: 到
+                                  - generic [ref=f13e42]:
+                                    - textbox "到 到" [disabled] [ref=f13e43]:
+                                      - /placeholder: yyyy-mm-dd
+                                      - text: 2026-11-27
+                                    - generic: Press down arrow to access Calendar
+                                  - separator [ref=f13e45]
+                                  - text: 法规请求
+                                  - generic [ref=f13e47]:
+                                    - checkbox "法规请求 接收到法规更新请求" [ref=f13e48]
+                                    - generic: 法规请求
+                                    - generic [ref=f13e49]: 接收到法规更新请求
+                                  - text: 从
+                                  - generic [ref=f13e50]:
+                                    - textbox "yyyy-mm-dd" [disabled] [ref=f13e51]: 2026-10-27
+                                    - generic: Press down arrow to access Calendar
+                                  - text: 到
+                                  - generic [ref=f13e53]:
+                                    - textbox "yyyy-mm-dd" [disabled] [ref=f13e54]: 2026-11-27
+                                    - generic: Press down arrow to access Calendar
+                                  - separator [ref=f13e56]
+                                  - text: SCIP提交
+                                  - combobox [ref=f13e58]:
+                                    - option [selected]
+                                    - option "尚未提交"
+                                    - option "已提交"
+                                    - option "已完成"
+                                  - combobox [disabled] [ref=f13e60]:
+                                    - option [selected]
+                                    - option "已自动创建SCIP/提交编号"
+                                    - option "已手动输入SCIP/提交编号"
+                              - generic [ref=f13e63]:
+                                - heading "供应商MDS, 自己的 MDS/组件单元" [level=1] [ref=f13e65]
+                                - generic [ref=f13e68]:
+                                  - generic [ref=f13e69]:
+                                    - generic [ref=f13e71]:
+                                      - checkbox "已接受的MDS" [ref=f13e72]
+                                      - generic [ref=f13e73]: 已接受的MDS
+                                    - generic [ref=f13e75]:
+                                      - checkbox "已发布的MDS" [ref=f13e76]
+                                      - generic [ref=f13e77]: 已发布的MDS
+                                    - generic [ref=f13e79]:
+                                      - checkbox "自己的MDS" [checked] [ref=f13e80]
+                                      - generic [ref=f13e81]: 自己的MDS
+                                    - generic [ref=f13e83]:
+                                      - checkbox "自己的组件单元" [checked] [ref=f13e84]
+                                      - generic [ref=f13e85]: 自己的组件单元
+                                  - separator [ref=f13e87]
+                                  - generic [ref=f13e89]:
+                                    - generic [ref=f13e90]:
+                                      - generic [ref=f13e92]:
+                                        - checkbox "允许查找供应商" [disabled] [ref=f13e93]
+                                        - generic: 允许查找供应商
+                                      - generic [ref=f13e95]:
+                                        - checkbox "有效的MDS" [checked] [disabled] [ref=f13e96]
+                                        - generic: 有效的MDS
+                                    - group [ref=f13e98]:
+                                      - toolbar [ref=f13e100]:
+                                        - button [disabled] [ref=f13e101]:
+                                          - img "向列表中添加供应商" [ref=f13e102]
+                                        - button [disabled] [ref=f13e103]:
+                                          - img "从列表中删除供应商" [ref=f13e104]
+                                        - button [disabled] [ref=f13e105]:
+                                          - img "保存当前的供应商列表" [ref=f13e106]
+                                  - grid "favorite suppliers" [ref=f13e108]:
+                                    - row [ref=f13e109]:
+                                      - columnheader "供应商" [ref=f13e113]
+                                      - columnheader "企业/组织-ID" [ref=f13e115]
+                                    - generic [ref=f13e117]: 关闭查找供应商.
+                                  - separator [ref=f13e119]
+                                  - generic [ref=f13e121]:
+                                    - generic [ref=f13e124]:
+                                      - checkbox "最近由我处理的" [ref=f13e125]
+                                      - generic [ref=f13e126]: 最近由我处理的
+                                    - generic [ref=f13e128]:
+                                      - text: 被指派的组织单位
+                                      - combobox "被指派的组织单位" [ref=f13e129]:
+                                        - option [selected]
+                                        - option "Chang Chun KSD Automotive Components Co., Ltd"
+                                      - text: 被指派的联系人
+                                      - combobox "被指派的联系人" [ref=f13e130]:
+                                        - option [selected]
+                                        - option "Fu, Liye"
+                                        - option "Li, Xin"
+                                        - option "Cao, Xiaobing (已删除)"
+                                        - option "Cao, Xiaobing (已删除)"
+                                        - option "Cao, Xiaobing (已删除)"
+                                        - option "Li, Xin (已删除)"
+                                        - option "Zhang, Meiling (已删除)"
+                                        - option "wang, ying (已删除)"
+                                  - separator [ref=f13e132]
+                            - group [ref=f13e135]:
+                              - toolbar [ref=f13e137]:
+                                - button "查找" [ref=f13e138]
+                          - button "Collapse Pane" [expanded] [ref=f13e142]
+                          - generic [ref=f13e147]:
+                            - group [ref=f13e149]:
+                              - generic [ref=f13e150]:
+                                - menubar [ref=f13e151]:
+                                  - menuitem "View" [ref=f13e152]:
+                                    - link "View" [ref=f13e153]:
+                                      - /url: "#"
+                                - toolbar [ref=f13e155]:
+                                  - button "主菜单" [disabled] [ref=f13e156]
+                                  - separator [ref=f13e158]
+                                  - button "导出" [ref=f13e159]
+                                  - text: 存在隐藏列。您可以使用“查看”按钮显示它们。
+                            - grid "datasheets" [ref=f13e162]:
+                              - row [ref=f13e163]:
+                                - columnheader "类型" [ref=f13e176]
+                                - columnheader "命名" [ref=f13e178]
+                                - columnheader "零件/条目 号" [ref=f13e180]
+                                - columnheader "ID / 版本" [ref=f13e182]
+                                - columnheader "供应商" [ref=f13e184]
+                                - columnheader "最近的状态变动" [ref=f13e186]
+                                - columnheader "已接受的注册请求" [ref=f13e188]
+                                - columnheader "第一次请求日期" [ref=f13e190]
+                                - columnheader "最后提交日期" [ref=f13e192]
+                                - columnheader "SCIP 编号" [ref=f13e194]
+                                - columnheader "SCIP 提交编号" [ref=f13e196]
+                              - generic [ref=f13e198]: No data to display
+                            - status [ref=f13e200]:
+                              - generic [ref=f13e201]:
+                                - toolbar [ref=f13e202]:
+                                  - separator [ref=f13e203]
+                                  - generic [ref=f13e204]: Columns Hidden
+                                  - generic [ref=f13e205]: "2"
+                                  - separator [ref=f13e206]
+                                - toolbar [ref=f13e207]:
+                                  - button "主菜单" [disabled] [ref=f13e208]
+                                  - text: 找到的记录总和 0
+                        - group [ref=f13e211]:
+                          - toolbar [ref=f13e213]:
+                            - button "应用" [disabled] [ref=f13e214]
+                            - button "取消" [ref=f13e216]
+                      - alert
+              - generic "Resize" [ref=e388]
+      - alert

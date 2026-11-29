@@ -1,0 +1,66 @@
+[
+ {
+  "row": "1ˣN0370940 Wire",
+  "name": "N0370940 Wire",
+  "part": "N0370940",
+  "qty": "1",
+  "weight": "11.094",
+  "ok": true
+ },
+ {
+  "row": "1ˣN0370988 Wire",
+  "name": "N0370988 Wire",
+  "part": "N0370988",
+  "qty": "1",
+  "weight": "2.064",
+  "ok": true
+ },
+ {
+  "row": "1ˣN0370935 Wire",
+  "name": "N0370935 Wire",
+  "part": "N0370935",
+  "qty": "1",
+  "weight": "10.3845",
+  "ok": true
+ },
+ {
+  "row": "1ˣN0370951 Wire",
+  "name": "N0370951 Wire",
+  "part": "N0370951",
+  "qty": "1",
+  "weight": "9.3525",
+  "ok": true
+ },
+ {
+  "row": "1ˣN0370977 Wire",
+  "name": "N0370977 Wire",
+  "part": "N0370977",
+  "qty": "1",
+  "weight": "28.84698",
+  "ok": true
+ },
+ {
+  "row": "1ˣN0370905 Wire",
+  "name": "N0370905 Wire",
+  "part": "N0370905",
+  "qty": "1",
+  "weight": "1.763",
+  "ok": true
+ },
+ {
+  "row": "1ˣN0370967 Wire",
+  "name": "N0370967 Wire",
+  "part": "N0370967",
+  "qty": "1",
+  "weight": "3.956",
+  "ok": true
+ },
+ {
+  "row": "0ˣN0370930 Wire",
+  "name": "N0370930 Wire",
+  "part": "",
+  "qty": "0",
+  "weight": "0.0",
+  "ok": false
+ }
+]

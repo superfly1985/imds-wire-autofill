@@ -1,0 +1,404 @@
+[
+  {
+    "step": "0_当前",
+    "t": "15:20:40",
+    "weight": "0.0",
+    "node": "0.0gFLRY0.35A/T105(4.3g/m)"
+  },
+  {
+    "step": "1_计算入口",
+    "t": "15:20:40",
+    "cands": [
+      {
+        "x": 1326.5,
+        "y": 440.6000061035156,
+        "w": 31,
+        "h": 16,
+        "tag": "SPAN"
+      },
+      {
+        "x": 1315.5,
+        "y": 440.1000061035156,
+        "w": 53,
+        "h": 19,
+        "tag": "A"
+      },
+      {
+        "x": 1307.2000732421875,
+        "y": 440.1000061035156,
+        "w": 48,
+        "h": 23,
+        "tag": "DIV"
+      },
+      {
+        "x": 1315.5000743865967,
+        "y": 440.10001850128174,
+        "w": 54.60000228881836,
+        "h": 20.600000381469727,
+        "tag": "DIV"
+      },
+      {
+        "x": 1307.7000732421875,
+        "y": 440.1000061035156,
+        "w": 49,
+        "h": 23,
+        "tag": "DIV"
+      }
+    ]
+  },
+  {
+    "step": "2_弹窗后frames",
+    "t": "15:20:45",
+    "frames": [
+      {
+        "id": "",
+        "url": "https://www.mdsystem.com/imdsnt/faces/datasheetSearch?Adf-Window-Id=w18fhfwevle&Adf-Page-I"
+      },
+      {
+        "id": "afr::PushIframe",
+        "url": "https://www.mdsystem.com/imdsnt/afr/blank.html"
+      },
+      {
+        "id": "",
+        "url": "about:blank"
+      },
+      {
+        "id": "",
+        "url": "about:blank"
+      },
+      {
+        "id": "",
+        "url": "https://www.mdsystem.com/imdsnt/faces/datasheetSearch?Adf-Rich-Message=true&unique=1795936"
+      }
+    ]
+  },
+  {
+    "step": "3_弹窗结构",
+    "t": "15:20:45",
+    "scope": "main-page",
+    "text": " 材料数据系统 计算 0.0043 千克/米 毫米 厘米 米 英寸 英尺 计算 取消 ",
+    "n": 32,
+    "ctrls": [
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "材料数据系统\n\t \n \t\n \t\n计算\n\t",
+        "val": "",
+        "x": 452,
+        "y": 450,
+        "w": 264
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "pt1:dcIngr:dialog2::_hse",
+        "text": "",
+        "val": "",
+        "x": 452,
+        "y": 450,
+        "w": 5
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "pt1:dcIngr:dialog2::_hce",
+        "text": "材料数据系统",
+        "val": "",
+        "x": 457,
+        "y": 450,
+        "w": 254
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "pt1:dcIngr:dialog2::tb",
+        "text": "材料数据系统",
+        "val": "",
+        "x": 457,
+        "y": 454,
+        "w": 254
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "pt1:dcIngr:dialog2::_hee",
+        "text": "",
+        "val": "",
+        "x": 711,
+        "y": 450,
+        "w": 5
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "pt1:dcIngr:dialog2::_cse",
+        "text": "",
+        "val": "",
+        "x": 452,
+        "y": 475,
+        "w": 5
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "pt1:dcIngr:dialog2::contentContainer",
+        "text": "计算\n\t \n\t\n\t\n0.0043\t千克/",
+        "val": "",
+        "x": 457,
+        "y": 475,
+        "w": 254
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "",
+        "val": "",
+        "x": 462,
+        "y": 482,
+        "w": 4
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "计算",
+        "val": "",
+        "x": 466,
+        "y": 482,
+        "w": 229
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "计算",
+        "val": "",
+        "x": 466,
+        "y": 487,
+        "w": 26
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "",
+        "val": "",
+        "x": 695,
+        "y": 482,
+        "w": 10
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "0.0043\t千克/米\n\n\t\n\t\n毫米\n",
+        "val": "",
+        "x": 468,
+        "y": 506,
+        "w": 226
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "0.0043\t千克/米",
+        "val": "",
+        "x": 468,
+        "y": 506,
+        "w": 226
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "0.0043",
+        "val": "",
+        "x": 476,
+        "y": 508,
+        "w": 33
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "千克/米",
+        "val": "",
+        "x": 509,
+        "y": 508,
+        "w": 37
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "毫米\n厘米\n米\n英寸\n英尺",
+        "val": "",
+        "x": 468,
+        "y": 524,
+        "w": 226
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "",
+        "val": "",
+        "x": 476,
+        "y": 526,
+        "w": 172
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "id": "pt1:dcIngr:dc2:it5::content",
+        "text": "",
+        "val": "0.0",
+        "x": 477,
+        "y": 527,
+        "w": 170
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "毫米\n厘米\n米\n英寸\n英尺",
+        "val": "",
+        "x": 648,
+        "y": 526,
+        "w": 46
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "id": "pt1:dcIngr:dc2:socDisplaySpecificUnit::content",
+        "text": "毫米\n厘米\n米\n英寸\n英尺",
+        "val": "2",
+        "x": 649,
+        "y": 527,
+        "w": 44
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "",
+        "val": "",
+        "x": 462,
+        "y": 547,
+        "w": 8
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "",
+        "val": "",
+        "x": 470,
+        "y": 547,
+        "w": 227
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "",
+        "val": "",
+        "x": 697,
+        "y": 547,
+        "w": 8
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "pt1:dcIngr:dialog2::_cee",
+        "text": "",
+        "val": "",
+        "x": 711,
+        "y": 475,
+        "w": 5
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "pt1:dcIngr:dialog2::_fse",
+        "text": "",
+        "val": "",
+        "x": 452,
+        "y": 562,
+        "w": 5
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "pt1:dcIngr:dialog2::_fce",
+        "text": "计算\n\t\n取消",
+        "val": "",
+        "x": 457,
+        "y": 562,
+        "w": 254
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "pt1:dcIngr:dialog2::_fcc",
+        "text": "计算\n\t\n取消",
+        "val": "",
+        "x": 457,
+        "y": 564,
+        "w": 254
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "计算\n\t\n取消",
+        "val": "",
+        "x": 477,
+        "y": 565,
+        "w": 231
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "",
+        "val": "",
+        "x": 482,
+        "y": 566,
+        "w": 106
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "计算",
+        "val": "",
+        "x": 588,
+        "y": 566,
+        "w": 58
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "",
+        "text": "取消",
+        "val": "",
+        "x": 645,
+        "y": 566,
+        "w": 58
+      },
+      {
+        "tag": "TD",
+        "type": "",
+        "id": "pt1:dcIngr:dialog2::_fee",
+        "text": "",
+        "val": "",
+        "x": 711,
+        "y": 562,
+        "w": 5
+      }
+    ]
+  }
+]
