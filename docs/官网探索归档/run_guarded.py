@@ -1729,7 +1729,9 @@ def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=
         rec("warn", "S0", msg="空转太久，先重开一份新视图", idle=f"{idle_sec()}s")
         need = True
     if need and ds:
-        reopen_datasheet(page, ds, "S0_重开")
+        # 必须丢弃（confirm="否"）：脏页面 = 上次中断的半成品（可能连重量都没算），
+        # 点「是」等于把 0.0g 引用存进数据表。要保存的话流程自己会走到 S9。
+        reopen_datasheet(page, ds, "S0_重开", confirm="否")
         base = guard_page(page, "S0")
     rec("info", "S0_页面", tab=base["tab"], rows=base["rows"], dirty=base["dirty"], sel=base["sel"])
     guard(base["rows"] > 0, "S0", "结构树是空的", rows=base["rows"])
@@ -1894,12 +1896,14 @@ def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=
         if h.bounding_box() and h.bounding_box()["width"] > 1:
             hid = h
     guard(hid, "S5", "找不到 ID 输入框")
+    # 只搜主号：带版本搜 `1430705332/1` 实测 0 结果（2026-11-29 胶带探查）
+    main_no = imds.split("/")[0].strip()
     hid.click(force=True)
     page.keyboard.press("Control+a")
-    put_text(page, PFX + "itModuleId::content", imds, "S5_ID", fr=fr) or page.keyboard.type(imds, delay=35)
+    put_text(page, PFX + "itModuleId::content", main_no, "S5_ID", fr=fr) or page.keyboard.type(main_no, delay=35)
     since = NET["last"]
     page.keyboard.press("Tab")
-    guard(wait_until(lambda: hid.input_value().strip() == imds, 5, 0.2), "S5", "IMDS 号没填进去")
+    guard(wait_until(lambda: hid.input_value().strip() == main_no, 5, 0.2), "S5", "IMDS 号没填进去")
     # 关键：Tab 只是「把输入框的值提交给服务器」，界面上值立刻就在了，但 PPR 还没回来。
     # 这时候点「查找」= 用旧值（空 ID）去查 → 弹窗显示 No data to display / 记录 0 条。
     # 这正是用户截图那一幕：ID 框里明明有号码，结果却是 0 条。所以必须等这次提交真正落地。
@@ -1909,10 +1913,10 @@ def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=
     for i in range(3):
         guard(click_in_frame(fr, page, "查找", 15, 100), "S5", "找不到/点不动查找按钮")
         row = wait_until(lambda: next((h for h in fr.query_selector_all("tr")
-                                      if imds in (h.inner_text() or "") and h.query_selector("td")), None), 10, 0.3)
+                                      if main_no in (h.inner_text() or "") and h.query_selector("td")), None), 10, 0.3)
         if row:
             break
-        rec("warn", "S5", msg=f"第{i+1}次查找没出结果，重点一次", imds=imds)
+        rec("warn", "S5", msg=f"第{i+1}次查找没出结果，重点一次", imds=main_no)
     guard(row, "S5", f"查找无结果 {imds}")
     rec("info", "S5_查找", row=(row.inner_text() or "").replace("\n", " ")[:70])
 
