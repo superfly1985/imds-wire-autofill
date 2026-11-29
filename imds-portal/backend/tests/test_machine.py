@@ -4,21 +4,11 @@
 所以这里要守住两件事——①没 key 一律 401;②返回的 part_no / imds_main 必须是清洗后的写法。
 """
 
-import tempfile
-from pathlib import Path
-
 import pytest
 
 
 @pytest.fixture()
-def client(monkeypatch):
-    tmp = Path(tempfile.mkdtemp())
-    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp / 'test.sqlite3'}")
-    import app.models  # noqa: F401
-    from app.core import db as db_mod
-
-    db_mod.Base.metadata.create_all(db_mod.engine)
-
+def client(isolated_db):
     from fastapi.testclient import TestClient
     from sqlalchemy import select
 
@@ -26,9 +16,8 @@ def client(monkeypatch):
     from app.models import BomPart, Module
     from app.services.apikeys import create_api_key
 
-    with db_mod.SessionLocal() as db:
+    with isolated_db.SessionLocal() as db:
         _, raw = create_api_key(db, "pytest")
-        # 引擎在进程内是单例(多个测试共用同一 DATABASE_URL),所以夹具要幂等
         m = db.execute(
             select(Module).where(Module.module_no_norm == "ZZMACHINE01")
         ).scalar_one_or_none()
@@ -74,7 +63,6 @@ def client(monkeypatch):
         )
         db.commit()
     yield TestClient(create_app()), raw
-    db_mod.engine.dispose()
 
 
 def test_requires_api_key(client):

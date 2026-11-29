@@ -14,14 +14,14 @@
 
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import RequireApiKey
 from app.core.db import get_db
-from app.models import BomPart, Module
+from app.models import BomPart, MdsRecord, Module
 
 router = APIRouter(prefix="/api/machine", tags=["machine"])
 
@@ -155,3 +155,74 @@ def mark_part(
         p.added_at = None
     db.commit()
     return _part_dict(p)
+
+
+# ---------------------------------------------------------------------------
+# MDS 登记事实表(官网维度,imds_main 唯一):重复/孤儿检测 + 导入
+# 背景:模块号会重复、会缺失,跟踪的唯一可靠键是 IMDS 主号。
+# ---------------------------------------------------------------------------
+
+
+def _mds_dict(r: MdsRecord) -> dict:
+    return {
+        "id": r.id,
+        "imds_main": r.imds_main,
+        "imds_version": r.imds_version,
+        "mds_type": r.mds_type,
+        "name": r.name,
+        "part_no": r.part_no,
+        "supplier": r.supplier,
+        "status_change_raw": r.status_change_raw,
+        "first_request_date": r.first_request_date.isoformat() if r.first_request_date else None,
+        "last_submit_date": r.last_submit_date.isoformat() if r.last_submit_date else None,
+        "scip_no": r.scip_no,
+        "module_no_norm": r.module_no_norm,
+        "conflict_part_multi": r.conflict_part_multi,
+        "source_file": r.source_file,
+    }
+
+
+@router.get("/mds/orphans")
+def mds_orphans(key: RequireApiKey, db: Session = Depends(get_db)):
+    """官网有、但没登记模块号的 MDS(如 Component_1542316298/0.01 孤儿草稿)。"""
+    rows = (
+        db.execute(select(MdsRecord).where(MdsRecord.module_no_norm == "").order_by(MdsRecord.id))
+        .scalars()
+        .all()
+    )
+    return {"total": len(rows), "items": [_mds_dict(r) for r in rows]}
+
+
+@router.get("/mds/part-duplicates")
+def mds_part_duplicates(key: RequireApiKey, db: Session = Depends(get_db)):
+    """同一零件号对应多条 MDS 的分组(多人重复登记/命名漂移)。"""
+    stmt = select(MdsRecord).where(MdsRecord.part_no != "")
+    rows = db.execute(stmt.order_by(MdsRecord.part_no, MdsRecord.imds_main)).scalars().all()
+    groups: dict[str, list] = {}
+    for r in rows:
+        groups.setdefault(r.part_no, []).append(r)
+    dup = {
+        pn: [_mds_dict(r) for r in items]
+        for pn, items in groups.items()
+        if len({r.imds_main for r in items}) > 1
+    }
+    return {"total": len(dup), "groups": dup}
+
+
+@router.post("/mds/import")
+async def mds_import(
+    key: RequireApiKey,
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+):
+    """上传官网导出的「查找结果_MDS*.xlsx」,按 imds_main 幂等 upsert。"""
+    from app.services.mds_import import run_mds_import
+
+    data = await file.read()
+    if not data:
+        raise HTTPException(status_code=400, detail="empty file")
+    try:
+        fname = file.filename or "mds.xlsx"
+        return run_mds_import(db, data, fname, source="machine")
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
