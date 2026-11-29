@@ -37,3 +37,6 @@ docs/官网探索归档/shot_*.png
 
 # ===== 误建的 URL 编码目录（0 字节，历史遗留）=====
 imds-portal/backend/D%3A*/
+
+# 建模块流程的调试截图
+docs/官网探索归档/_module_*.png

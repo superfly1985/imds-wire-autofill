@@ -1500,7 +1500,17 @@ def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=
         expand_tree(page, "仅展开组件")
         base = state(page)
         n_l2 = len([r for r in rows_ext(page) if r["level"] == 2])
-    guard(n_l2 > 0, "S0", "展开组件后仍看不到零件节点", rows=base["rows"])
+    if n_l2 == 0:
+        # 允许「空模块」：刚用 Alt+Shift+1 建出来的组件只有根节点（1 行 L1），
+        # 此时还没有任何零件，正是要往里建第一个。其余情况（有多行却全是 L1、
+        # 或树没加载出来）仍然判失败，避免在错的页面上瞎建。
+        rs = rows_ext(page)
+        only_root = (len(rs) == 1 and rs[0]["level"] == 1)
+        if only_root:
+            rec("warn", "S0", msg="空模块（只有根节点），继续建第一个零件", root=rs[0]["text"][:30])
+        else:
+            guard(False, "S0", "展开组件后仍看不到零件节点", rows=base["rows"], n=len(rs))
+
     exists = any(part in r["text"] and "FLRY" not in r["text"] for r in rows_ext(page))
     if skip_create:
         guard(exists, "S0", f"--skip-create 但树里没有 {part}")
