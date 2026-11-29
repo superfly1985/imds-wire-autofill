@@ -21,6 +21,11 @@ from playwright.sync_api import sync_playwright
 
 CDP = "http://localhost:9222"
 PFX = "pt1:dcSearc:sfMdsLU:dcSearP:"
+# 引用行（L3）在树里的文本形如 `0.0gFLRY0.35A/T105(4.3g/m)`；
+# 未填重量时统一是 `0.0g` 开头，所以用它当「引用行标记」，不要写死 FLRY
+# （胶带的引用行是 PVC-Tape 之类，写死 FLRY 会找不到子节点）。
+REF_TAG = "0.0g"
+NAME_SUFFIX = "Wire"      # 导线 Wire / 胶带 Tape，由 CLI --suffix 覆盖
 T0 = time.time()
 LOG = []
 
@@ -720,7 +725,7 @@ def commit_fields(page, kw, name, part, level, step="S3_校验"):
          此时照着旧值填字段 = 改错节点（16:00 那次事故的翻版）。
          所以必须先确认树里选中的确实是目标行，才允许往面板里写。"""
     for i in range(3):
-        r = row_of(page, kw, "FLRY", level=level)
+        r = row_of(page, kw, REF_TAG, level=level)
         guard(r, step, f"找不到行 {kw}")
         click_row_safe(page, r, step + "_点行")
         st = wait_until(lambda: (lambda s: s if s["sel"] and kw in s["sel"]
@@ -1700,7 +1705,7 @@ def do_part_qty(page, part, ident, imds, qty, dry=False, ds=""):
 
 
 def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=""):
-    name = f"{part} Wire"
+    name = f"{part} {NAME_SUFFIX}".strip()
     mark("S0_页面")
     # 第 0 层守卫：先在就位且干净的状态里跑。
     # 脏页面（有未保存修改）或掉在错误页时，建节点/删除会被 ADF 重定向到 faces/error，
@@ -1746,7 +1751,7 @@ def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=
         else:
             guard(False, "S0", "展开组件后仍看不到零件节点", rows=base["rows"], n=len(rs))
 
-    exists = any(part in r["text"] and "FLRY" not in r["text"] for r in rows_ext(page))
+    exists = any(part in r["text"] and REF_TAG not in r["text"] for r in rows_ext(page))
     if skip_create:
         guard(exists, "S0", f"--skip-create 但树里没有 {part}")
     else:
@@ -1763,7 +1768,7 @@ def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=
     mark("S2_建节点")
     created = False
     if skip_create:
-        select_node(page, part, "FLRY", level=parent_level + 1, step="S2_选中已有节点")
+        select_node(page, part, REF_TAG, level=parent_level + 1, step="S2_选中已有节点")
         s2 = commit_fields(page, part, name, part, parent_level + 1, "S2_已有节点")
         rec("info", "S2_复用已有节点", rows=s2["rows"], sel=s2["sel"])
         created = True
@@ -1833,7 +1838,7 @@ def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=
     fr = None
     for attempt in (1, 2):
         guard_page(page, "S4")
-        select_node(page, part, "FLRY", level=parent_level + 1,
+        select_node(page, part, REF_TAG, level=parent_level + 1,
                     expect_name=name, expect_part=part, step="S4_选新节点")
         page.keyboard.press("Escape"); slp(0.3)
         guard(open_yellow_menu(page, "S4_黄球", "引用"), "S4", "黄球菜单点了不出来（4 种打法都没展开）")
@@ -1921,22 +1926,22 @@ def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=
           "S6", "应用后弹窗没关闭")
     settle(page, 0.4, 15)          # 应用后整棵树要重渲染，先等静止再读行
     child = wait_until(lambda: next((r for r in rows_ext(page)
-                                    if r["text"].startswith("0.0gFLRY") and r["level"] == parent_level + 2), None), 15, 0.3)
+                                    if r["text"].startswith(REF_TAG) and r["level"] == parent_level + 2), None), 15, 0.3)
     if not child:
         # 基线只展开到 L2，新挂上的引用行（L3）可能没渲染出来 → 只展开当前这个节点
         expand_selected(page)
         child = wait_until(lambda: next((r for r in rows_ext(page)
-                                        if r["text"].startswith("0.0gFLRY") and r["level"] == parent_level + 2), None), 12, 0.3)
+                                        if r["text"].startswith(REF_TAG) and r["level"] == parent_level + 2), None), 12, 0.3)
     if not child:
         refresh_tree(page)
         expand_selected(page)
         child = wait_until(lambda: next((r for r in rows_ext(page)
-                                        if r["text"].startswith("0.0gFLRY") and r["level"] == parent_level + 2), None), 12, 0.3)
+                                        if r["text"].startswith(REF_TAG) and r["level"] == parent_level + 2), None), 12, 0.3)
     if not child:
-        bad = next((r for r in rows_ext(page) if r["text"].startswith("0.0gFLRY") and r["level"] == parent_level + 1), None)
+        bad = next((r for r in rows_ext(page) if r["text"].startswith(REF_TAG) and r["level"] == parent_level + 1), None)
         if bad:   # 挂到父级同级 = 挂错位置，回退掉
             rec("warn", "S6", msg="引用挂到了错误层级，回退删除", text=bad["text"][:30], lv=bad["level"])
-            delete_node(page, "0.0gFLRY", "S6_回退")
+            delete_node(page, REF_TAG, "S6_回退")
     guard(child, "S6", "引用子节点没出现（层级或行数不对）", rows=state(page)["rows"])
     rec("info", "S6_应用", child=child["text"][:36], lv=child["level"])
 
@@ -1952,7 +1957,7 @@ def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=
         seg[k] = round(time.time() - _t, 2); _t = time.time()
 
     click_row_safe(page, child, "S7_点引用行")
-    guard(wait_until(lambda: "FLRY" in (state(page)["sel"] or ""), 8, 0.2),
+    guard(wait_until(lambda: REF_TAG in (state(page)["sel"] or ""), 8, 0.2),
           "S7", "点了引用行但没选中它", sel=state(page)["sel"])
     # 树里选中是即时的，但详情面板要等服务端往返才换成「引用节点」的字段：
     # 引用节点没有「名称」（父节点才有），用这一点确认面板真的切过去了。
@@ -1991,7 +1996,7 @@ def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=
     # ---- S8 父节点回填 ----
     mark("S8_回填")
     settle(page, 0.2, 8)      # S7 写引用重量后的重渲染可能还在路上，先等树静止再点父节点行
-    select_node(page, part, "FLRY", level=parent_level + 1,
+    select_node(page, part, REF_TAG, level=parent_level + 1,
                 expect_name=name, expect_part=part, step="S8_选父节点")
     def set3():
         # 顺序由 ADF 的行为定死（实测取证，不是偏好）：
@@ -2051,7 +2056,7 @@ def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=
         expand_tree(page, "仅展开组件")
     guard_page(page, "S10")
     guard(row_of(page, "LTGS", level=1), "S10", "保存后根节点不见了（可能被改坏）")
-    v = select_node(page, part, "FLRY", level=parent_level + 1, step="S10_复核")
+    v = select_node(page, part, REF_TAG, level=parent_level + 1, step="S10_复核")
     guard((v["name"] or "") == name, "S10", "保存后名称不对", name=v["name"])
     guard((v["part"] or "") == part, "S10", "保存后零件号不对", part=v["part"])
     guard(_same(v["qty"], "1"), "S10", "保存后数量不对", qty=v["qty"])
@@ -2078,11 +2083,14 @@ def main():
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--skip-create", action="store_true")
     ap.add_argument("--ds", default="")          # 数据表编号，脏页面/错误页时用来重开
+    ap.add_argument("--suffix", default="Wire", help="自建节点命名后缀：导线 Wire / 胶带 Tape")
     ap.add_argument("--mode", choices=("length", "qty"), default="length",
                     help="length=导线/胶带（按长度算克重）；qty=论个的件（端子/连接器/卡钉/扎带）")
     ap.add_argument("--ident", default="", help="qty 模式：BOM 的 Ident（用于校验查找结果）")
     ap.add_argument("--qty", default="", help="qty 模式：BOM 系统用量")
     a = ap.parse_args()
+    global NAME_SUFFIX
+    NAME_SUFFIX = a.suffix.strip() or "Wire"
 
     with sync_playwright() as p:
         b = p.chromium.connect_over_cdp(CDP)

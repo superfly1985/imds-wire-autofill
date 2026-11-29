@@ -17,6 +17,7 @@ from app.api import (
     apikeys,
     auth,
     imports,
+    machine,
     mail,
     modules,
     parts,
@@ -60,6 +61,7 @@ def create_app() -> FastAPI:
     app.include_router(admin_users.router)
     app.include_router(imports.router)
     app.include_router(mail.router)
+    app.include_router(machine.router)
 
     # 生产环境由 Nginx 伺服前端静态文件;此处兜底支持单进程部署
     static_dir = Path(__file__).resolve().parents[1] / "static"

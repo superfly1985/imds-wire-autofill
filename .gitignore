@@ -48,3 +48,6 @@ docs/官网探索归档/_log*.txt
 docs/官网探索归档/_qty_done.json
 docs/官网探索归档/_qty_*.png
 docs/官网探索归档/_verify.json
+
+# 抓线上 openapi 的临时产物
+docs/官网探索归档/_openapi.json

@@ -53,6 +53,16 @@
 - 生产无 create_all;表结构变更走 alembic(M2 引入)或离线 create_all 幂等补表。
 - **离线补表坑(2026-11-29)**:在服务器跑 create_all 必须 `set -a && . /etc/imds/imds.env && set +a` 先加载 env——否则 Settings 落到默认 `backend/data/`,建表建到错误路径(服务读的是 `/srv/imds/data/`)。另外 env 文件是 systemd 格式,`UAP_SCOPE=openid profile` 值含空格,bash source 时会报一条 `profile: command not found`,无害可忽略。
 
+## 机器接入 API(2026-11-29 上线)
+
+- 新增 `app/api/machine.py`(前缀 `/api/machine`,全部走 `X-API-Key` 头)：
+  `GET /modules`(模糊查模块) / `GET /modules/{no}`(模块+进度) /
+  `GET /modules/{no}/parts`(清洗后零件清单) / `PATCH /parts/{id}`(回写 added_flag/version)。
+- 用途：官网自动化脚本的数据源从 Excel 换成云端 —— 零件号/IMDS 号在导入管道已清洗
+  (`part_no=N10707401`、`imds_main=1430705332`),脚本不再自己读原始 Excel 的脏值
+  (`N 107 074 01 `、`73308220 / 107`),20:39 实测脏零件号把树里的节点名都带脏了。
+- 测试:`tests/test_machine.py`(门禁 401 / 字段清洗 / 回写标记)。
+
 ## 邮件管理(2026-11-29 上线)
 
 - 移植自 70.Config_Search_Ref:`mail_client/mail_crypto/mail_store/mail_render/mail_worker` + `api/mail.py` + `models/mail.py`(mail_config/mail_state/mail_history 三表)。
