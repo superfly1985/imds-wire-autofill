@@ -106,6 +106,7 @@ def main():
         print("\n(--check 只对账不跑件；确认现场后去掉 --check 直接跑即可断点接续)")
         return
 
+    by_key = {f'{a.mod}|{r["ident"] or r["part"]}': r for r in rows}
     plan = []
     for it in rep["items"]:
         st = it["status"]
@@ -129,6 +130,18 @@ def main():
             print(f"  + 补台账 {it['part']}")
             continue
         if st in ("done_both", "tree_matched"):
+            if st == "tree_matched":
+                # 树里确认已挂但两边都没标：补台账 + 补 Portal 回写，下次直接 done_both
+                src = by_key[it["key"]]
+                led[it["key"]] = {"row_text": it["part"], "imds": it["imds_main"],
+                                  "qty": str(src.get("qty") or "?"),
+                                  "ts": time.strftime("%Y-%m-%d %H:%M:%S"),
+                                  "note": "树对账确认已挂，自动补记"}
+                save_ledger(LEDGER, led)
+                if it.get("part_id"):
+                    portal.mark_added(int(it["part_id"]), it["imds_main"], src.get("qty"))
+                print(f"  + {it['part']} 树里已挂 → 补台账+Portal 回写")
+                continue
             print(f"  - 跳过 {it['part']}（{st}）")
             continue
         if st == "suspect_half":
@@ -143,7 +156,6 @@ def main():
 
     results = []
     t_all = time.time()
-    by_key = {f'{a.mod}|{r["ident"] or r["part"]}': r for r in rows}
     for it in plan:
         r = by_key[it["key"]]
         cmd = [sys.executable, "run_guarded.py", "--mode", "qty",
