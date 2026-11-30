@@ -1255,13 +1255,15 @@ def refresh_tree(page):
     return True
 
 
-def delete_node(page, prefix, step="回退", drop=1, verify_rows=True):
-    """删除「当前节点及其整个子树」——对叶子等价于只删自己。
-    drop=1 删单条引用；drop=2 删「零件节点 + 它下面那条引用」。
-    verify_rows=False 时不折叠重渲染、也不数总行数，由调用方按自己的口径校验
-    （批量删节点时总行数会随折叠态剧烈变化，不可靠）。"""
-    page.keyboard.press("Escape"); slp(0.3)
-    r = row_of(page, prefix)
+def delete_node(page, prefix, step="回退", drop=1, verify_rows=True, level=None):
+    """删除树节点。菜单语义（2026-11-30 用户明确）：
+      「仅删除此节点」= 删当前节点，子节点上移；「删除…整个子树」= 连子节点一起删。
+    选择策略（2026-11-30 用户定案，不再展开数子节点）：
+      「整个子树」可用 → 直接选它（反正删整棵，最简单）；
+      置灰 → 用「仅删除此节点」（此时按 ADF 规则没有可上移的子行）。
+    成功判据 = 目标从树里消失（行数在折叠/渲染中间态不可靠，不做主判据）。
+    verify_rows=True 时才额外核对总行数（drop 为预期减少行数）。"""
+    r = row_of(page, prefix, level=level)
     guard(r, step, f"回退时找不到节点 {prefix}")
     click_row_safe(page, r, step + "_点行")
     st = wait_until(lambda: (lambda s: s if s["sel"] and prefix in s["sel"] else None)(
@@ -1269,11 +1271,10 @@ def delete_node(page, prefix, step="回退", drop=1, verify_rows=True):
     guard(st, step + "_选中", "没选中目标节点", sel=state(page)["sel"])
     before = st["rows"]
 
-    # ---- 打开删除下拉 → 读两项的真实可用状态 → 点可用的那一项 ----
-    # 叶子节点（树里 0ˣ）没有子节点，「删除包括当前节点在内的整个子树」被 ADF 置灰，
-    # 点了既不弹确认框也不删（N0370935 卡住 3 次的真因），所以必须先读颜色再决定点哪个。
+    # 子树范围：紧跟其后的、level 更深的连续行（level 回到本层或更浅即子树结束）。
+    # ---- 打开删除下拉 → 读两项的真实可用状态 → 「整个子树」优先，置灰退「仅此节点」----
+    # 不展开、不数子节点：SUB 可用与否本身就是 ADF 对「有没有子树」的表达。
     SUB, SELF = "删除包括当前节点在内的整个子树", "仅删除此节点"
-    page.keyboard.press("Escape"); slp(0.3)
     guard(rect_of(page, "pt1:dcIngr:ctbDelNode::popEl"), step, "找不到删除下拉")
     chosen = None
     for attempt in range(3):
@@ -1281,23 +1282,22 @@ def delete_node(page, prefix, step="回退", drop=1, verify_rows=True):
         for _ in range(4):                   # 工具栏 tooltip 会随机挡住下拉箭头，重试到菜单出来
             safe_click(page, "pt1:dcIngr:ctbDelNode::popEl", step)
             slp(0.8)
-            if menu_item(page, SUB):
+            if menu_item(page, SUB) or menu_item(page, SELF):
                 opened = True
                 break
-            page.keyboard.press("Escape"); slp(0.3)
+            slp(0.3)
             rec("warn", step, msg="删除菜单没出来，重试")
         guard(opened, step, "删除菜单没出现")
         sub, slf = menu_item(page, SUB), menu_item(page, SELF)
-        rec("info", step + "_菜单", sub_dis=bool(sub and sub["disabled"]),
-            self_dis=bool(slf and slf["disabled"]), sub_c=(sub or {}).get("color"))
-        # 有子节点用「整个子树」；叶子只能「仅删除此节点」（等价）
-        for name, it in ((SUB, sub), (SELF, slf)):
-            if it and not it["disabled"]:
-                chosen = name
-                break
+        if sub and not sub["disabled"]:
+            chosen = SUB
+        elif slf and not slf["disabled"]:
+            chosen = SELF                    # SUB 置灰 = ADF 认定没有整个子树可删
+        else:
+            chosen = None
+        rec("info", step + "_菜单", chosen=chosen, sub_dis=bool(sub and sub["disabled"]),
+            self_dis=bool(slf and slf["disabled"]))
         guard(chosen, step, "两个删除菜单项都不可用")
-        if chosen == SELF:
-            rec("warn", step, msg="该节点无子节点，「整个子树」已置灰，改用「仅删除此节点」")
         hit = page.evaluate(HIT_JS, [chosen, ".AFPopupMenuContent"])
         guard(hit, step, f"菜单项『{chosen}』找不到命中点")
         page.mouse.move(hit["x"], hit["y"]); slp(0.15)
@@ -1311,8 +1311,8 @@ def delete_node(page, prefix, step="回退", drop=1, verify_rows=True):
         if wait_until(lambda: not row_of(page, prefix), 3, 0.3):
             rec("info", step, msg="点完直接生效，无确认框")
             break
-        rec("warn", step, msg=f"『{chosen}』点了没反应，换另一项重试（第{attempt+1}次）")
-        page.keyboard.press("Escape"); slp(0.4)
+        rec("warn", step, msg=f"『{chosen}』点了没反应，重试（第{attempt+1}次）")
+        page.mouse.click(900, 600); slp(0.4)      # 点空白关菜单（人工动作，不用 Escape）
     else:
         guard(False, step, "删除点了没反应")
 
