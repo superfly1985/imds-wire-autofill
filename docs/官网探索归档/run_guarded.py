@@ -39,6 +39,73 @@ def rec(level, step, **kw):
     LOG.append(e)
     if level != "info":
         print(f"    {level.upper()} {step}: {json.dumps(kw, ensure_ascii=False)[:160]}", flush=True)
+    hud_update(level, step, kw)
+
+
+# ---------------- 屏幕 HUD（2026-11-30 用户要求：让用户看到 AI 在干什么） ----------------
+# 浏览器右上角悬浮状态条：attach 时注入，每个 rec() 更新。pointer-events:none
+# 鼠标事件全穿透，不挡 ADF 任何点击；纯 UI 层，不碰业务 DOM。
+
+PAGE_REF = [None]        # install_watch 时记录当前 page
+HUD_LAST = {"step": "", "t": 0.0}
+
+HUD_CSS = ("position:fixed;top:8px;right:8px;z-index:2147483647;pointer-events:none;"
+           "background:rgba(20,20,20,.85);color:#fff;font:12px/1.6 Consolas,monospace;"
+           "padding:8px 12px;border-radius:8px;max-width:360px;"
+           "box-shadow:0 2px 10px rgba(0,0,0,.45);white-space:pre-wrap;")
+
+
+def hud_update(level, step, kw):
+    """把当前步骤打到右上角悬浮条 + 标签页标题。同一步骤 0.3s 内节流；
+    任何异常都吞掉（HUD 是装饰，绝不能影响主流程）。"""
+    page = PAGE_REF[0]
+    if page is None:
+        return
+    now = time.time()
+    if step == HUD_LAST["step"] and now - HUD_LAST["t"] < 0.3:
+        return
+    HUD_LAST["step"], HUD_LAST["t"] = step, now
+    color = {"fail": "#ff8787", "warn": "#ffd43b"}.get(level, "#8ce99a")
+    detail = json.dumps(kw, ensure_ascii=False)[:110] if kw else ""
+    try:
+        page.evaluate("""([step, detail, color, elapsed]) => {
+            let d = document.getElementById('__ai_hud');
+            if (!d) { d = document.createElement('div');
+                d.id = '__ai_hud'; d.style.cssText = %s;
+                document.body.appendChild(d); }
+            d.innerHTML = '';
+            const t = document.createElement('div');
+            t.style.cssText = 'font-weight:bold;font-size:13px;color:#fff;';
+            t.textContent = '▶ ' + step;
+            const s = document.createElement('div');
+            s.style.cssText = 'font-size:11px;color:' + color + ';';
+            s.textContent = detail || ('已运行 ' + elapsed + 's');
+            d.appendChild(t); d.appendChild(s);
+            document.title = '▶' + step;
+        }""" % HUD_CSS, [step, detail, color, round(now - T0, 1)])
+    except Exception:
+        pass
+
+
+def hud_say(text, color="#74c0fc"):
+    """步骤外的一句话状态（attach/退出/等待人工等）。"""
+    page = PAGE_REF[0]
+    if page is None:
+        return
+    try:
+        page.evaluate("""([text, color, css]) => {
+            let d = document.getElementById('__ai_hud');
+            if (!d) { d = document.createElement('div');
+                d.id = '__ai_hud'; d.style.cssText = css;
+                document.body.appendChild(d); }
+            d.innerHTML = '';
+            const s = document.createElement('div');
+            s.style.cssText = 'font-size:12px;color:' + color + ';';
+            s.textContent = text;
+            d.appendChild(s);
+        }""", [text, color, HUD_CSS])
+    except Exception:
+        pass
 
 
 # ---------------- 计时埋点 ----------------
@@ -102,6 +169,13 @@ def install_watch(page):
     page.on("requestfailed", on_done)
     page.on("framenavigated", on_nav)
     page.on("load", lambda *_: NAV.append({"t": round(time.time() - T0, 2), "kind": "load"}))
+    # 屏幕 HUD：attach 即注入（用户随时能看到 AI 在哪一步）
+    PAGE_REF[0] = page
+    HUD_LAST["step"], HUD_LAST["t"] = "", 0.0
+    try:
+        hud_say("AI 已接管 · 等待动作指令")
+    except Exception:
+        pass
 
 
 def _live(limit=STALE_REQ):
@@ -2196,13 +2270,17 @@ def main():
                     ok = do_part_qty(page, a.part, a.ident or a.imds, a.imds, a.qty, a.dry, a.ds)
                 except Guard as e:
                     log(f"!! 中止：{e}")
+                    hud_say(f"✖ 中止：{str(e)[:90]}", "#ff8787")
                 except Exception as e:
                     log(f"!! 异常：{type(e).__name__}: {str(e)[:160]}")
+                    hud_say(f"✖ 异常：{type(e).__name__}: {str(e)[:80]}", "#ff8787")
                 break
                 # 注意：qty 模式故意不做自动重试。
                 # 重开会弹「您想保存修改吗？」→ 点「是」等于把「数量 0」的半成品引用
                 # 存进数据表（20:35 实测发生过一次），比失败更难收拾；失败就交给人工复核。
             log(f"结果: {'成功' if ok else '未完成'}")
+            hud_say(("✔ 完成：" + a.part) if ok else f"✖ 未完成：{a.part}（现场保持原样，请人工复核）",
+                    "#69db7c" if ok else "#ff8787")
             if TICK and TICK[-1][0] != "END":
                 mark("END")
             if TICK:
@@ -2219,8 +2297,10 @@ def main():
                 ok = do_part(page, a.part, a.imds, a.length, a.density, a.dry, skip, a.ds)
             except Guard as e:
                 log(f"!! 中止：{e}")
+                hud_say(f"✖ 中止：{str(e)[:90]}", "#ff8787")
             except Exception as e:
                 log(f"!! 异常：{type(e).__name__}: {str(e)[:160]}")
+                hud_say(f"✖ 异常：{type(e).__name__}: {str(e)[:80]}", "#ff8787")
             if ok or attempt == 2 or not a.ds:
                 break
             if "/error" not in page.url:
