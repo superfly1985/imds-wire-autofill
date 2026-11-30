@@ -40,6 +40,7 @@ def rec(level, step, **kw):
     if level != "info":
         print(f"    {level.upper()} {step}: {json.dumps(kw, ensure_ascii=False)[:160]}", flush=True)
     hud_update(level, step, kw)
+    ctl_check(step)          # 用户交互点：⏸ 挂起 / ⏹ 停止（每条日志即一个步骤边界）
 
 
 # ---------------- 屏幕 HUD（2026-11-30 用户要求：让用户看到 AI 在干什么） ----------------
@@ -108,6 +109,73 @@ def hud_say(text, color="#74c0fc"):
         pass
 
 
+# ---------------- 用户交互通道（⏸暂停 / ⏹停止，不需要经过 agent） ----------------
+# 页面侧：HUD 下方一条按钮栏（可点击），点击改写 window.__ai_ctl。
+# 脚本侧：rec() 步骤边界调 ctl_check() 轮询——暂停就挂起，停止就抛 UserAbort。
+# 通信介质就是页面自己的 DOM，零基础设施。
+
+class UserAbort(Exception):
+    """用户点了 ⏹ 停止。现场保持原样（可能有未保存修改），由人工复核。"""
+    pass
+
+
+CTLBAR_JS = """() => {
+    if (document.getElementById('__ai_ctlbar')) return;
+    const bar = document.createElement('div');
+    bar.id = '__ai_ctlbar';
+    bar.style.cssText = ("position:fixed;top:64px;right:8px;z-index:2147483647;"
+        + "display:flex;gap:6px;");
+    const mk = (id, label) => {
+        const btn = document.createElement('button');
+        btn.id = id; btn.textContent = label;
+        btn.style.cssText = ("pointer-events:auto;background:rgba(30,30,30,.9);color:#fff;"
+            + "border:1px solid #555;border-radius:6px;padding:4px 10px;"
+            + "font:12px Consolas,monospace;cursor:pointer;");
+        return btn;
+    };
+    const p = mk('__ai_btn_pause', '⏸ 暂停');
+    const s = mk('__ai_btn_stop', '⏹ 停止');
+    window.__ai_ctl = window.__ai_ctl || {pause: false, stop: false};
+    const render = () => {
+        p.textContent = window.__ai_ctl.pause ? '⏵ 继续' : '⏸ 暂停';
+        p.style.borderColor = window.__ai_ctl.pause ? '#69db7c' : '#555';
+    };
+    p.onclick = () => { window.__ai_ctl.pause = !window.__ai_ctl.pause; render(); };
+    s.onclick = () => { window.__ai_ctl.stop = true; s.textContent = '⏹ 已请求停止'; };
+    bar.appendChild(p); bar.appendChild(s); render();
+    document.body.appendChild(bar);
+}"""
+
+
+def ctl_poll(page):
+    try:
+        return page.evaluate("() => window.__ai_ctl || {pause:false, stop:false}")
+    except Exception:
+        return {"pause": False, "stop": False}
+
+
+def ctl_check(step=""):
+    """步骤边界调用（rec 里）：⏹ 停止 → UserAbort；⏸ 暂停 → 挂起直到 ⏵ 继续。
+    注意：暂停过久 ADF 视图会失效，恢复后的第一次提交可能甩 error——暂停要短。"""
+    page = PAGE_REF[0]
+    if page is None:
+        return
+    c = ctl_poll(page)
+    if c.get("stop"):
+        raise UserAbort("用户点了 ⏹ 停止")
+    if not c.get("pause"):
+        return
+    hud_say("⏸ 已暂停——点「⏵ 继续」恢复，点「⏹ 停止」终止（暂停过久视图可能失效）", "#ffd43b")
+    while True:
+        time.sleep(0.3)
+        c = ctl_poll(page)
+        if c.get("stop"):
+            raise UserAbort("暂停中点了 ⏹ 停止")
+        if not c.get("pause"):
+            hud_say("⏵ 已继续", "#69db7c")
+            return
+
+
 # ---------------- 计时埋点 ----------------
 # 目的：回答「时间花在哪」——每步净耗时、其中轮询等待、固定 sleep、CDP 探测次数。
 
@@ -169,11 +237,12 @@ def install_watch(page):
     page.on("requestfailed", on_done)
     page.on("framenavigated", on_nav)
     page.on("load", lambda *_: NAV.append({"t": round(time.time() - T0, 2), "kind": "load"}))
-    # 屏幕 HUD：attach 即注入（用户随时能看到 AI 在哪一步）
+    # 屏幕 HUD + 交互按钮栏：attach 即注入（用户随时能看到 AI 在哪一步、随时可干预）
     PAGE_REF[0] = page
     HUD_LAST["step"], HUD_LAST["t"] = "", 0.0
     try:
-        hud_say("AI 已接管 · 等待动作指令")
+        page.evaluate(CTLBAR_JS)
+        hud_say("AI 已接管 · 等待动作指令（可 ⏸ 暂停 / ⏹ 停止）")
     except Exception:
         pass
 
@@ -2268,6 +2337,9 @@ def main():
             for attempt in (1,):
                 try:
                     ok = do_part_qty(page, a.part, a.ident or a.imds, a.imds, a.qty, a.dry, a.ds)
+                except UserAbort as e:
+                    log(f"!! 用户停止：{e}")
+                    ok = False
                 except Guard as e:
                     log(f"!! 中止：{e}")
                     hud_say(f"✖ 中止：{str(e)[:90]}", "#ff8787")
@@ -2295,6 +2367,9 @@ def main():
         for attempt in (1, 2):
             try:
                 ok = do_part(page, a.part, a.imds, a.length, a.density, a.dry, skip, a.ds)
+            except UserAbort as e:
+                log(f"!! 用户停止：{e}")
+                ok = False
             except Guard as e:
                 log(f"!! 中止：{e}")
                 hud_say(f"✖ 中止：{str(e)[:90]}", "#ff8787")
