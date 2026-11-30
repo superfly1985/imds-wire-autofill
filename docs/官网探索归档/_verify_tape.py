@@ -13,7 +13,7 @@ from run_guarded import CDP, install_watch, rows_ext, state, click_row_safe, slp
 TAPES = [
     # 重量 = 长度 × 单件密度：节点数量恒为 1（与导线同语义），长度挂在引用行上
     {"part": "N10707401", "len": "0.003", "weight": "0.024", "name_hint": "Coroplast"},
-    {"part": "N10509502", "len": "0.276", "weight": "0.76038", "name_hint": "certoplast"},
+    {"part": "N10509502", "len": "0.276", "weight": "0.76", "name_hint": "certoplast"},
 ]
 
 

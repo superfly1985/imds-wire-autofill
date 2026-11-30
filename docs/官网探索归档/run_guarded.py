@@ -1424,6 +1424,42 @@ def reopen_datasheet(page, ds, step="重开", confirm="是"):
     return st
 
 
+def spec_weight_from_panel(page, length):
+    """2026-11-30 用户方案：引用行详情面板里就有「具体重量」（只读），直接读它
+    本地算重量——不开计算弹窗、不点计算按钮、不依赖树行文本。
+
+    实测字段（_probe_spec2）：
+      值   = pt1:dcIngr:dcDtail:itDimensionValue::content  （如 0.002755）
+      单位 = pt1:dcIngr:dcDtail:socDimensionType::content  （千克/米）
+    前提：引用行已选中且 ref_panel() 为真（S7 调用点已保证）。
+    返回重量字符串；字段缺失/单位不认识返回 None（调用方退回 calc_by_dialog）。
+    """
+    try:
+        v, unit = page.evaluate("""() => {
+            const g = id => { const e = document.getElementById(id);
+                return e ? (e.innerText || e.textContent || '').trim() : ''; };
+            return [g('pt1:dcIngr:dcDtail:itDimensionValue::content'),
+                    g('pt1:dcIngr:dcDtail:socDimensionType::content')]; }""")
+        m = re.match(r"^([\d.]+)$", v or "")
+        if not m:
+            rec("warn", "S7", msg="面板里没有可解析的具体重量", v=(v or "")[:20])
+            return None
+        conv = {"千克/米": 1000.0, "克/米": 1.0}
+        if unit not in conv:
+            rec("warn", "S7", msg="具体重量单位不认识", unit=unit)
+            return None
+        dens_g = float(m.group(1)) * conv[unit]
+        guard(0.5 <= dens_g <= 60000.0, "S7", f"面板密度不合理：{dens_g} g/m")
+        wv = fmt_w(float(length) * dens_g)
+        rec("info", "S7_面板密度", spec=f"{v} {unit}", dens=f"{dens_g}g/m", w=wv)
+        return wv
+    except Guard:
+        raise
+    except Exception as e:
+        rec("warn", "S7", msg=f"读面板具体重量异常：{type(e).__name__}: {str(e)[:60]}")
+        return None
+
+
 def calc_by_dialog(page, length, density):
     """兜底方案：用「计算」弹窗让服务器算重量（先定单位 → 再填长度 → 再点计算）。
     主路径已改成本地算（长度 × 密度），只有读不到密度或引用重量写不进时才走这里。
@@ -1982,7 +2018,15 @@ def do_part(page, part, imds, length, density, dry=False, skip_create=False, ds=
         else:
             rec("warn", "S7", msg="引用重量写不进去，改用计算弹窗")
     else:
-        rec("warn", "S7", msg="引用行文本里没有 (Xg/m) 密度，改用计算弹窗", text=child["text"][:40])
+        # 2026-11-30 用户方案：树行文本不可靠也不该依赖——引用面板的「具体重量」
+        # 才是稳定来源。读值本地算，不开弹窗、不点计算按钮。
+        rec("info", "S7", msg="引用行文本无 (Xg/m) → 读详情面板具体重量，本地算",
+            text=child["text"][:40])
+        w = spec_weight_from_panel(page, length)
+        if w is not None:
+            if not fill_committed(page, "pt1:dcIngr:dcDtail:iWeight::content", w, "S7_引用重量"):
+                rec("warn", "S7", msg="引用重量写不进去，退回计算弹窗")
+                w = None
     if w is None:
         w = calc_by_dialog(page, length, density)
     _lap("出重量")
