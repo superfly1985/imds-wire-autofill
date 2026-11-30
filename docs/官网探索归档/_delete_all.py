@@ -119,7 +119,7 @@ def main():
                 break
             t = cur[0]["text"]
             print(f"[{len(done)+1}] 删除 {t[:44]}（现存 L2 {len(cur)}）", flush=True)
-            time.sleep(1.0)
+            time.sleep(0.3)               # 最小间隔防提交失配；其余全靠 wait_until 监控
             try:
                 G.delete_node(page, t, "DELALL", level=2, verify_rows=False)
             except G.Guard as e:

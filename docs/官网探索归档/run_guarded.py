@@ -1302,8 +1302,8 @@ def delete_node(page, prefix, step="回退", drop=1, verify_rows=True, level=Non
         guard(hit, step, f"菜单项『{chosen}』找不到命中点")
         page.mouse.move(hit["x"], hit["y"]); slp(0.15)
         page.mouse.down(); slp(0.06); page.mouse.up()
-        slp(1.5)
-        # 点下去只有两种正确反应：弹确认框，或者（无子节点的直删）节点直接消失
+        # 点下去只有两种正确反应：弹确认框，或者（无子节点的直删）节点直接消失。
+        # 全部 wait_until 监控，目标一出现立即走（原 slp(1.5) 固定等待是冗余双保险）。
         if wait_until(lambda: page.evaluate("""() => [...document.querySelectorAll('a,td,span')]
                 .some(e => (e.innerText||'').trim() === '是' && e.getBoundingClientRect().width > 4
                         && e.getBoundingClientRect().width < 80)"""), 8, 0.3):
